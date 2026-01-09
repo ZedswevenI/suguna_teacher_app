@@ -11,170 +11,147 @@ class MyLibraryContent extends GetView<MyLibraryController> {
   @override
   Widget build(BuildContext context) {
     return Obx(
-      () => controller.isLoading.value
+          () => controller.isLoading.value
           ? const Center(child: CircularProgressIndicator())
-          : SingleChildScrollView(
-              padding: ResponsiveHelper.getHorizontalPadding(
-                context,
-              ).copyWith(top: 24, bottom: 24),
-              child: ResponsiveHelper.isTablet(context)
-                  ? Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 600),
-                        child: _buildForm(context),
-                      ),
-                    )
-                  : _buildForm(context),
+          : Scaffold(
+        backgroundColor: AppColors.backgroundLight,
+        body: SingleChildScrollView(
+          padding: ResponsiveHelper.getHorizontalPadding(context)
+              .copyWith(top: 20, bottom: 24),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
+              child: _buildForm(context),
             ),
+          ),
+        ),
+      ),
     );
   }
 
+  // ---------------- FORM ----------------
   Widget _buildForm(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Header Information Section
-        _buildHeaderInfo(context),
-        const SizedBox(height: 32),
-        // Title Field
-        _buildLabel('Title'),
-        const SizedBox(height: 8),
-        _buildTextField(
-          controller: controller.titleController,
-          hintText: 'Maximum 160 characters',
-          maxLength: 160,
-          onChanged: controller.updateTitle,
-        ),
+        _buildHeaderCard(),
         const SizedBox(height: 24),
-        // Description Field
-        _buildLabel('Description'),
-        const SizedBox(height: 8),
-        _buildTextField(
-          controller: controller.descriptionController,
-          hintText: 'Maximum 500 characters',
-          maxLength: 500,
-          maxLines: 5,
-          onChanged: controller.updateDescription,
-        ),
-        const SizedBox(height: 24),
-        // File Name Field
-        _buildLabel('File name'),
-        const SizedBox(height: 8),
-        _buildFileNameField(context),
-        const SizedBox(height: 32),
-        // Upload Button
-        SizedBox(
-          width: double.infinity,
-          child: ElevatedButton(
-            onPressed: controller.isLoading.value
-                ? null
-                : () {
-                    controller.uploadReadingMaterial();
-                  },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
-              foregroundColor: AppColors.textWhite,
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+        _buildSectionCard(
+          title: 'Material Details',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _label('Title'),
+              _textField(
+                controller: controller.titleController,
+                hint: 'Maximum 160 characters',
+                maxLength: 160,
+                onChanged: controller.updateTitle,
               ),
-              elevation: 0,
-            ),
-            child: Obx(
-              () => controller.isLoading.value
-                  ? const SizedBox(
-                      height: 20,
-                      width: 20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                          AppColors.textWhite,
-                        ),
-                      ),
-                    )
-                  : const AppText(
-                      'Upload',
-                      style: AppTextStyle.bodyLarge,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textWhite,
-                    ),
-            ),
+              const SizedBox(height: 20),
+              _label('Description'),
+              _textField(
+                controller: controller.descriptionController,
+                hint: 'Maximum 500 characters',
+                maxLength: 500,
+                maxLines: 4,
+                onChanged: controller.updateDescription,
+              ),
+              const SizedBox(height: 20),
+              _label('PDF File'),
+              _filePickerField(context),
+            ],
           ),
         ),
+        const SizedBox(height: 28),
+        _uploadButton(),
       ],
     );
   }
 
-  Widget _buildHeaderInfo(BuildContext context) {
+  // ---------------- HEADER ----------------
+  Widget _buildHeaderCard() {
     return Container(
-      width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.grey[100],
-        borderRadius: BorderRadius.circular(8),
+        color: AppColors.primary.withOpacity(0.06),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AppText(
-                      'Faculty name',
-                      style: AppTextStyle.bodySmall,
-                      color: AppColors.textSecondary,
-                    ),
-                    const SizedBox(height: 4),
-                    AppText(
-                      controller.facultyName.value,
-                      style: AppTextStyle.bodyMedium,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary,
-                    ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    AppText(
-                      'Subject',
-                      style: AppTextStyle.bodySmall,
-                      color: AppColors.textSecondary,
-                    ),
-                    const SizedBox(height: 4),
-                    AppText(
-                      controller.subject.value,
-                      style: AppTextStyle.bodyMedium,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary,
-                    ),
-                  ],
-                ),
-              ),
-            ],
+          _headerItem('Faculty', controller.facultyName.value),
+          const SizedBox(width: 12),
+          _headerItem('Subject', controller.subject.value, alignEnd: true),
+        ],
+      ),
+    );
+  }
+
+  Widget _headerItem(String label, String value, {bool alignEnd = false}) {
+    return Expanded(
+      child: Column(
+        crossAxisAlignment:
+        alignEnd ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+        children: [
+          AppText(
+            label.toUpperCase(),
+            style: AppTextStyle.bodySmall,
+            color: AppColors.textSecondary,
+          ),
+          const SizedBox(height: 4),
+          AppText(
+            value,
+            style: AppTextStyle.bodyMedium,
+            fontWeight: FontWeight.w600,
           ),
         ],
       ),
     );
   }
 
-  Widget _buildLabel(String text) {
-    return AppText(
-      text,
-      style: AppTextStyle.bodyLarge,
-      fontWeight: FontWeight.w600,
-      color: AppColors.textPrimary,
+  // ---------------- SECTION CARD ----------------
+  Widget _buildSectionCard({
+    required String title,
+    required Widget child,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AppText(
+            title,
+            fontWeight: FontWeight.w600,
+            fontSize: 16,
+          ),
+          const SizedBox(height: 16),
+          child,
+        ],
+      ),
     );
   }
 
-  Widget _buildTextField({
+  // ---------------- INPUTS ----------------
+  Widget _label(String text) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: AppText(
+        text,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textPrimary,
+      ),
+    );
+  }
+
+  Widget _textField({
     required TextEditingController controller,
-    required String hintText,
+    required String hint,
     required int maxLength,
     required void Function(String) onChanged,
     int maxLines = 1,
@@ -185,41 +162,26 @@ class MyLibraryContent extends GetView<MyLibraryController> {
       maxLength: maxLength,
       maxLines: maxLines,
       decoration: InputDecoration(
-        hintText: hintText,
-        hintStyle: TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w400,
-          color: Colors.grey[600],
-        ),
+        hintText: hint,
         filled: true,
-        fillColor: Colors.grey[100],
+        fillColor: AppColors.backgroundLight,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide.none,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: AppColors.primary, width: 2),
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: AppColors.primary),
         ),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 16,
-        ),
+        contentPadding:
+        const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         counterText: '',
-      ),
-      style: const TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.w400,
-        color: AppColors.textPrimary,
       ),
     );
   }
 
-  Widget _buildFileNameField(BuildContext context) {
+  // ---------------- FILE PICKER ----------------
+  Widget _filePickerField(BuildContext context) {
     return Row(
       children: [
         Expanded(
@@ -227,76 +189,86 @@ class MyLibraryContent extends GetView<MyLibraryController> {
             controller: controller.fileNameController,
             onChanged: controller.updateFileName,
             decoration: InputDecoration(
-              hintText: 'PDF file name (exclude .pdf)',
-              hintStyle: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w400,
-                color: Colors.grey[600],
-              ),
+              hintText: 'PDF file name (without .pdf)',
               filled: true,
-              fillColor: Colors.grey[100],
+              fillColor: AppColors.backgroundLight,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: BorderSide.none,
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(14),
                 borderSide: BorderSide.none,
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: const BorderSide(
-                  color: AppColors.primary,
-                  width: 2,
-                ),
+                borderRadius: BorderRadius.circular(14),
+                borderSide: const BorderSide(color: AppColors.primary),
               ),
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 16,
-              ),
-            ),
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w400,
-              color: AppColors.textPrimary,
+              contentPadding:
+              const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             ),
           ),
         ),
         const SizedBox(width: 12),
-        IconButton(
-          onPressed: () async {
-            // TODO: Implement file picker when file_picker package is added
-            // For now, show a dialog to enter file name manually
-            Get.dialog(
-              AlertDialog(
-                title: const AppText('Select PDF File'),
-                content: const AppText(
-                  'File picker will be implemented when file_picker package is added.',
-                  style: AppTextStyle.bodyMedium,
-                ),
-                actions: [
-                  TextButton(
-                    onPressed: () => Get.back(),
-                    child: const AppText('OK'),
-                  ),
-                ],
-              ),
-            );
+        InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: () {
+            // AlertDialog(
+            //   title: const AppText('Select PDF File'),
+            //   content: const AppText(
+            //     'File picker will be implemented later.',
+            //   ),
+            //   actions: [
+            //     TextButton(
+            //       onPressed: Get.back,
+            //       child: const AppText('OK'),
+            //     ),
+            //   ],
+            // )
           },
-          icon: const Icon(
-            Icons.attach_file,
-            color: AppColors.primary,
-            size: 24,
-          ),
-          style: IconButton.styleFrom(
-            backgroundColor: Colors.grey[100],
-            padding: const EdgeInsets.all(12),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
+          child: Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: const Icon(
+              Icons.attach_file,
+              color: AppColors.primary,
             ),
           ),
         ),
       ],
+    );
+  }
+
+  // ---------------- UPLOAD BUTTON ----------------
+  Widget _uploadButton() {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        onPressed:
+        controller.isLoading.value ? null : controller.uploadReadingMaterial,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primary,
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          shape:
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        ),
+        child: Obx(
+              () => controller.isLoading.value
+              ? const SizedBox(
+            height: 22,
+            width: 22,
+            child: CircularProgressIndicator(
+              strokeWidth: 2,
+              valueColor:
+              AlwaysStoppedAnimation(AppColors.textWhite),
+            ),
+          )
+              : const AppText(
+            'Upload Material',
+            fontWeight: FontWeight.w600,
+            color: AppColors.textWhite,
+          ),
+        ),
+      ),
     );
   }
 }

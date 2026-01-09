@@ -2,6 +2,8 @@ import 'package:go_router/go_router.dart';
 import 'package:suguna_teachers_app/core/routes/app_routes.dart';
 import 'package:suguna_teachers_app/modules/home/bindings/home_binding.dart';
 import 'package:suguna_teachers_app/modules/home/views/home_view.dart';
+import 'package:suguna_teachers_app/modules/student_profile/bindings/student_profile_binding.dart';
+import 'package:suguna_teachers_app/modules/student_profile/views/student_profile_view.dart';
 import 'package:suguna_teachers_app/modules/timetable/bindings/timetable_binding.dart';
 import 'package:suguna_teachers_app/modules/timetable/views/timetable_view.dart';
 import 'package:suguna_teachers_app/modules/batch_control/bindings/batch_control_binding.dart';
@@ -93,6 +95,14 @@ class RouteConfig {
         builder: (context, state) {
           AttendanceBinding().dependencies();
           return const AttendanceView();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.studentProfile,
+        name: 'studentProfile',
+        builder: (context, state) {
+          StudentProfileBinding().dependencies();
+          return const StudentProfileView();
         },
       ),
     ],

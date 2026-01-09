@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:suguna_teachers_app/core/routes/app_routes.dart';
 import 'package:suguna_teachers_app/core/theme/app_colors.dart';
 import 'package:suguna_teachers_app/core/utils/responsive_helper.dart';
 import 'package:suguna_teachers_app/modules/student_performance_report/controllers/student_performance_report_controller.dart';
@@ -11,372 +13,260 @@ class StudentPerformanceReportContent
   @override
   Widget build(BuildContext context) {
     return Obx(
-      () => controller.isLoading.value
+          () => controller.isLoading.value
           ? const Center(child: CircularProgressIndicator())
-          : Column(
-              children: [
-                // Report Header (Light Grey Background)
-                _buildReportHeader(context),
-                // Table Header (Blue Background)
-                _buildTableHeader(context),
-                // Student Performance Table (Scrollable)
-                Expanded(child: _buildStudentTable(context)),
-              ],
-            ),
-    );
-  }
-
-  Widget _buildReportHeader(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      color: Colors.grey[300],
-      padding: ResponsiveHelper.getHorizontalPadding(
-        context,
-      ).copyWith(top: 16, bottom: 16),
-      child: ResponsiveHelper.isTablet(context)
-          ? Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 800),
-                child: _buildHeaderContent(context),
-              ),
-            )
-          : _buildHeaderContent(context),
-    );
-  }
-
-  Widget _buildHeaderContent(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Batch code',
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.textSecondary,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                controller.batchCode.value,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-            ],
-          ),
+          : Scaffold(
+        backgroundColor: AppColors.backgroundLight,
+        body: Column(
+          children: [
+            _buildHeader(context),
+            _buildLegend(),
+            Expanded(child: _buildStudentList(context)),
+          ],
         ),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Subject',
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.textSecondary,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                controller.subject.value,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildTableHeader(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      color: AppColors.info,
-      padding: ResponsiveHelper.getHorizontalPadding(
-        context,
-      ).copyWith(top: 12, bottom: 12),
-      child: ResponsiveHelper.isTablet(context)
-          ? Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 800),
-                child: _buildHeaderRow(context),
-              ),
-            )
-          : _buildHeaderRow(context),
-    );
-  }
-
-  Widget _buildHeaderRow(BuildContext context) {
-    final isTablet = ResponsiveHelper.isTablet(context);
-    final iconSize = isTablet ? 20.0 : 18.0;
-    final headerFontSize = isTablet ? 12.0 : 11.0;
-    final subHeaderFontSize = isTablet ? 11.0 : 10.0;
-    final cgpaWidth = isTablet ? 140.0 : 110.0;
-
-    return Row(
-      children: [
-        // Icon + Enrolment number and Student name (stacked)
-        SizedBox(
-          width: isTablet ? 40 : 32,
-          child: Icon(
-            Icons.bar_chart,
-            color: AppColors.textWhite,
-            size: iconSize,
-          ),
-        ),
-        SizedBox(width: isTablet ? 8 : 6),
-        Expanded(
-          flex: 3,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Enrolment number',
-                style: TextStyle(
-                  fontSize: headerFontSize,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.textWhite,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                'Student name',
-                style: TextStyle(
-                  fontSize: headerFontSize,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.textWhite,
-                ),
-              ),
-            ],
-          ),
-        ),
-        // CGPA with sub-headers
-        SizedBox(
-          width: cgpaWidth,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(
-                'CGPA',
-                style: TextStyle(
-                  fontSize: headerFontSize,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.textWhite,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Flexible(
-                    child: Text(
-                      'Asgn',
-                      style: TextStyle(
-                        fontSize: subHeaderFontSize,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.textWhite,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  Flexible(
-                    child: Text(
-                      'Test',
-                      style: TextStyle(
-                        fontSize: subHeaderFontSize,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.textWhite,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  Flexible(
-                    child: Text(
-                      'Net',
-                      style: TextStyle(
-                        fontSize: subHeaderFontSize,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.textWhite,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildStudentTable(BuildContext context) {
-    return Obx(
-      () => ListView.builder(
-        padding: EdgeInsets.zero,
-        itemCount: controller.studentPerformanceItems.length,
-        itemBuilder: (context, index) {
-          final item = controller.studentPerformanceItems[index];
-          final isEven = index % 2 == 0;
-
-          return Container(
-            color: isEven ? AppColors.backgroundLight : Colors.grey[100],
-            child: ResponsiveHelper.isTablet(context)
-                ? Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 800),
-                      child: Padding(
-                        padding: ResponsiveHelper.getHorizontalPadding(context),
-                        child: _buildStudentRow(context, item),
-                      ),
-                    ),
-                  )
-                : Padding(
-                    padding: ResponsiveHelper.getHorizontalPadding(context),
-                    child: _buildStudentRow(context, item),
-                  ),
-          );
-        },
       ),
     );
   }
 
-  Widget _buildStudentRow(BuildContext context, StudentPerformanceItem item) {
-    final isTablet = ResponsiveHelper.isTablet(context);
-    final iconSize = isTablet ? 20.0 : 18.0;
-    final fontSize = isTablet ? 13.0 : 12.0;
-    final scoreFontSize = isTablet ? 12.0 : 11.0;
-    final cgpaWidth = isTablet ? 140.0 : 110.0;
-    final padding = isTablet
-        ? const EdgeInsets.symmetric(horizontal: 16, vertical: 12)
-        : const EdgeInsets.symmetric(horizontal: 12, vertical: 10);
-
+  // ---------------- HEADER (TONAL) ----------------
+  Widget _buildHeader(BuildContext context) {
     return Container(
-      padding: padding,
-      child: Row(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withOpacity(0.06),
+        border: const Border(
+          bottom: BorderSide(color: AppColors.border),
+        ),
+      ),
+      child: ResponsiveHelper.isTablet(context)
+          ? ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 900),
+        child: _headerContent(),
+      )
+          : _headerContent(),
+    );
+  }
+
+  Widget _headerContent() {
+    return Row(
+      children: [
+        _headerItem('Batch', controller.batchCode.value),
+        _divider(),
+        _headerItem('Subject', controller.subject.value),
+      ],
+    );
+  }
+
+  Widget _headerItem(String label, String value) {
+    return Expanded(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Icon
-          SizedBox(
-            width: isTablet ? 40 : 32,
-            child: Icon(
-              Icons.bar_chart,
+          Text(
+            label.toUpperCase(),
+            style: const TextStyle(
+              fontSize: 11,
+              letterSpacing: 0.5,
               color: AppColors.textSecondary,
-              size: iconSize,
             ),
           ),
-          SizedBox(width: isTablet ? 8 : 6),
-          // Enrolment number and Student name
+          const SizedBox(height: 6),
+          Text(
+            value,
+            style: const TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textPrimary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _divider() {
+    return Container(
+      width: 1,
+      height: 36,
+      margin: const EdgeInsets.symmetric(horizontal: 12),
+      color: AppColors.border,
+    );
+  }
+
+  // ---------------- LEGEND ----------------
+  Widget _buildLegend() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: const BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: AppColors.border),
+        ),
+      ),
+      child: Row(
+        children: const [
+          Expanded(flex: 3,child: SizedBox.shrink()),
+          _LegendDot(label: 'Asgn', color: Colors.blue),
+          _LegendDot(label: 'Test', color: Colors.green),
+          _LegendDot(label: 'Net', color: Colors.pink),
+          // SizedBox(width: 12),
+          // _LegendDot(label: 'Net (High)', color: Colors.orange),
+        ],
+      ),
+    );
+  }
+
+  // ---------------- STUDENT LIST ----------------
+  Widget _buildStudentList(BuildContext context) {
+    return Obx(() {
+      final items = controller.studentPerformanceItems;
+
+      if (items.isEmpty) {
+        return const Center(
+          child: Text(
+            'No performance data available',
+            style: TextStyle(color: AppColors.textSecondary),
+          ),
+        );
+      }
+
+      return ListView.separated(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+        itemCount: items.length,
+        separatorBuilder: (_, __) =>
+        const Divider(height: 1, color: AppColors.border),
+        itemBuilder: (_, index) {
+          return _studentRow(items[index],context);
+        },
+      );
+    });
+  }
+
+  // ---------------- STUDENT ROW (FLAT) ----------------
+  Widget _studentRow(StudentPerformanceItem item,BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: 18,
+            backgroundColor: AppColors.primary.withOpacity(0.12),
+            child: const Icon(
+              Icons.person,
+              size: 18,
+              color: AppColors.primary,
+            ),
+          ),
+          const SizedBox(width: 12),
+
+          // Student Info
           Expanded(
             flex: 3,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  item.enrolmentNumber,
-                  style: TextStyle(
-                    fontSize: fontSize,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.textPrimary,
-                    decoration: TextDecoration.underline,
+                InkWell(
+                  onTap: () {
+                    context.push(AppRoutes.studentProfile);
+                  },
+                  child: Text(
+                    item.studentName.toUpperCase(),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 14,
+                    ),
                   ),
                 ),
-                SizedBox(height: isTablet ? 4 : 3),
+                const SizedBox(height: 2),
                 Text(
-                  item.studentName.toUpperCase(),
-                  style: TextStyle(
-                    fontSize: fontSize,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
+                  item.enrolmentNumber,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppColors.textSecondary,
+                    decoration: TextDecoration.underline,
                   ),
-                  maxLines: isTablet ? 2 : 3,
-                  overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),
           ),
-          // CGPA scores
-          SizedBox(
-            width: cgpaWidth,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                // CGPA (can be empty)
-                SizedBox(height: isTablet ? 4 : 2),
-                Text(
-                  item.cgpa ?? '',
-                  style: TextStyle(
-                    fontSize: scoreFontSize,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-                SizedBox(height: isTablet ? 8 : 6),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    // Asgn
-                    Flexible(
-                      child: Text(
-                        item.asgnScore.toStringAsFixed(2),
-                        style: TextStyle(
-                          fontSize: scoreFontSize,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.textPrimary,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                    // Test
-                    Flexible(
-                      child: Text(
-                        item.testScore.toStringAsFixed(2),
-                        style: TextStyle(
-                          fontSize: scoreFontSize,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.textPrimary,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                    // Net (with color coding)
-                    Flexible(
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: isTablet ? 8 : 6,
-                          vertical: 2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: item.isHighNetScore
-                              ? Colors.orange[300]
-                              : Colors.pink[300],
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Text(
-                          item.netScore.toStringAsFixed(2),
-                          style: TextStyle(
-                            fontSize: scoreFontSize,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.textPrimary,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+
+          // Scores
+          _score(item.asgnScore, Colors.blue),
+          _score(item.testScore, Colors.green),
+          _netScore(item.netScore, item.isHighNetScore),
+        ],
+      ),
+    );
+  }
+
+  // ---------------- SCORE DOTS ----------------
+  Widget _score(double value, Color color) {
+    return SizedBox(
+      width: 56,
+      child: Column(
+        children: [
+          Text(
+            value.toStringAsFixed(2),
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _netScore(double value, bool high) {
+    final color = high ? Colors.orange : Colors.pink;
+
+    return SizedBox(
+      width: 56,
+      child: Column(
+        children: [
+          Text(
+            value.toStringAsFixed(2),
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------------- LEGEND WIDGET ----------------
+class _LegendDot extends StatelessWidget {
+  final String label;
+  final Color color;
+
+  const _LegendDot({required this.label, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 56,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            width: 8,
+            height: 8,
+            decoration: BoxDecoration(
+              color: color,
+              shape: BoxShape.circle,
+            ),
+          ),
+          const SizedBox(width: 4),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 11,
+              color: AppColors.textSecondary,
             ),
           ),
         ],

@@ -11,246 +11,173 @@ class AssignmentControlContent extends GetView<AssignmentControlController> {
   @override
   Widget build(BuildContext context) {
     return Obx(
-      () => controller.isLoading.value
+          () =>
+      controller.isLoading.value
           ? const Center(child: CircularProgressIndicator())
-          : Column(
-              children: [
-                // Information Section (Grey)
-                _buildInfoSection(context),
-                // Table Header (Blue)
-                _buildTableHeader(context),
-                // Assignment Table (Scrollable)
-                Expanded(child: _buildAssignmentTable(context)),
-              ],
-            ),
+          : Scaffold(
+        backgroundColor: AppColors.backgroundLight,
+        body: Column(
+          children: [
+            _buildHeader(context),
+            Expanded(child: _buildAccordionList(context)),
+          ],
+        ),
+      ),
     );
   }
 
-  Widget _buildInfoSection(BuildContext context) {
+  // ---------------- HEADER ----------------
+  Widget _buildHeader(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: Colors.grey[300],
-      padding: ResponsiveHelper.getHorizontalPadding(
-        context,
-      ).copyWith(top: 16, bottom: 16),
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
+      decoration: const BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: AppColors.border),
+        ),
+      ),
       child: ResponsiveHelper.isTablet(context)
-          ? Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 800),
-                child: _buildInfoContent(context),
-              ),
-            )
-          : _buildInfoContent(context),
+          ? ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 900),
+        child: _headerContent(),
+      )
+          : _headerContent(),
     );
   }
 
-  Widget _buildInfoContent(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: _buildInfoColumn('Subject', controller.subject.value, context),
-        ),
-        Expanded(
-          child: _buildInfoColumn('Class', controller.className.value, context),
-        ),
-        Expanded(
-          child: _buildInfoColumn(
-            'Batch code',
-            controller.batchCode.value,
-            context,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildInfoColumn(String label, String value, BuildContext context) {
+  Widget _headerContent() {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         AppText(
-          label,
-          style: AppTextStyle.bodySmall,
-          color: AppColors.textSecondary,
+          controller.subject.value,
+          fontWeight: FontWeight.w600,
+          fontSize: 18,
         ),
         const SizedBox(height: 4),
         AppText(
-          value,
-          style: AppTextStyle.bodyMedium,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimary,
+          '${controller.className.value} • ${controller.batchCode.value}',
+          color: AppColors.textSecondary,
         ),
       ],
     );
   }
 
-  Widget _buildTableHeader(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      color: AppColors.info,
-      padding: ResponsiveHelper.getHorizontalPadding(
-        context,
-      ).copyWith(top: 12, bottom: 12),
-      child: ResponsiveHelper.isTablet(context)
-          ? Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 800),
-                child: _buildHeaderRow(context),
-              ),
-            )
-          : _buildHeaderRow(context),
+  // ---------------- ACCORDION LIST ----------------
+  Widget _buildAccordionList(BuildContext context) {
+    final grouped = <int, List<AssignmentItem>>{};
+
+    for (final item in controller.assignmentItems) {
+      grouped.putIfAbsent(item.phase, () => []).add(item);
+    }
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+      children: grouped.entries.map((entry) {
+        return _phaseAccordion(
+          context: context,
+          phase: entry.key,
+          items: entry.value,
+        );
+      }).toList(),
     );
   }
 
-  Widget _buildHeaderRow(BuildContext context) {
-    final isTablet = ResponsiveHelper.isTablet(context);
-    final headerFontSize = isTablet ? 14.0 : 12.0;
-
-    return Row(
-      children: [
-        SizedBox(
-          width: isTablet ? 70 : 60,
-          child: AppText(
-            'Phase',
-            style: AppTextStyle.bodyMedium,
-            fontWeight: FontWeight.w600,
-            fontSize: headerFontSize,
-            color: AppColors.textWhite,
-          ),
-        ),
-        Expanded(
-          flex: 2,
-          child: AppText(
-            'Chapter',
-            style: AppTextStyle.bodyMedium,
-            fontWeight: FontWeight.w600,
-            fontSize: headerFontSize,
-            color: AppColors.textWhite,
-          ),
-        ),
-        Expanded(
-          flex: 3,
-          child: AppText(
-            'Topic Group',
-            style: AppTextStyle.bodyMedium,
-            fontWeight: FontWeight.w600,
-            fontSize: headerFontSize,
-            color: AppColors.textWhite,
-          ),
-        ),
-        SizedBox(
-          width: isTablet ? 80 : 70,
-          child: AppText(
-            'Status',
-            style: AppTextStyle.bodyMedium,
-            fontWeight: FontWeight.w600,
-            fontSize: headerFontSize,
-            color: AppColors.textWhite,
-            textAlign: TextAlign.center,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildAssignmentTable(BuildContext context) {
-    return Obx(
-      () => ListView.builder(
-        padding: EdgeInsets.zero,
-        itemCount: controller.assignmentItems.length,
-        itemBuilder: (context, index) {
-          final item = controller.assignmentItems[index];
-          final isLastInPhase =
-              index == controller.assignmentItems.length - 1 ||
-              controller.assignmentItems[index + 1].phase != item.phase;
-          final isEven = index % 2 == 0;
-
-          return Container(
-            color: isEven ? AppColors.backgroundLight : Colors.grey[100],
-            child: ResponsiveHelper.isTablet(context)
-                ? Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 800),
-                      child: Padding(
-                        padding: ResponsiveHelper.getHorizontalPadding(context),
-                        child: _buildTableRow(context, item, isLastInPhase),
-                      ),
-                    ),
-                  )
-                : Padding(
-                    padding: ResponsiveHelper.getHorizontalPadding(context),
-                    child: _buildTableRow(context, item, isLastInPhase),
-                  ),
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _buildTableRow(
-    BuildContext context,
-    AssignmentItem item,
-    bool isLastInPhase,
-  ) {
-    final isTablet = ResponsiveHelper.isTablet(context);
-    final fontSize = isTablet ? 14.0 : 12.0;
-    final padding = isTablet
-        ? const EdgeInsets.symmetric(horizontal: 16, vertical: 12)
-        : const EdgeInsets.symmetric(horizontal: 12, vertical: 10);
+  Widget _phaseAccordion({
+    required BuildContext context,
+    required int phase,
+    required List<AssignmentItem> items,
+  }) {
+    final completed = items
+        .where((e) => e.isCompleted)
+        .length;
 
     return Container(
-      padding: padding,
+      margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.border,
-            width: isLastInPhase ? 2 : 1,
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Theme(
+        data: Theme.of(context).copyWith(
+          dividerColor: Colors.transparent,
+        ),
+        child: ExpansionTile(
+          tilePadding:
+          const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          childrenPadding:
+          const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          title: Row(
+            children: [
+              _phaseBadge(phase),
+              const SizedBox(width: 12),
+              Expanded(
+                child: AppText(
+                  'Phase $phase',
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              AppText(
+                '$completed / ${items.length}',
+                color: AppColors.textSecondary,
+              ),
+            ],
           ),
+          children: items.map((item) {
+            return _assignmentRow(item);
+          }).toList(),
         ),
       ),
+    );
+  }
+
+
+
+  Widget _phaseBadge(int phase) {
+    return Container(
+      width: 28,
+      height: 28,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: AppColors.primary.withOpacity(0.12),
+        shape: BoxShape.circle,
+      ),
+      child: AppText(
+        phase.toString(),
+        fontWeight: FontWeight.w600,
+        color: AppColors.primary,
+      ),
+    );
+  }
+
+  // ---------------- ASSIGNMENT ROW ----------------
+  Widget _assignmentRow(AssignmentItem item) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: isTablet ? 70 : 60,
-            child: AppText(
-              item.phase.toString(),
-              style: AppTextStyle.bodyMedium,
-              fontSize: fontSize,
-              color: AppColors.textPrimary,
-            ),
+          Checkbox(
+            value: item.isCompleted,
+            activeColor: AppColors.primary,
+            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            onChanged: (_) => controller.toggleCompletion(item),
           ),
+          const SizedBox(width: 8),
           Expanded(
-            flex: 2,
-            child: AppText(
-              item.chapter,
-              style: AppTextStyle.bodyMedium,
-              fontSize: fontSize,
-              color: AppColors.textPrimary,
-              maxLines: isTablet ? null : 2,
-            ),
-          ),
-          Expanded(
-            flex: 3,
-            child: AppText(
-              item.topicGroup,
-              style: AppTextStyle.bodyMedium,
-              fontSize: fontSize,
-              color: AppColors.textPrimary,
-              maxLines: isTablet ? null : 2,
-            ),
-          ),
-          SizedBox(
-            width: isTablet ? 80 : 70,
-            child: Center(
-              child: Checkbox(
-                value: item.isCompleted,
-                onChanged: (value) {
-                  controller.toggleCompletion(item);
-                },
-                activeColor: AppColors.primary,
-                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText(
+                  item.chapter,
+                  fontWeight: FontWeight.w600,
+                ),
+                const SizedBox(height: 2),
+                AppText(
+                  item.topicGroup,
+                  color: AppColors.textSecondary,
+                ),
+              ],
             ),
           ),
         ],

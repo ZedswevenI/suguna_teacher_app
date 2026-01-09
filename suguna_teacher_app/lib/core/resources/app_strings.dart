@@ -22,4 +22,16 @@ class AppStrings {
   static const String submit = 'Submit';
   static const String back = 'Back';
   static const String close = 'Close';
+
+  static const String myProfileTitle = 'myPROFILE';
+  static const String name = 'Name';
+  static const String enrolmentNo = 'Enrolment No.';
+  static const String programName = 'Program Name';
+  static const String batchCode = 'Batch Code';
+  static const String studyCentre = 'Study Centre';
+  static const String updateProfile = 'Update Profile';
+  static const String profileUpdated = 'Profile updated successfully';
+  static const String profileUpdateFailed = 'Failed to update profile';
+  static const String profileLoadFailed = 'Failed to load profile data';
+
 }

@@ -8,4 +8,6 @@ class AppRoutes {
   static const String phasePlan = '/phase-plan';
   static const String myLibrary = '/my-library';
   static const String attendance = '/attendance';
+  static const String studentProfile = '/student_profile';
+
 }
