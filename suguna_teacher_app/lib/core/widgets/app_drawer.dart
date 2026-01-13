@@ -45,15 +45,51 @@ class AppDrawer extends StatelessWidget {
               children: [
                 _buildMenuItem(
                   context,
+                  icon: Icons.dashboard,
+                  title: 'Dashboard',
+                  route: AppRoutes.dashboard,
+                ),
+                _buildMenuItem(
+                  context,
                   icon: Icons.schedule,
                   title: 'Timetable',
                   route: AppRoutes.timetable,
                 ),
+                // _buildMenuItem(
+                //   context,
+                //   icon: Icons.groups,
+                //   title: 'Batch Control',
+                //   route: AppRoutes.batchControl,
+                // ),
                 _buildMenuItem(
                   context,
-                  icon: Icons.groups,
-                  title: 'Batch Control',
-                  route: AppRoutes.batchControl,
+                  icon: Icons.auto_graph,
+                  title: 'Performance Report',
+                  route: AppRoutes.studentPerformanceReport,
+                ),
+                _buildMenuItem(
+                  context,
+                  icon: Icons.auto_graph,
+                  title: 'Batch Performance Report',
+                  route: AppRoutes.batchPerformanceReport,
+                ),
+                _buildMenuItem(
+                  context,
+                  icon: Icons.assignment,
+                  title: 'Assignment Control',
+                  route: AppRoutes.assignmentControl,
+                ),
+                _buildMenuItem(
+                  context,
+                  icon: Icons.next_plan_outlined,
+                  title: 'Phase Plan',
+                  route: AppRoutes.phasePlan,
+                ),
+                _buildMenuItem(
+                  context,
+                  icon: Icons.local_library,
+                  title: 'My Library',
+                  route: AppRoutes.myLibrary,
                 ),
                 const Divider(),
                 _buildLogoutMenuItem(context),
@@ -82,10 +118,20 @@ class AppDrawer extends StatelessWidget {
         // Change view in home controller instead of navigating
         if (route == AppRoutes.timetable) {
           homeController.showTimetable();
-        } else if (route == AppRoutes.batchControl) {
-          homeController.showBatchControl();
+        } else if (route == AppRoutes.dashboard) {
+          homeController.showDashboard();
         } else if (route == AppRoutes.home) {
           homeController.showTimetable(); // Default to timetable
+        } else if (route == AppRoutes.studentPerformanceReport) {
+          homeController.showPerformance(); // Default to timetable
+        }else if (route == AppRoutes.batchPerformanceReport) {
+          homeController.showBatchPerformance(); // Default to timetable
+        }else if (route == AppRoutes.assignmentControl) {
+          homeController.showAssignmentControl(); // Default to timetable
+        }else if (route == AppRoutes.phasePlan) {
+          homeController.showPhasePlan(); // Default to timetable
+        }else if (route == AppRoutes.myLibrary) {
+          homeController.showMyLibrary(); // Default to timetable
         }
       },
     );

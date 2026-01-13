@@ -34,27 +34,27 @@ class BatchControlContent extends GetView<BatchControlController> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Select Action Dropdown
-        _buildLabel('Select action'),
-        const SizedBox(height: 8),
-        _buildDropdown<String>(
-          value: controller.selectedAction.value,
-          items: controller.actionOptions.map((action) {
-            return DropdownMenuItem<String>(
-              value: action,
-              child: Text(
-                action,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-            );
-          }).toList(),
-          onChanged: controller.selectAction,
-          hint: 'Select action',
-        ),
-        const SizedBox(height: 24),
+        // _buildLabel('Select action'),
+        // const SizedBox(height: 8),
+        // _buildDropdown<String>(
+        //   value: controller.selectedAction.value,
+        //   items: controller.actionOptions.map((action) {
+        //     return DropdownMenuItem<String>(
+        //       value: action,
+        //       child: Text(
+        //         action,
+        //         style: const TextStyle(
+        //           fontSize: 16,
+        //           fontWeight: FontWeight.w400,
+        //           color: AppColors.textPrimary,
+        //         ),
+        //       ),
+        //     );
+        //   }).toList(),
+        //   onChanged: controller.selectAction,
+        //   hint: 'Select action',
+        // ),
+        // const SizedBox(height: 24),
 
         // Select Batch Code Dropdown
         _buildLabel('Select batch code'),

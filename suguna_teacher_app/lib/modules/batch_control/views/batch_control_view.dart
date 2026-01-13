@@ -10,7 +10,7 @@ class BatchControlView extends GetView<BatchControlController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppAppBar(title: 'Batch Control'),
+      appBar: AppAppBar(title: controller.selectedAction.value ?? ""),
       body: const BatchControlContent(),
     );
   }

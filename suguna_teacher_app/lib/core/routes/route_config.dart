@@ -1,7 +1,9 @@
 import 'package:go_router/go_router.dart';
 import 'package:suguna_teachers_app/core/routes/app_routes.dart';
+import 'package:suguna_teachers_app/modules/chats/chat_conversation_ui.dart';
 import 'package:suguna_teachers_app/modules/home/bindings/home_binding.dart';
 import 'package:suguna_teachers_app/modules/home/views/home_view.dart';
+import 'package:suguna_teachers_app/modules/my_tasks/tasks_list_screen.dart';
 import 'package:suguna_teachers_app/modules/student_profile/bindings/student_profile_binding.dart';
 import 'package:suguna_teachers_app/modules/student_profile/views/student_profile_view.dart';
 import 'package:suguna_teachers_app/modules/timetable/bindings/timetable_binding.dart';
@@ -20,6 +22,8 @@ import 'package:suguna_teachers_app/modules/my_library/bindings/my_library_bindi
 import 'package:suguna_teachers_app/modules/my_library/views/my_library_view.dart';
 import 'package:suguna_teachers_app/modules/attendance/bindings/attendance_binding.dart';
 import 'package:suguna_teachers_app/modules/attendance/views/attendance_view.dart';
+
+import '../../modules/chats/chat_screen.dart';
 
 class RouteConfig {
   static final GoRouter router = GoRouter(
@@ -103,6 +107,27 @@ class RouteConfig {
         builder: (context, state) {
           StudentProfileBinding().dependencies();
           return const StudentProfileView();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.tasksList,
+        name: 'taskList',
+        builder: (context, state) {
+          return const TasksListScreen();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.chats,
+        name: 'chats',
+        builder: (context, state) {
+          return const ChatHomeView();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.chatView,
+        name: 'conversations',
+        builder: (context, state) {
+          return const ChatConversationUi();
         },
       ),
     ],

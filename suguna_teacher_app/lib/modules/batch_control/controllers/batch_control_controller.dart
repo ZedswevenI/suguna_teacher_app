@@ -5,6 +5,9 @@ import 'package:suguna_teachers_app/core/routes/route_config.dart';
 class BatchControlController extends GetxController {
   var isLoading = false.obs;
 
+
+  static BatchControlController get to => Get.find();
+
   // Action options
   final actionOptions = [
     'Student Performance Report',

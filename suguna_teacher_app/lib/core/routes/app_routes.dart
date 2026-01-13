@@ -1,5 +1,6 @@
 class AppRoutes {
   static const String home = '/home';
+  static const String dashboard = '/dashboard';
   static const String timetable = '/timetable';
   static const String batchControl = '/batch-control';
   static const String studentPerformanceReport = '/student-performance-report';
@@ -9,5 +10,8 @@ class AppRoutes {
   static const String myLibrary = '/my-library';
   static const String attendance = '/attendance';
   static const String studentProfile = '/student_profile';
+  static const String tasksList = '/task_list';
+  static const String chats = '/chat_list';
+  static const String chatView = '/chat_view';
 
 }
