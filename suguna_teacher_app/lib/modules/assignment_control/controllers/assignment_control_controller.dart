@@ -113,6 +113,7 @@ class AssignmentControlController extends GetxController {
   var subjects = <SubjectModel>[].obs;
   var batches = <BatchModel>[].obs;
   var topics = <TopicModel>[].obs;
+  var topicsWithTests = <String>{}.obs; // Track which topics have tests
 
   // Selected Values
   var selectedSubject = Rxn<SubjectModel>();
@@ -279,6 +280,17 @@ class AssignmentControlController extends GetxController {
         topics.value = data
             .map((json) => TopicModel.fromJson(json as Map<String, dynamic>))
             .toList();
+
+        // Check which topics have tests (enabledTestCount > 0)
+        topicsWithTests.clear();
+        topicsWithTests.addAll(
+          topics
+              .where((topic) => topic.enabledTestCount > 0)
+              .map((topic) => topic.topicId),
+        );
+
+        // Also check topics that might have tests by calling API for each topic
+        _checkTopicsForTests();
       }
     } catch (e) {
       Get.snackbar(
@@ -289,6 +301,42 @@ class AssignmentControlController extends GetxController {
     } finally {
       isLoadingTopics.value = false;
     }
+  }
+
+  Future<void> _checkTopicsForTests() async {
+    final entiId = tenantId;
+    final subject = selectedSubject.value;
+    final batch = selectedBatch.value;
+
+    if (entiId == null || subject == null || batch == null) {
+      return;
+    }
+
+    // Check each topic to see if it has tests
+    for (final topic in topics) {
+      try {
+        final response = await _assignmentService.getEnabledTestsByTopic(
+          entiId: entiId,
+          batchId: batch.id,
+          classNo: batch.classNo,
+          subjectId: subject.id,
+          topicId: topic.topicId,
+        );
+
+        if (response['status'] == true && response['data'] != null) {
+          final List<dynamic> testData = response['data'] as List<dynamic>;
+          if (testData.isNotEmpty) {
+            topicsWithTests.add(topic.topicId);
+          }
+        }
+      } catch (e) {
+        // Silently fail for individual topic checks
+      }
+    }
+  }
+
+  bool topicHasTests(String topicId) {
+    return topicsWithTests.contains(topicId);
   }
 
   void toggleCompletion(AssignmentItem item) {

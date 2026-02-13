@@ -86,6 +86,7 @@ class TestModel {
   final String testCode;
   final bool enabled;
   final String? description;
+  final int? testNo;
 
   TestModel({
     required this.testId,
@@ -93,6 +94,7 @@ class TestModel {
     required this.testCode,
     required this.enabled,
     this.description,
+    this.testNo,
   });
 
   factory TestModel.fromJson(Map<String, dynamic> json) {
@@ -102,6 +104,25 @@ class TestModel {
       testCode: json['testCode'] ?? '',
       enabled: json['enabled'] ?? false,
       description: json['description'] as String?,
+      testNo: json['testNo'] as int?,
+    );
+  }
+
+  TestModel copyWith({
+    String? testId,
+    String? testName,
+    String? testCode,
+    bool? enabled,
+    String? description,
+    int? testNo,
+  }) {
+    return TestModel(
+      testId: testId ?? this.testId,
+      testName: testName ?? this.testName,
+      testCode: testCode ?? this.testCode,
+      enabled: enabled ?? this.enabled,
+      description: description ?? this.description,
+      testNo: testNo ?? this.testNo,
     );
   }
 }
@@ -112,6 +133,7 @@ class EnableTestByTopicsController extends GetxController {
 
   var isLoadingTests = false.obs;
   var tests = <TestModel>[].obs;
+  var togglingTestIds = <String>{}.obs; // Track which tests are being toggled
 
   // IDs from previous page
   String? subjectId;
@@ -122,6 +144,11 @@ class EnableTestByTopicsController extends GetxController {
   String? get tenantId {
     final userData = _authService.getUserData();
     return userData?['tenantId'] as String?;
+  }
+
+  String? get userId {
+    final userData = _authService.getUserData();
+    return userData?['userId'] as String?;
   }
 
   @override
@@ -195,6 +222,104 @@ class EnableTestByTopicsController extends GetxController {
       );
     } finally {
       isLoadingTests.value = false;
+    }
+  }
+
+  Future<void> toggleTest(TestModel test) async {
+    final entiId = tenantId;
+    final userIdValue = userId;
+
+    if (entiId == null ||
+        subjectId == null ||
+        batchId == null ||
+        classNo == null ||
+        userIdValue == null) {
+      Get.snackbar(
+        'Error',
+        'Missing required data. Please try again.',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
+
+    // Prevent duplicate API calls if already toggling this test
+    if (togglingTestIds.contains(test.testId)) {
+      return;
+    }
+
+    try {
+      togglingTestIds.add(test.testId);
+      final newEnabledState = !test.enabled;
+
+      if (newEnabledState) {
+        // Enable test - call enableAssignmentsToBatch
+        final testsList = [
+          {'testId': test.testId, 'testNo': test.testNo ?? 0},
+        ];
+
+        final response = await _assignmentService.enableAssignmentsToBatch(
+          entiId: entiId,
+          batchId: batchId!,
+          classNo: classNo!,
+          subjectId: subjectId!,
+          tests: testsList,
+        );
+
+        if (response['status'] == true) {
+          // Update test state in the list
+          final index = tests.indexWhere((t) => t.testId == test.testId);
+          if (index != -1) {
+            tests[index] = test.copyWith(enabled: true);
+          }
+          Get.snackbar(
+            'Success',
+            'Test enabled successfully',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+        } else {
+          Get.snackbar(
+            'Error',
+            response['message'] ?? 'Failed to enable test',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+        }
+      } else {
+        // Disable test - call disableAssignmentsToBatch
+        final response = await _assignmentService.disableAssignmentsToBatch(
+          entiId: entiId,
+          userId: userIdValue,
+          batchId: batchId!,
+          subjectId: subjectId!,
+          testIds: [test.testId],
+        );
+
+        if (response['status'] == true) {
+          // Update test state in the list
+          final index = tests.indexWhere((t) => t.testId == test.testId);
+          if (index != -1) {
+            tests[index] = test.copyWith(enabled: false);
+          }
+          Get.snackbar(
+            'Success',
+            'Test disabled successfully',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+        } else {
+          Get.snackbar(
+            'Error',
+            response['message'] ?? 'Failed to disable test',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+        }
+      }
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'Failed to toggle test: ${e.toString()}',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+    } finally {
+      togglingTestIds.remove(test.testId);
     }
   }
 }

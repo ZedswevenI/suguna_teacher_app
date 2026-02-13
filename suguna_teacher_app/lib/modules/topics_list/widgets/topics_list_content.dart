@@ -226,10 +226,33 @@ class TopicsListContent extends GetView<TopicsListController> {
                     fontSize: 16,
                   ),
                   const SizedBox(height: 4),
-                  AppText(
-                    'Code: ${topic.topicCode} • Tests: ${topic.enabledTestCount}',
-                    color: AppColors.textSecondary,
-                    fontSize: 12,
+                  Row(
+                    children: [
+                      AppText(
+                        'Code: ${topic.topicCode} • Tests: ${topic.enabledTestCount}',
+                        color: AppColors.textSecondary,
+                        fontSize: 12,
+                      ),
+                      if (controller.topicHasTests(topic.topicId)) ...[
+                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.primary.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: AppText(
+                            'Has Tests',
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                 ],
               ),
