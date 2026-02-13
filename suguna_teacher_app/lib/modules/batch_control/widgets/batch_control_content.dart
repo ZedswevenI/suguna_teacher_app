@@ -59,46 +59,88 @@ class BatchControlContent extends GetView<BatchControlController> {
         // Select Batch Code Dropdown
         _buildLabel('Select batch code'),
         const SizedBox(height: 8),
-        _buildDropdown<String>(
-          value: controller.selectedBatchCode.value,
-          items: controller.batchCodeOptions.map((batchCode) {
-            return DropdownMenuItem<String>(
-              value: batchCode,
-              child: Text(
-                batchCode,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.textPrimary,
+        Obx(
+          () => controller.isLoadingBatches.value
+              ? Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 16,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.grey[100],
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: AppColors.border),
+                  ),
+                  child: const Center(
+                    child: SizedBox(
+                      height: 20,
+                      width: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  ),
+                )
+              : _buildDropdown<String>(
+                  value: controller.selectedBatchCode.value,
+                  items: controller.batchCodeOptions.map((batchCode) {
+                    return DropdownMenuItem<String>(
+                      value: batchCode,
+                      child: Text(
+                        batchCode,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                  onChanged: controller.selectBatchCode,
+                  hint: 'Select batch code',
                 ),
-              ),
-            );
-          }).toList(),
-          onChanged: controller.selectBatchCode,
-          hint: 'Select batch code',
         ),
         const SizedBox(height: 24),
 
         // Select Subject Dropdown
         _buildLabel('Select Subject'),
         const SizedBox(height: 8),
-        _buildDropdown<String>(
-          value: controller.selectedSubject.value,
-          items: controller.subjectOptions.map((subject) {
-            return DropdownMenuItem<String>(
-              value: subject,
-              child: Text(
-                subject,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.textPrimary,
+        Obx(
+          () => controller.isLoadingSubjects.value
+              ? Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 16,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.grey[100],
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: AppColors.border),
+                  ),
+                  child: const Center(
+                    child: SizedBox(
+                      height: 20,
+                      width: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  ),
+                )
+              : _buildDropdown<String>(
+                  value: controller.selectedSubject.value,
+                  items: controller.subjectOptions.map((subject) {
+                    return DropdownMenuItem<String>(
+                      value: subject,
+                      child: Text(
+                        subject,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                  onChanged: controller.selectSubject,
+                  hint: 'Select Subject',
                 ),
-              ),
-            );
-          }).toList(),
-          onChanged: controller.selectSubject,
-          hint: 'Select Subject',
         ),
         const SizedBox(height: 40),
 

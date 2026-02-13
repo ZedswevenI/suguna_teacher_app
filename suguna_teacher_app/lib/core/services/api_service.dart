@@ -1,8 +1,10 @@
 import 'package:dio/dio.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:suguna_teachers_app/core/constants/app_constants.dart';
 
 class ApiService {
   late Dio _dio;
+  final GetStorage _storage = GetStorage();
 
   ApiService() {
     _dio = Dio(
@@ -13,6 +15,19 @@ class ApiService {
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
+        },
+      ),
+    );
+
+    // Add interceptor to include auth token in headers
+    _dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) {
+          final token = _storage.read<String>('auth_token');
+          if (token != null) {
+            options.headers['x-access-token'] = token;
+          }
+          handler.next(options);
         },
       ),
     );
@@ -42,12 +57,14 @@ class ApiService {
   Future<Map<String, dynamic>> post(
     String endpoint, {
     Map<String, dynamic>? body,
+    Map<String, dynamic>? queryParameters,
     Map<String, String>? headers,
   }) async {
     try {
       final response = await _dio.post(
         endpoint,
         data: body,
+        queryParameters: queryParameters,
         options: Options(headers: headers),
       );
       return _handleResponse(response);

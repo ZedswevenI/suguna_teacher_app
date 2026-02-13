@@ -10,18 +10,13 @@ class AssignmentControlContent extends GetView<AssignmentControlController> {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(
-          () =>
-      controller.isLoading.value
-          ? const Center(child: CircularProgressIndicator())
-          : Scaffold(
-        backgroundColor: AppColors.backgroundLight,
-        body: Column(
-          children: [
-            _buildHeader(context),
-            Expanded(child: _buildAccordionList(context)),
-          ],
-        ),
+    return Scaffold(
+      backgroundColor: AppColors.backgroundLight,
+      body: Column(
+        children: [
+          _buildHeader(context),
+          Expanded(child: _buildTopicsList()),
+        ],
       ),
     );
   }
@@ -32,15 +27,13 @@ class AssignmentControlContent extends GetView<AssignmentControlController> {
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
       decoration: const BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: AppColors.border),
-        ),
+        border: Border(bottom: BorderSide(color: AppColors.border)),
       ),
       child: ResponsiveHelper.isTablet(context)
           ? ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 900),
-        child: _headerContent(),
-      )
+              constraints: const BoxConstraints(maxWidth: 900),
+              child: _headerContent(),
+            )
           : _headerContent(),
     );
   }
@@ -49,135 +42,240 @@ class AssignmentControlContent extends GetView<AssignmentControlController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        AppText(
-          controller.subject.value,
-          fontWeight: FontWeight.w600,
-          fontSize: 18,
+        // Subject Dropdown
+        Obx(
+          () => Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: AppColors.backgroundLight,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: controller.isLoadingSubjects.value
+                ? const Center(
+                    child: SizedBox(
+                      height: 20,
+                      width: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  )
+                : DropdownButtonHideUnderline(
+                    child: DropdownButton<SubjectModel>(
+                      value: controller.selectedSubject.value,
+                      isExpanded: true,
+                      hint: const AppText('Select Subject'),
+                      items: controller.subjects.map((SubjectModel subject) {
+                        return DropdownMenuItem<SubjectModel>(
+                          value: subject,
+                          child: AppText(
+                            subject.subjectName,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 16,
+                          ),
+                        );
+                      }).toList(),
+                      onChanged: (SubjectModel? value) {
+                        controller.onSubjectSelected(value);
+                      },
+                    ),
+                  ),
+          ),
         ),
-        const SizedBox(height: 4),
-        AppText(
-          '${controller.className.value} • ${controller.batchCode.value}',
-          color: AppColors.textSecondary,
+        const SizedBox(height: 12),
+        // Batch Dropdown
+        Obx(
+          () => Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: AppColors.backgroundLight,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: controller.isLoadingBatches.value
+                ? const Center(
+                    child: SizedBox(
+                      height: 20,
+                      width: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  )
+                : DropdownButtonHideUnderline(
+                    child: DropdownButton<BatchModel>(
+                      value: controller.selectedBatch.value,
+                      isExpanded: true,
+                      hint: const AppText('Select Batch'),
+                      items: controller.batches.map((BatchModel batch) {
+                        return DropdownMenuItem<BatchModel>(
+                          value: batch,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              AppText(
+                                batch.batchCode,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 16,
+                              ),
+                              AppText(
+                                'Class ${batch.classNo} • ${batch.centerName}',
+                                color: AppColors.textSecondary,
+                                fontSize: 12,
+                              ),
+                            ],
+                          ),
+                        );
+                      }).toList(),
+                      onChanged: (BatchModel? value) {
+                        controller.onBatchSelected(value);
+                      },
+                    ),
+                  ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        // Submit Button
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: controller.submit,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              foregroundColor: AppColors.textWhite,
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+              elevation: 2,
+            ),
+            child: const AppText(
+              'Submit',
+              style: AppTextStyle.titleMedium,
+              color: AppColors.textWhite,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ),
       ],
     );
   }
 
-  // ---------------- ACCORDION LIST ----------------
-  Widget _buildAccordionList(BuildContext context) {
-    final grouped = <int, List<AssignmentItem>>{};
-
-    for (final item in controller.assignmentItems) {
-      grouped.putIfAbsent(item.phase, () => []).add(item);
-    }
-
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-      children: grouped.entries.map((entry) {
-        return _phaseAccordion(
-          context: context,
-          phase: entry.key,
-          items: entry.value,
+  // ---------------- TOPICS LIST ----------------
+  Widget _buildTopicsList() {
+    return Obx(() {
+      if (controller.selectedSubject.value == null ||
+          controller.selectedBatch.value == null) {
+        return const Center(
+          child: Padding(
+            padding: EdgeInsets.all(32.0),
+            child: AppText(
+              'Please select subject and batch',
+              color: AppColors.textSecondary,
+            ),
+          ),
         );
-      }).toList(),
-    );
+      }
+
+      if (controller.isLoadingTopics.value) {
+        return const Center(
+          child: Padding(
+            padding: EdgeInsets.all(32.0),
+            child: CircularProgressIndicator(),
+          ),
+        );
+      }
+
+      if (controller.topics.isEmpty) {
+        return Center(
+          child: Padding(
+            padding: const EdgeInsets.all(32.0),
+            child: AppText('No topics found', color: AppColors.textSecondary),
+          ),
+        );
+      }
+
+      return ListView(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+        children: [
+          AppText(
+            'Topics List',
+            style: AppTextStyle.titleLarge,
+            fontWeight: FontWeight.w600,
+          ),
+          const SizedBox(height: 12),
+          ...controller.topics.map((topic) {
+            return _buildTopicCard(topic);
+          }).toList(),
+        ],
+      );
+    });
   }
 
-  Widget _phaseAccordion({
-    required BuildContext context,
-    required int phase,
-    required List<AssignmentItem> items,
-  }) {
-    final completed = items
-        .where((e) => e.isCompleted)
-        .length;
-
+  Widget _buildTopicCard(TopicModel topic) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Theme(
-        data: Theme.of(context).copyWith(
-          dividerColor: Colors.transparent,
-        ),
-        child: ExpansionTile(
-          tilePadding:
-          const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          childrenPadding:
-          const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          title: Row(
-            children: [
-              _phaseBadge(phase),
-              const SizedBox(width: 12),
-              Expanded(
-                child: AppText(
-                  'Phase $phase',
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              AppText(
-                '$completed / ${items.length}',
-                color: AppColors.textSecondary,
-              ),
-            ],
-          ),
-          children: items.map((item) {
-            return _assignmentRow(item);
-          }).toList(),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: topic.enabled ? AppColors.primary : AppColors.border,
+          width: topic.enabled ? 2 : 1,
         ),
       ),
-    );
-  }
-
-
-
-  Widget _phaseBadge(int phase) {
-    return Container(
-      width: 28,
-      height: 28,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppColors.primary.withOpacity(0.12),
-        shape: BoxShape.circle,
-      ),
-      child: AppText(
-        phase.toString(),
-        fontWeight: FontWeight.w600,
-        color: AppColors.primary,
-      ),
-    );
-  }
-
-  // ---------------- ASSIGNMENT ROW ----------------
-  Widget _assignmentRow(AssignmentItem item) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         children: [
-          Checkbox(
-            value: item.isCompleted,
-            activeColor: AppColors.primary,
-            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            onChanged: (_) => controller.toggleCompletion(item),
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: topic.enabled
+                  ? AppColors.primary.withOpacity(0.1)
+                  : AppColors.border.withOpacity(0.5),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              topic.enabled ? Icons.check_circle : Icons.circle_outlined,
+              color: topic.enabled
+                  ? AppColors.primary
+                  : AppColors.textSecondary,
+            ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppText(
-                  item.chapter,
+                  topic.topicName,
                   fontWeight: FontWeight.w600,
+                  fontSize: 16,
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 4),
                 AppText(
-                  item.topicGroup,
+                  'Code: ${topic.topicCode} • Tests: ${topic.enabledTestCount}',
                   color: AppColors.textSecondary,
+                  fontSize: 12,
                 ),
               ],
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: topic.enabled
+                  ? AppColors.success.withOpacity(0.1)
+                  : AppColors.textSecondary.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: AppText(
+              topic.enabled ? 'Enabled' : 'Disabled',
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: topic.enabled
+                  ? AppColors.success
+                  : AppColors.textSecondary,
             ),
           ),
         ],

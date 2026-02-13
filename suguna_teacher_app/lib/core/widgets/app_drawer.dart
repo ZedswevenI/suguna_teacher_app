@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:suguna_teachers_app/core/routes/app_routes.dart';
+import 'package:suguna_teachers_app/core/routes/route_config.dart';
 import 'package:suguna_teachers_app/core/theme/app_colors.dart';
 import 'package:suguna_teachers_app/core/widgets/app_text.dart';
 import 'package:suguna_teachers_app/modules/home/controllers/home_controller.dart';
@@ -124,13 +125,13 @@ class AppDrawer extends StatelessWidget {
           homeController.showTimetable(); // Default to timetable
         } else if (route == AppRoutes.studentPerformanceReport) {
           homeController.showPerformance(); // Default to timetable
-        }else if (route == AppRoutes.batchPerformanceReport) {
+        } else if (route == AppRoutes.batchPerformanceReport) {
           homeController.showBatchPerformance(); // Default to timetable
-        }else if (route == AppRoutes.assignmentControl) {
-          homeController.showAssignmentControl(); // Default to timetable
-        }else if (route == AppRoutes.phasePlan) {
+        } else if (route == AppRoutes.assignmentControl) {
+          RouteConfig.router.push(route); // Navigate to assignment control page
+        } else if (route == AppRoutes.phasePlan) {
           homeController.showPhasePlan(); // Default to timetable
-        }else if (route == AppRoutes.myLibrary) {
+        } else if (route == AppRoutes.myLibrary) {
           homeController.showMyLibrary(); // Default to timetable
         }
       },

@@ -1,14 +1,24 @@
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
-import 'package:suguna_teachers_app/modules/batch_control/widgets/batch_control_content.dart';
+import 'package:suguna_teachers_app/core/routes/app_routes.dart';
+import 'package:suguna_teachers_app/core/routes/route_config.dart';
+import 'package:suguna_teachers_app/core/services/auth_service.dart';
 
 import '../../batch_control/controllers/batch_control_controller.dart';
 
-enum HomeViewType { timetable, batchControl,performance ,batchPerformance,assignmentControl,dashboard,myLibrary,phasePlan}
+enum HomeViewType {
+  timetable,
+  batchControl,
+  performance,
+  batchPerformance,
+  assignmentControl,
+  dashboard,
+  myLibrary,
+  phasePlan,
+}
 
 class HomeController extends GetxController {
   var isLoading = false.obs;
-  final GetStorage _storage = GetStorage();
+  final AuthService _authService = AuthService();
 
   static HomeController get to => Get.find();
 
@@ -23,7 +33,8 @@ class HomeController extends GetxController {
   }
 
   void showPerformance() {
-    BatchControlController.to.selectedAction.value = "Student Performance Report";
+    BatchControlController.to.selectedAction.value =
+        "Student Performance Report";
     currentView.value = HomeViewType.performance;
   }
 
@@ -51,13 +62,13 @@ class HomeController extends GetxController {
     currentView.value = HomeViewType.batchControl;
   }
 
-  void logout() {
-    // Clear storage
-    _storage.remove('auth_token');
-    _storage.remove('user_data');
+  void logout() async {
+    // Clear storage using AuthService
+    await _authService.logout();
 
-    // Navigate to login (you can add login route later)
-    // For now, just clear and stay on home
+    // Navigate to login using GoRouter
+    RouteConfig.router.go(AppRoutes.login);
+
     Get.snackbar(
       'Logout',
       'You have been logged out successfully',

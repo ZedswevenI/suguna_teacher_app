@@ -1,10 +1,18 @@
 import 'package:get/get.dart';
 import 'package:suguna_teachers_app/core/routes/app_routes.dart';
 import 'package:suguna_teachers_app/core/routes/route_config.dart';
+import 'package:suguna_teachers_app/core/services/auth_service.dart';
+import 'package:suguna_teachers_app/core/services/batch_service.dart';
+import 'package:suguna_teachers_app/core/services/subject_service.dart';
 
 class BatchControlController extends GetxController {
-  var isLoading = false.obs;
+  final SubjectService _subjectService = SubjectService();
+  final BatchService _batchService = BatchService();
+  final AuthService _authService = AuthService();
 
+  var isLoading = false.obs;
+  var isLoadingSubjects = false.obs;
+  var isLoadingBatches = false.obs;
 
   static BatchControlController get to => Get.find();
 
@@ -19,26 +27,20 @@ class BatchControlController extends GetxController {
 
   var selectedAction = Rxn<String>();
 
-  // Batch code options (sample data - replace with API data)
-  final batchCodeOptions = [
-    'COIFR248A01',
-    'COIFR259A02',
-    'COIFR270A03',
-    'COIFR281A04',
-  ].obs;
+  // Batch code options - loaded from API
+  var batchCodeOptions = <String>[].obs;
 
   var selectedBatchCode = Rxn<String>();
 
-  // Subject options
-  final subjectOptions = [
-    'Mathematics',
-    'Physics',
-    'Chemistry',
-    'Biology',
-    'English',
-  ].obs;
+  // Subject options - loaded from API
+  var subjectOptions = <String>[].obs;
 
   var selectedSubject = Rxn<String>();
+
+  String? get tenantId {
+    final userData = _authService.getUserData();
+    return userData?['tenantId'] as String?;
+  }
 
   @override
   void onInit() {
@@ -47,20 +49,74 @@ class BatchControlController extends GetxController {
   }
 
   Future<void> loadData() async {
-    try {
-      isLoading.value = true;
-      // TODO: Load data from API
-      await Future.delayed(
-        const Duration(milliseconds: 500),
-      ); // Simulate API call
-      isLoading.value = false;
-    } catch (e) {
-      isLoading.value = false;
+    await Future.wait([loadSubjects(), loadBatches()]);
+  }
+
+  Future<void> loadSubjects() async {
+    final entiId = tenantId;
+    if (entiId == null) {
       Get.snackbar(
         'Error',
-        'Failed to load data: ${e.toString()}',
+        'Tenant ID not found. Please login again.',
         snackPosition: SnackPosition.BOTTOM,
       );
+      return;
+    }
+
+    try {
+      isLoadingSubjects.value = true;
+      final response = await _subjectService.listSubjects(entiId: entiId);
+
+      if (response['status'] == true && response['data'] != null) {
+        final List<dynamic> data = response['data'] as List<dynamic>;
+        subjectOptions.value = data
+            .map((json) => json['subjectName'] as String?)
+            .whereType<String>()
+            .where((name) => name.isNotEmpty)
+            .toList();
+      }
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'Failed to load subjects: ${e.toString()}',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+    } finally {
+      isLoadingSubjects.value = false;
+    }
+  }
+
+  Future<void> loadBatches() async {
+    final entiId = tenantId;
+    if (entiId == null) {
+      Get.snackbar(
+        'Error',
+        'Tenant ID not found. Please login again.',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
+
+    try {
+      isLoadingBatches.value = true;
+      final response = await _batchService.listBatches(entiId: entiId);
+
+      if (response['status'] == true && response['data'] != null) {
+        final List<dynamic> data = response['data'] as List<dynamic>;
+        batchCodeOptions.value = data
+            .map((json) => json['batchCode'] as String?)
+            .whereType<String>()
+            .where((code) => code.isNotEmpty)
+            .toList();
+      }
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'Failed to load batches: ${e.toString()}',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+    } finally {
+      isLoadingBatches.value = false;
     }
   }
 
@@ -110,7 +166,7 @@ class BatchControlController extends GetxController {
         RouteConfig.router.go(AppRoutes.batchPerformanceReport);
         break;
       case 'Assignment Control':
-        RouteConfig.router.go(AppRoutes.assignmentControl);
+        RouteConfig.router.push(AppRoutes.assignmentControl);
         break;
       case 'Phase Plan':
         RouteConfig.router.go(AppRoutes.phasePlan);

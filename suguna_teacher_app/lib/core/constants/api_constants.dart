@@ -1,0 +1,21 @@
+class ApiConstants {
+  // Base URL
+  static const String baseUrl = 'http://143.110.182.180:3012/api/crm';
+
+  // Authentication Endpoints
+  static const String login = '/ims/user/login';
+
+  // Subject Endpoints
+  static const String listSubjects = '/ims/subject/list';
+
+  // Batch Endpoints
+  static const String listBatches = '/batch/list';
+
+  // Assignment Endpoints
+  static const String getEnabledTopics = '/assignment/topic/enablestatus';
+  static const String getEnabledTestsByTopic =
+      '/assignment/enabled/tests/by-topic';
+  static const String listAssignments = '/assignment/list';
+  static const String enableAssignmentsToBatch = '/assignment/enableto/batch';
+  static const String disableAssignmentsToBatch = '/assignment/disableto/batch';
+}

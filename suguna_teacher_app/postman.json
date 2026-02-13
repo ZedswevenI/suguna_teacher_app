@@ -1,0 +1,960 @@
+{
+    "info": {
+      "_postman_id": "ddb4dbe7-ac11-4bfd-b264-25c1aaf84fbc",
+      "name": "Teacher App",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "_exporter_id": "43576417",
+      "_collection_link": "https://go.postman.co/collection/40268396-ddb4dbe7-ac11-4bfd-b264-25c1aaf84fbc?source=collection_link"
+    },
+    "item": [
+      {
+        "name": "Assignment Control",
+        "item": [
+          {
+            "name": "List Subjects",
+            "request": {
+              "method": "POST",
+              "header": [
+                {
+                  "key": "x-access-token",
+                  "value": "{{CRMTOKEN}}",
+                  "type": "text"
+                }
+              ],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n    \"entiId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\"\n}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              },
+              "url": {
+                "raw": "{{CRMHOST}}/ims/subject/list?list=full",
+                "host": [
+                  "{{CRMHOST}}"
+                ],
+                "path": [
+                  "ims",
+                  "subject",
+                  "list"
+                ],
+                "query": [
+                  {
+                    "key": "list",
+                    "value": "full"
+                  }
+                ]
+              }
+            },
+            "response": [
+              {
+                "name": "List Subjects",
+                "originalRequest": {
+                  "method": "POST",
+                  "header": [
+                    {
+                      "key": "x-access-token",
+                      "value": "{{CRMTOKEN}}",
+                      "type": "text"
+                    }
+                  ],
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"entiId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\"\n}",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  },
+                  "url": {
+                    "raw": "{{CRMHOST}}/ims/subject/list?list=full",
+                    "host": [
+                      "{{CRMHOST}}"
+                    ],
+                    "path": [
+                      "ims",
+                      "subject",
+                      "list"
+                    ],
+                    "query": [
+                      {
+                        "key": "list",
+                        "value": "full"
+                      }
+                    ]
+                  }
+                },
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": null,
+                "header": [
+                  {
+                    "key": "X-Powered-By",
+                    "value": "Express"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json; charset=utf-8"
+                  },
+                  {
+                    "key": "Content-Length",
+                    "value": "3414"
+                  },
+                  {
+                    "key": "ETag",
+                    "value": "W/\"d56-NPW3Oh6n5xE1hQptrLrJYXTnp6o\""
+                  },
+                  {
+                    "key": "Date",
+                    "value": "Wed, 11 Feb 2026 15:43:35 GMT"
+                  },
+                  {
+                    "key": "Connection",
+                    "value": "keep-alive"
+                  },
+                  {
+                    "key": "Keep-Alive",
+                    "value": "timeout=5"
+                  }
+                ],
+                "cookie": [],
+                "body": "{\n    \"status\": true,\n    \"message\": \"Request success\",\n    \"data\": [\n        {\n            \"_id\": \"6989b28ad356068769267e49\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"subjectCode\": \"BIO\",\n            \"subjectName\": \"BIOLOGY\",\n            \"category\": \"academic\",\n            \"isActive\": true,\n            \"isdeleted\": false,\n            \"createdBy\": null,\n            \"updatedBy\": null,\n            \"createdAt\": \"2026-02-09T10:10:18.009Z\",\n            \"updatedAt\": \"2026-02-09T10:10:18.009Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6989b34ed356068769267e59\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"subjectCode\": \"BNY\",\n            \"subjectName\": \"BOTONY\",\n            \"category\": \"academic\",\n            \"isActive\": true,\n            \"isdeleted\": false,\n            \"createdBy\": null,\n            \"updatedBy\": null,\n            \"createdAt\": \"2026-02-09T10:13:34.263Z\",\n            \"updatedAt\": \"2026-02-09T10:13:34.263Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6986db9e66ea12449d2d61be\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"subjectCode\": \"CHE\",\n            \"subjectName\": \"CHEMISTRY\",\n            \"category\": \"academic\",\n            \"isActive\": true,\n            \"isdeleted\": false,\n            \"createdBy\": null,\n            \"updatedBy\": null,\n            \"createdAt\": \"2026-02-07T06:28:46.411Z\",\n            \"updatedAt\": \"2026-02-07T06:30:11.265Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"69648597ad34932f907eba4c\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"subjectCode\": \"ENG\",\n            \"subjectName\": \"ENGLISH\",\n            \"category\": \"language\",\n            \"isActive\": true,\n            \"isdeleted\": false,\n            \"createdBy\": null,\n            \"updatedBy\": null,\n            \"__v\": 0,\n            \"createdAt\": \"2026-01-12T05:24:39.447Z\",\n            \"updatedAt\": \"2026-02-05T16:14:55.763Z\"\n        },\n        {\n            \"_id\": \"6989b340d356068769267e55\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"subjectCode\": \"FRE\",\n            \"subjectName\": \"FRENCH\",\n            \"category\": \"academic\",\n            \"isActive\": true,\n            \"isdeleted\": false,\n            \"createdBy\": null,\n            \"updatedBy\": null,\n            \"createdAt\": \"2026-02-09T10:13:20.155Z\",\n            \"updatedAt\": \"2026-02-09T10:13:20.155Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6989b334d356068769267e51\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"subjectCode\": \"HIN\",\n            \"subjectName\": \"HINDI\",\n            \"category\": \"academic\",\n            \"isActive\": true,\n            \"isdeleted\": false,\n            \"createdBy\": null,\n            \"updatedBy\": null,\n            \"createdAt\": \"2026-02-09T10:13:08.887Z\",\n            \"updatedAt\": \"2026-02-09T10:13:08.887Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6989b29cd356068769267e4d\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"subjectCode\": \"LANG1\",\n            \"subjectName\": \"LANGUAGE\",\n            \"category\": \"academic\",\n            \"isActive\": true,\n            \"isdeleted\": false,\n            \"createdBy\": null,\n            \"updatedBy\": null,\n            \"createdAt\": \"2026-02-09T10:10:36.192Z\",\n            \"updatedAt\": \"2026-02-09T10:10:36.192Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"69648597ad34932f907eba4b\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"subjectCode\": \"MAT\",\n            \"subjectName\": \"MAT\",\n            \"category\": \"aptitude\",\n            \"isActive\": true,\n            \"isdeleted\": false,\n            \"createdBy\": null,\n            \"updatedBy\": null,\n            \"__v\": 0,\n            \"createdAt\": \"2026-01-12T05:24:39.446Z\",\n            \"updatedAt\": \"2026-01-12T05:24:39.446Z\"\n        },\n        {\n            \"_id\": \"696edfd8330f79312c651f09\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"subjectCode\": \"MATH\",\n            \"subjectName\": \"MATHS\",\n            \"category\": \"academic\",\n            \"isActive\": true,\n            \"isdeleted\": false,\n            \"createdBy\": null,\n            \"updatedBy\": null,\n            \"createdAt\": \"2026-01-20T01:52:24.636Z\",\n            \"updatedAt\": \"2026-01-20T01:52:24.636Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6964806ec9815d14d6a8eda2\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"subjectCode\": \"phy\",\n            \"subjectName\": \"PHYSICS\",\n            \"category\": \"academic\",\n            \"isActive\": true,\n            \"isdeleted\": false,\n            \"createdBy\": null,\n            \"updatedBy\": null,\n            \"createdAt\": \"2026-01-12T05:02:38.020Z\",\n            \"updatedAt\": \"2026-01-12T05:02:38.020Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6989b359d356068769267e5d\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"subjectCode\": \"ZOO\",\n            \"subjectName\": \"ZOOLOGY\",\n            \"category\": \"academic\",\n            \"isActive\": true,\n            \"isdeleted\": false,\n            \"createdBy\": null,\n            \"updatedBy\": null,\n            \"createdAt\": \"2026-02-09T10:13:45.767Z\",\n            \"updatedAt\": \"2026-02-09T10:13:45.767Z\",\n            \"__v\": 0\n        }\n    ],\n    \"count\": 11\n}"
+              }
+            ]
+          },
+          {
+            "name": "list Batchs based on subject and class",
+            "request": {
+              "method": "POST",
+              "header": [
+                {
+                  "key": "x-access-token",
+                  "value": "{{CRMTOKEN}}",
+                  "type": "text"
+                }
+              ],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n    \"entiId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\"\n}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              },
+              "url": {
+                "raw": "{{CRMHOST}}/batch/list?list=full",
+                "host": [
+                  "{{CRMHOST}}"
+                ],
+                "path": [
+                  "batch",
+                  "list"
+                ],
+                "query": [
+                  {
+                    "key": "list",
+                    "value": "full"
+                  }
+                ]
+              }
+            },
+            "response": [
+              {
+                "name": "list Batches",
+                "originalRequest": {
+                  "method": "POST",
+                  "header": [
+                    {
+                      "key": "x-access-token",
+                      "value": "{{CRMTOKEN}}",
+                      "type": "text"
+                    }
+                  ],
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"entiId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\"\n}",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  },
+                  "url": {
+                    "raw": "{{CRMHOST}}/batch/list?list=full",
+                    "host": [
+                      "{{CRMHOST}}"
+                    ],
+                    "path": [
+                      "batch",
+                      "list"
+                    ],
+                    "query": [
+                      {
+                        "key": "list",
+                        "value": "full"
+                      }
+                    ]
+                  }
+                },
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": null,
+                "header": [
+                  {
+                    "key": "X-Powered-By",
+                    "value": "Express"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json; charset=utf-8"
+                  },
+                  {
+                    "key": "Content-Length",
+                    "value": "5629"
+                  },
+                  {
+                    "key": "ETag",
+                    "value": "W/\"15fd-w/ynmdI0ouUVJKtzIXX+YEZe8NA\""
+                  },
+                  {
+                    "key": "Date",
+                    "value": "Wed, 11 Feb 2026 15:44:55 GMT"
+                  },
+                  {
+                    "key": "Connection",
+                    "value": "keep-alive"
+                  },
+                  {
+                    "key": "Keep-Alive",
+                    "value": "timeout=5"
+                  }
+                ],
+                "cookie": [],
+                "body": "{\n    \"status\": true,\n    \"message\": \"Request success\",\n    \"data\": [\n        {\n            \"_id\": \"698b387cb500dbceb0ea92c9\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"batchName\": \"6053A1\",\n            \"batchCode\": \"6053A1\",\n            \"academicYear\": \"2026-2027\",\n            \"programId\": \"29a023e6-7f1f-4a0f-b14e-0ad87a851e94\",\n            \"programCode\": null,\n            \"programName\": \"Arise - One Year Foundation Program\",\n            \"centerId\": \"388118be-8c8d-4f72-97c4-6eb99ab0f144\",\n            \"centerCode\": \"64\",\n            \"centerName\": \"Coimbatore - Sub Main\",\n            \"startDate\": 1774981800000,\n            \"endDate\": 1806431400000,\n            \"programStartAy\": \"2026-2027\",\n            \"yearNo\": 1,\n            \"classNo\": 6,\n            \"status\": \"ACTIVE\",\n            \"staffMap\": [\n                {\n                    \"subjectId\": \"6964806ec9815d14d6a8eda2\",\n                    \"subjectName\": \"PHYSICS (phy)\",\n                    \"staffId\": \"0307388a-183f-4fd6-a7b4-98ca51d4a869\",\n                    \"staffName\": \"RAJESH K (STF002)\"\n                },\n                {\n                    \"subjectId\": \"69648597ad34932f907eba4c\",\n                    \"subjectName\": \"ENGLISH (ENG)\",\n                    \"staffId\": \"fcec2fc3-5499-4b58-a9b3-d1895ce6f17c\",\n                    \"staffName\": \"saravanakumar (PSA)\"\n                }\n            ],\n            \"studentCount\": 5,\n            \"remarks\": null,\n            \"isdeleted\": false,\n            \"createdBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"updatedBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"batchId\": \"27247d91-c0a6-4ed5-9708-32bed935e3bd\",\n            \"createdAt\": \"2026-02-10T13:54:04.757Z\",\n            \"updatedAt\": \"2026-02-10T14:11:11.925Z\",\n            \"__v\": 1\n        },\n        {\n            \"_id\": \"698b301e668bb64833d30028\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"batchName\": \"1254A5\",\n            \"batchCode\": \"1254A5\",\n            \"academicYear\": \"2026-2027\",\n            \"programId\": \"bc753856-7808-4c98-9fd3-21f119956395\",\n            \"programCode\": null,\n            \"programName\": \"One Year Classroom for JEE (Mains & Advanced)\",\n            \"centerId\": \"388118be-8c8d-4f72-97c4-6eb99ab0f144\",\n            \"centerCode\": \"64\",\n            \"centerName\": \"Coimbatore - Sub Main\",\n            \"startDate\": 1774981800000,\n            \"endDate\": 1806517800000,\n            \"programStartAy\": \"2026-2027\",\n            \"yearNo\": 1,\n            \"classNo\": 12,\n            \"status\": \"ACTIVE\",\n            \"staffMap\": [],\n            \"studentCount\": 0,\n            \"remarks\": null,\n            \"isdeleted\": false,\n            \"createdBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"updatedBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"batchId\": \"b720a447-642c-4b51-9215-897f5b2ca459\",\n            \"createdAt\": \"2026-02-10T13:18:22.737Z\",\n            \"updatedAt\": \"2026-02-10T13:42:04.251Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"698b26f8a1ab2edec81d5f10\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"batchName\": \"12th test\",\n            \"batchCode\": \"12thtest₹ edit\",\n            \"academicYear\": \"2026-2027\",\n            \"programId\": \"bc753856-7808-4c98-9fd3-21f119956395\",\n            \"programCode\": null,\n            \"programName\": \"One Year Classroom for JEE (Mains & Advanced)\",\n            \"centerId\": \"388118be-8c8d-4f72-97c4-6eb99ab0f144\",\n            \"centerCode\": \"64\",\n            \"centerName\": \"Coimbatore - Sub Main\",\n            \"startDate\": 1774981800000,\n            \"endDate\": 1806431400000,\n            \"programStartAy\": \"2026-2027\",\n            \"yearNo\": 1,\n            \"classNo\": 12,\n            \"status\": \"ACTIVE\",\n            \"staffMap\": [],\n            \"studentCount\": 0,\n            \"remarks\": \"sdsdf\",\n            \"isdeleted\": false,\n            \"createdBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"updatedBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"batchId\": \"c7b277ac-edf7-4afd-bb20-027eb87afdaf\",\n            \"createdAt\": \"2026-02-10T12:39:20.219Z\",\n            \"updatedAt\": \"2026-02-10T13:36:58.909Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6986feaadaabb61e4f8dbcec\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"batchName\": \"12th test\",\n            \"batchCode\": \"12thtest₹\",\n            \"academicYear\": \"2026-2027\",\n            \"programId\": \"bc753856-7808-4c98-9fd3-21f119956395\",\n            \"programCode\": null,\n            \"programName\": \"One Year Classroom for JEE (Mains & Advanced)\",\n            \"centerId\": \"388118be-8c8d-4f72-97c4-6eb99ab0f144\",\n            \"centerCode\": \"64\",\n            \"centerName\": \"Coimbatore - Sub Main\",\n            \"startDate\": 1774981800000,\n            \"endDate\": 1806431400000,\n            \"programStartAy\": \"2026-2027\",\n            \"yearNo\": 1,\n            \"classNo\": 12,\n            \"status\": \"ACTIVE\",\n            \"staffMap\": [\n                {\n                    \"subjectId\": \"6964806ec9815d14d6a8eda2\",\n                    \"subjectName\": \"PHYSICS\",\n                    \"staffId\": \"0307388a-183f-4fd6-a7b4-98ca51d4a869\",\n                    \"staffName\": \"RAJESH K\"\n                }\n            ],\n            \"studentCount\": 1,\n            \"remarks\": \"sdsdf\",\n            \"isdeleted\": false,\n            \"createdBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"updatedBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"batchId\": \"1dd2f554-e786-4e40-84a8-2294fdeb9e26\",\n            \"createdAt\": \"2026-02-07T08:58:18.328Z\",\n            \"updatedAt\": \"2026-02-10T13:42:40.942Z\",\n            \"__v\": 1\n        },\n        {\n            \"_id\": \"69716effad30b60b3bd0b43b\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"batchName\": \"9TH Class\",\n            \"batchCode\": \"9BATCH\",\n            \"academicYear\": \"2025 - 2029\",\n            \"programId\": \"c37c34c8-0ed8-497f-bdc1-f6b1a5ec329e\",\n            \"programCode\": null,\n            \"programName\": \"Prime 4 Year Integrated School Program\",\n            \"centerId\": \"388118be-8c8d-4f72-97c4-6eb99ab0f144\",\n            \"centerCode\": \"64\",\n            \"centerName\": \"Coimbatore - Sub Main\",\n            \"startDate\": 1774981800000,\n            \"endDate\": 1901125800000,\n            \"status\": \"ACTIVE\",\n            \"staffMap\": [\n                {\n                    \"subjectId\": \"6964806ec9815d14d6a8eda2\",\n                    \"subjectName\": \"PHYSICS\",\n                    \"staffId\": \"fcec2fc3-5499-4b58-a9b3-d1895ce6f17c\",\n                    \"staffName\": \"saravanakumar\"\n                },\n                {\n                    \"subjectId\": \"696edfd8330f79312c651f09\",\n                    \"subjectName\": \"MATHS\",\n                    \"staffId\": \"0307388a-183f-4fd6-a7b4-98ca51d4a869\",\n                    \"staffName\": \"RAJESH K\"\n                }\n            ],\n            \"studentCount\": 4,\n            \"remarks\": null,\n            \"isdeleted\": false,\n            \"createdBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"updatedBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"batchId\": \"124eb784-a385-48a6-b1dc-8ad294cacec9\",\n            \"createdAt\": \"2026-01-22T00:27:43.648Z\",\n            \"updatedAt\": \"2026-01-28T07:04:37.823Z\",\n            \"__v\": 2\n        },\n        {\n            \"_id\": \"69653f8097dd1cc293b8bfae\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"batchName\": \"6A1\",\n            \"batchCode\": \"6053_Bar=tch\",\n            \"academicYear\": \"2026-2027\",\n            \"programId\": \"d4771468-a9a4-4bdc-903a-f37ab0fec77b\",\n            \"programCode\": null,\n            \"programName\": \"Arise - One Year Foundation Program\",\n            \"centerId\": \"388118be-8c8d-4f72-97c4-6eb99ab0f144\",\n            \"centerCode\": \"64\",\n            \"centerName\": \"Coimbatore - Sub Main\",\n            \"startDate\": 1774981800000,\n            \"endDate\": 1806431400000,\n            \"status\": \"CLOSED\",\n            \"staffMap\": [],\n            \"studentCount\": 0,\n            \"remarks\": \"sample testing edited\",\n            \"isdeleted\": false,\n            \"createdBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"updatedBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"batchId\": \"d19e31be-a49e-461d-bb33-71437fedb4a8\",\n            \"createdAt\": \"2026-01-12T18:37:52.517Z\",\n            \"updatedAt\": \"2026-02-10T13:12:00.500Z\",\n            \"__v\": 0,\n            \"classNo\": 0,\n            \"programStartAy\": \"2026-2027\",\n            \"yearNo\": 0\n        }\n    ],\n    \"count\": 6\n}"
+              }
+            ]
+          },
+          {
+            "name": "get enabled topics",
+            "request": {
+              "method": "POST",
+              "header": [
+                {
+                  "key": "x-access-token",
+                  "value": "{{CRMTOKEN}}",
+                  "type": "text"
+                }
+              ],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n    \"entiId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n    \"batchId\": \"1dd2f554-e786-4e40-84a8-2294fdeb9e26\"\n}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              },
+              "url": {
+                "raw": "{{CRMHOST}}/assignment/topic/enablestatus?classNo=12&subjectId=696edfd8330f79312c651f09",
+                "host": [
+                  "{{CRMHOST}}"
+                ],
+                "path": [
+                  "assignment",
+                  "topic",
+                  "enablestatus"
+                ],
+                "query": [
+                  {
+                    "key": "classNo",
+                    "value": "12"
+                  },
+                  {
+                    "key": "subjectId",
+                    "value": "696edfd8330f79312c651f09"
+                  }
+                ]
+              }
+            },
+            "response": [
+              {
+                "name": "get enabled topics",
+                "originalRequest": {
+                  "method": "POST",
+                  "header": [
+                    {
+                      "key": "x-access-token",
+                      "value": "{{CRMTOKEN}}",
+                      "type": "text"
+                    }
+                  ],
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"entiId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n    \"batchId\": \"1dd2f554-e786-4e40-84a8-2294fdeb9e26\"\n}",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  },
+                  "url": {
+                    "raw": "{{CRMHOST}}/assignment/topic/enablestatus?classNo=12&subjectId=696edfd8330f79312c651f09",
+                    "host": [
+                      "{{CRMHOST}}"
+                    ],
+                    "path": [
+                      "assignment",
+                      "topic",
+                      "enablestatus"
+                    ],
+                    "query": [
+                      {
+                        "key": "classNo",
+                        "value": "12"
+                      },
+                      {
+                        "key": "subjectId",
+                        "value": "696edfd8330f79312c651f09"
+                      }
+                    ]
+                  }
+                },
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": null,
+                "header": [
+                  {
+                    "key": "X-Powered-By",
+                    "value": "Express"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json; charset=utf-8"
+                  },
+                  {
+                    "key": "Content-Length",
+                    "value": "450"
+                  },
+                  {
+                    "key": "ETag",
+                    "value": "W/\"1c2-ccJvPa8aEytEMdRJbgUgsk4v6c0\""
+                  },
+                  {
+                    "key": "Date",
+                    "value": "Wed, 11 Feb 2026 15:47:11 GMT"
+                  },
+                  {
+                    "key": "Connection",
+                    "value": "keep-alive"
+                  },
+                  {
+                    "key": "Keep-Alive",
+                    "value": "timeout=5"
+                  }
+                ],
+                "cookie": [],
+                "body": "{\n    \"status\": true,\n    \"message\": \"Topic enable status loaded\",\n    \"data\": [\n        {\n            \"topicId\": \"66ac1243-7397-4494-b98d-73066c1e87fd\",\n            \"topicName\": \"DE\",\n            \"topicCode\": \"DE\",\n            \"enabled\": true,\n            \"enabledTestCount\": 12\n        },\n        {\n            \"topicId\": \"78477935-27ba-4004-85d9-a239a94163e1\",\n            \"topicName\": \"AREA\",\n            \"topicCode\": \"AREA\",\n            \"enabled\": true,\n            \"enabledTestCount\": 6\n        },\n        {\n            \"topicId\": \"aa39e5e5-8b92-4ae5-8a1e-26d8bee99329\",\n            \"topicName\": \"Probability\",\n            \"topicCode\": \"Probability\",\n            \"enabled\": false,\n            \"enabledTestCount\": 0\n        }\n    ]\n}"
+              }
+            ]
+          },
+          {
+            "name": "Test List for topics enabled for batch",
+            "request": {
+              "method": "POST",
+              "header": [
+                {
+                  "key": "x-access-token",
+                  "value": "{{CRMTOKEN}}",
+                  "type": "text"
+                }
+              ],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n    \"entiId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n    \"batchId\": \"1dd2f554-e786-4e40-84a8-2294fdeb9e26\"\n}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              },
+              "url": {
+                "raw": "{{CRMHOST}}/assignment/enabled/tests/by-topic?classNo=12&subjectId=696edfd8330f79312c651f09&topicId=66ac1243-7397-4494-b98d-73066c1e87fd",
+                "host": [
+                  "{{CRMHOST}}"
+                ],
+                "path": [
+                  "assignment",
+                  "enabled",
+                  "tests",
+                  "by-topic"
+                ],
+                "query": [
+                  {
+                    "key": "classNo",
+                    "value": "12"
+                  },
+                  {
+                    "key": "subjectId",
+                    "value": "696edfd8330f79312c651f09"
+                  },
+                  {
+                    "key": "topicId",
+                    "value": "66ac1243-7397-4494-b98d-73066c1e87fd"
+                  }
+                ]
+              }
+            },
+            "response": [
+              {
+                "name": "Test List for topics enabled for batch",
+                "originalRequest": {
+                  "method": "POST",
+                  "header": [
+                    {
+                      "key": "x-access-token",
+                      "value": "{{CRMTOKEN}}",
+                      "type": "text"
+                    }
+                  ],
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"entiId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n    \"batchId\": \"1dd2f554-e786-4e40-84a8-2294fdeb9e26\"\n}",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  },
+                  "url": {
+                    "raw": "{{CRMHOST}}/assignment/enabled/tests/by-topic?classNo=12&subjectId=696edfd8330f79312c651f09&topicId=66ac1243-7397-4494-b98d-73066c1e87fd",
+                    "host": [
+                      "{{CRMHOST}}"
+                    ],
+                    "path": [
+                      "assignment",
+                      "enabled",
+                      "tests",
+                      "by-topic"
+                    ],
+                    "query": [
+                      {
+                        "key": "classNo",
+                        "value": "12"
+                      },
+                      {
+                        "key": "subjectId",
+                        "value": "696edfd8330f79312c651f09"
+                      },
+                      {
+                        "key": "topicId",
+                        "value": "66ac1243-7397-4494-b98d-73066c1e87fd"
+                      }
+                    ]
+                  }
+                },
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": null,
+                "header": [
+                  {
+                    "key": "X-Powered-By",
+                    "value": "Express"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json; charset=utf-8"
+                  },
+                  {
+                    "key": "Content-Length",
+                    "value": "6088"
+                  },
+                  {
+                    "key": "ETag",
+                    "value": "W/\"17c8-twt0oXApG9uVK9S2QmfRJHVBy54\""
+                  },
+                  {
+                    "key": "Date",
+                    "value": "Wed, 11 Feb 2026 15:48:43 GMT"
+                  },
+                  {
+                    "key": "Connection",
+                    "value": "keep-alive"
+                  },
+                  {
+                    "key": "Keep-Alive",
+                    "value": "timeout=5"
+                  }
+                ],
+                "cookie": [],
+                "body": "{\n    \"status\": true,\n    \"message\": \"Enabled tests loaded\",\n    \"data\": [\n        {\n            \"topicId\": \"66ac1243-7397-4494-b98d-73066c1e87fd\",\n            \"topicName\": \"DE\",\n            \"topicCode\": \"DE\",\n            \"subTopicId\": \"d329df4b-ab77-475e-a3e1-edcc0eb4ec26\",\n            \"subTopicName\": \"Fundamentals Of Differential Equations\",\n            \"subTopicCode\": null,\n            \"categoryId\": \"9c554609-b1c1-44d7-823e-e0baac1db6bb\",\n            \"examCategory\": \"NTSE\",\n            \"examCategoryCode\": \"NTSE\",\n            \"subCategoryId\": \"19ae8384-3fcd-4a9b-8e16-afc49edd7963\",\n            \"examSubCategory\": \"CBSEB\",\n            \"examSubCategoryCode\": null,\n            \"testId\": \"0e61827b-4047-48dd-adf9-9491f40fb3ce\",\n            \"testNo\": \"1869\",\n            \"testCode\": \"1869\"\n        },\n        {\n            \"topicId\": \"66ac1243-7397-4494-b98d-73066c1e87fd\",\n            \"topicName\": \"DE\",\n            \"topicCode\": \"DE\",\n            \"subTopicId\": \"d329df4b-ab77-475e-a3e1-edcc0eb4ec26\",\n            \"subTopicName\": \"Fundamentals Of Differential Equations\",\n            \"subTopicCode\": null,\n            \"categoryId\": \"9c554609-b1c1-44d7-823e-e0baac1db6bb\",\n            \"examCategory\": \"NTSE\",\n            \"examCategoryCode\": \"NTSE\",\n            \"subCategoryId\": \"8f528a6e-c9e3-42c3-bb45-017d959b7b03\",\n            \"examSubCategory\": \"CBSES\",\n            \"examSubCategoryCode\": null,\n            \"testId\": \"75d4d935-1e12-44f3-8f77-2f348d91acea\",\n            \"testNo\": \"1870\",\n            \"testCode\": \"1870\"\n        },\n        {\n            \"topicId\": \"66ac1243-7397-4494-b98d-73066c1e87fd\",\n            \"topicName\": \"DE\",\n            \"topicCode\": \"DE\",\n            \"subTopicId\": \"d329df4b-ab77-475e-a3e1-edcc0eb4ec26\",\n            \"subTopicName\": \"Fundamentals Of Differential Equations\",\n            \"subTopicCode\": null,\n            \"categoryId\": \"85d48887-67fa-4c52-adf8-84bcd9c037a3\",\n            \"examCategory\": \"IITJEE\",\n            \"examCategoryCode\": \"IIT\",\n            \"subCategoryId\": \"e7e012d2-0fa2-4227-b0d4-28a1b0fc431e\",\n            \"examSubCategory\": \"JEEMB\",\n            \"examSubCategoryCode\": null,\n            \"testId\": \"7f0018d4-fe24-410f-9ba8-3d7bcf24b74e\",\n            \"testNo\": \"1871\",\n            \"testCode\": \"1871\"\n        },\n        {\n            \"topicId\": \"66ac1243-7397-4494-b98d-73066c1e87fd\",\n            \"topicName\": \"DE\",\n            \"topicCode\": \"DE\",\n            \"subTopicId\": \"d329df4b-ab77-475e-a3e1-edcc0eb4ec26\",\n            \"subTopicName\": \"Fundamentals Of Differential Equations\",\n            \"subTopicCode\": null,\n            \"categoryId\": \"85d48887-67fa-4c52-adf8-84bcd9c037a3\",\n            \"examCategory\": \"IITJEE\",\n            \"examCategoryCode\": \"IIT\",\n            \"subCategoryId\": \"693dcf16-ff5b-4ee2-b962-68ab7bbf22ff\",\n            \"examSubCategory\": \"JEEMS\",\n            \"examSubCategoryCode\": null,\n            \"testId\": \"8ee7e34f-29e3-4ea6-8724-591dea80b2ac\",\n            \"testNo\": \"1872\",\n            \"testCode\": \"1872\"\n        },\n        {\n            \"topicId\": \"66ac1243-7397-4494-b98d-73066c1e87fd\",\n            \"topicName\": \"DE\",\n            \"topicCode\": \"DE\",\n            \"subTopicId\": \"d329df4b-ab77-475e-a3e1-edcc0eb4ec26\",\n            \"subTopicName\": \"Fundamentals Of Differential Equations\",\n            \"subTopicCode\": null,\n            \"categoryId\": \"85d48887-67fa-4c52-adf8-84bcd9c037a3\",\n            \"examCategory\": \"IITJEE\",\n            \"examCategoryCode\": \"IIT\",\n            \"subCategoryId\": \"4f104b18-c99f-488d-9ed1-a2782e26a8a1\",\n            \"examSubCategory\": \"JEEAB\",\n            \"examSubCategoryCode\": null,\n            \"testId\": \"702e98d3-2bf5-4260-9d17-31b9721e269f\",\n            \"testNo\": \"1873\",\n            \"testCode\": \"1873\"\n        },\n        {\n            \"topicId\": \"66ac1243-7397-4494-b98d-73066c1e87fd\",\n            \"topicName\": \"DE\",\n            \"topicCode\": \"DE\",\n            \"subTopicId\": \"d329df4b-ab77-475e-a3e1-edcc0eb4ec26\",\n            \"subTopicName\": \"Fundamentals Of Differential Equations\",\n            \"subTopicCode\": null,\n            \"categoryId\": \"85d48887-67fa-4c52-adf8-84bcd9c037a3\",\n            \"examCategory\": \"IITJEE\",\n            \"examCategoryCode\": \"IIT\",\n            \"subCategoryId\": \"62393692-e5fd-4374-8e10-d64ee8352a13\",\n            \"examSubCategory\": \"JEEAS\",\n            \"examSubCategoryCode\": null,\n            \"testId\": \"a6d10dfd-ce8a-4930-a773-69e2de07c705\",\n            \"testNo\": \"1874\",\n            \"testCode\": \"1874\"\n        },\n        {\n            \"topicId\": \"66ac1243-7397-4494-b98d-73066c1e87fd\",\n            \"topicName\": \"DE\",\n            \"topicCode\": \"DE\",\n            \"subTopicId\": \"ec91acdb-7df1-4b02-b90d-69e0bb04dc75\",\n            \"subTopicName\": \"Solution Of Differential Equations\",\n            \"subTopicCode\": null,\n            \"categoryId\": \"9c554609-b1c1-44d7-823e-e0baac1db6bb\",\n            \"examCategory\": \"NTSE\",\n            \"examCategoryCode\": \"NTSE\",\n            \"subCategoryId\": \"19ae8384-3fcd-4a9b-8e16-afc49edd7963\",\n            \"examSubCategory\": \"CBSEB\",\n            \"examSubCategoryCode\": null,\n            \"testId\": \"fa5e4a31-c4dc-41c4-86d9-8993c1ee3ef0\",\n            \"testNo\": \"1880\",\n            \"testCode\": \"1880\"\n        },\n        {\n            \"topicId\": \"66ac1243-7397-4494-b98d-73066c1e87fd\",\n            \"topicName\": \"DE\",\n            \"topicCode\": \"DE\",\n            \"subTopicId\": \"ec91acdb-7df1-4b02-b90d-69e0bb04dc75\",\n            \"subTopicName\": \"Solution Of Differential Equations\",\n            \"subTopicCode\": null,\n            \"categoryId\": \"9c554609-b1c1-44d7-823e-e0baac1db6bb\",\n            \"examCategory\": \"NTSE\",\n            \"examCategoryCode\": \"NTSE\",\n            \"subCategoryId\": \"8f528a6e-c9e3-42c3-bb45-017d959b7b03\",\n            \"examSubCategory\": \"CBSES\",\n            \"examSubCategoryCode\": null,\n            \"testId\": \"3c2d8a31-4909-4164-9754-ee9a15a0e2b7\",\n            \"testNo\": \"1881\",\n            \"testCode\": \"1881\"\n        },\n        {\n            \"topicId\": \"66ac1243-7397-4494-b98d-73066c1e87fd\",\n            \"topicName\": \"DE\",\n            \"topicCode\": \"DE\",\n            \"subTopicId\": \"ec91acdb-7df1-4b02-b90d-69e0bb04dc75\",\n            \"subTopicName\": \"Solution Of Differential Equations\",\n            \"subTopicCode\": null,\n            \"categoryId\": \"85d48887-67fa-4c52-adf8-84bcd9c037a3\",\n            \"examCategory\": \"IITJEE\",\n            \"examCategoryCode\": \"IIT\",\n            \"subCategoryId\": \"e7e012d2-0fa2-4227-b0d4-28a1b0fc431e\",\n            \"examSubCategory\": \"JEEMB\",\n            \"examSubCategoryCode\": null,\n            \"testId\": \"c553cc05-9d2c-4cd5-8090-41d1fbe98a3b\",\n            \"testNo\": \"1882\",\n            \"testCode\": \"1882\"\n        },\n        {\n            \"topicId\": \"66ac1243-7397-4494-b98d-73066c1e87fd\",\n            \"topicName\": \"DE\",\n            \"topicCode\": \"DE\",\n            \"subTopicId\": \"ec91acdb-7df1-4b02-b90d-69e0bb04dc75\",\n            \"subTopicName\": \"Solution Of Differential Equations\",\n            \"subTopicCode\": null,\n            \"categoryId\": \"85d48887-67fa-4c52-adf8-84bcd9c037a3\",\n            \"examCategory\": \"IITJEE\",\n            \"examCategoryCode\": \"IIT\",\n            \"subCategoryId\": \"693dcf16-ff5b-4ee2-b962-68ab7bbf22ff\",\n            \"examSubCategory\": \"JEEMS\",\n            \"examSubCategoryCode\": null,\n            \"testId\": \"06ab399b-a6b5-4262-a754-a7b18d796174\",\n            \"testNo\": \"1883\",\n            \"testCode\": \"1883\"\n        },\n        {\n            \"topicId\": \"66ac1243-7397-4494-b98d-73066c1e87fd\",\n            \"topicName\": \"DE\",\n            \"topicCode\": \"DE\",\n            \"subTopicId\": \"ec91acdb-7df1-4b02-b90d-69e0bb04dc75\",\n            \"subTopicName\": \"Solution Of Differential Equations\",\n            \"subTopicCode\": null,\n            \"categoryId\": \"85d48887-67fa-4c52-adf8-84bcd9c037a3\",\n            \"examCategory\": \"IITJEE\",\n            \"examCategoryCode\": \"IIT\",\n            \"subCategoryId\": \"4f104b18-c99f-488d-9ed1-a2782e26a8a1\",\n            \"examSubCategory\": \"JEEAB\",\n            \"examSubCategoryCode\": null,\n            \"testId\": \"7561d359-8eba-4c2b-9e90-c4a22e4c8029\",\n            \"testNo\": \"1884\",\n            \"testCode\": \"1884\"\n        },\n        {\n            \"topicId\": \"66ac1243-7397-4494-b98d-73066c1e87fd\",\n            \"topicName\": \"DE\",\n            \"topicCode\": \"DE\",\n            \"subTopicId\": \"ec91acdb-7df1-4b02-b90d-69e0bb04dc75\",\n            \"subTopicName\": \"Solution Of Differential Equations\",\n            \"subTopicCode\": null,\n            \"categoryId\": \"85d48887-67fa-4c52-adf8-84bcd9c037a3\",\n            \"examCategory\": \"IITJEE\",\n            \"examCategoryCode\": \"IIT\",\n            \"subCategoryId\": \"62393692-e5fd-4374-8e10-d64ee8352a13\",\n            \"examSubCategory\": \"JEEAS\",\n            \"examSubCategoryCode\": null,\n            \"testId\": \"eeaa78eb-f65d-454a-81fd-399b59dbb700\",\n            \"testNo\": \"1885\",\n            \"testCode\": \"1885\"\n        }\n    ],\n    \"count\": 12\n}"
+              }
+            ]
+          },
+          {
+            "name": "Assignments list for enable array",
+            "request": {
+              "method": "POST",
+              "header": [
+                {
+                  "key": "x-access-token",
+                  "value": "{{CRMTOKEN}}",
+                  "type": "text"
+                }
+              ],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n    \"entiId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\"\n}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              },
+              "url": {
+                "raw": "{{CRMHOST}}/assignment/list?list=full&classNo=12&subjectId=696edfd8330f79312c651f09&topicId=aa39e5e5-8b92-4ae5-8a1e-26d8bee99329",
+                "host": [
+                  "{{CRMHOST}}"
+                ],
+                "path": [
+                  "assignment",
+                  "list"
+                ],
+                "query": [
+                  {
+                    "key": "list",
+                    "value": "full"
+                  },
+                  {
+                    "key": "classNo",
+                    "value": "12"
+                  },
+                  {
+                    "key": "subjectId",
+                    "value": "696edfd8330f79312c651f09"
+                  },
+                  {
+                    "key": "topicId",
+                    "value": "aa39e5e5-8b92-4ae5-8a1e-26d8bee99329"
+                  }
+                ]
+              }
+            },
+            "response": [
+              {
+                "name": "Assignments list for enable array",
+                "originalRequest": {
+                  "method": "POST",
+                  "header": [
+                    {
+                      "key": "x-access-token",
+                      "value": "{{CRMTOKEN}}",
+                      "type": "text"
+                    }
+                  ],
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"entiId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\"\n}",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  },
+                  "url": {
+                    "raw": "{{CRMHOST}}/assignment/list?list=full&classNo=12&subjectId=696edfd8330f79312c651f09&topicId=aa39e5e5-8b92-4ae5-8a1e-26d8bee99329",
+                    "host": [
+                      "{{CRMHOST}}"
+                    ],
+                    "path": [
+                      "assignment",
+                      "list"
+                    ],
+                    "query": [
+                      {
+                        "key": "list",
+                        "value": "full"
+                      },
+                      {
+                        "key": "classNo",
+                        "value": "12"
+                      },
+                      {
+                        "key": "subjectId",
+                        "value": "696edfd8330f79312c651f09"
+                      },
+                      {
+                        "key": "topicId",
+                        "value": "aa39e5e5-8b92-4ae5-8a1e-26d8bee99329"
+                      }
+                    ]
+                  }
+                },
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": null,
+                "header": [
+                  {
+                    "key": "X-Powered-By",
+                    "value": "Express"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json; charset=utf-8"
+                  },
+                  {
+                    "key": "Content-Length",
+                    "value": "8779"
+                  },
+                  {
+                    "key": "ETag",
+                    "value": "W/\"224b-W6JlRqvuHl97dQKsz8voWxyvnk8\""
+                  },
+                  {
+                    "key": "Date",
+                    "value": "Wed, 11 Feb 2026 15:50:17 GMT"
+                  },
+                  {
+                    "key": "Connection",
+                    "value": "keep-alive"
+                  },
+                  {
+                    "key": "Keep-Alive",
+                    "value": "timeout=5"
+                  }
+                ],
+                "cookie": [],
+                "body": "{\n    \"status\": true,\n    \"data\": [\n        {\n            \"_id\": \"698718d266ea12449d2d6b2b\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"classNo\": 12,\n            \"subjectId\": {\n                \"_id\": \"696edfd8330f79312c651f09\",\n                \"subjectCode\": \"MATH\",\n                \"subjectName\": \"MATHS\"\n            },\n            \"topicId\": \"aa39e5e5-8b92-4ae5-8a1e-26d8bee99329\",\n            \"subTopicId\": \"312cb019-fecf-470f-878b-91a5a3e571bf\",\n            \"categoryId\": \"85d48887-67fa-4c52-adf8-84bcd9c037a3\",\n            \"subCategoryId\": \"4f104b18-c99f-488d-9ed1-a2782e26a8a1\",\n            \"testId\": \"72b8ee7d-3d75-4387-82ef-6545007c84f1\",\n            \"testNo\": \"838\",\n            \"testCode\": \"838\",\n            \"numberOfQuestions\": 10,\n            \"status\": \"active\",\n            \"createdBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"updatedBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"isdeleted\": false,\n            \"createdAt\": \"2026-02-07T10:49:54.506Z\",\n            \"updatedAt\": \"2026-02-07T10:49:54.506Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"698718d266ea12449d2d6b2c\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"classNo\": 12,\n            \"subjectId\": {\n                \"_id\": \"696edfd8330f79312c651f09\",\n                \"subjectCode\": \"MATH\",\n                \"subjectName\": \"MATHS\"\n            },\n            \"topicId\": \"aa39e5e5-8b92-4ae5-8a1e-26d8bee99329\",\n            \"subTopicId\": \"312cb019-fecf-470f-878b-91a5a3e571bf\",\n            \"categoryId\": \"85d48887-67fa-4c52-adf8-84bcd9c037a3\",\n            \"subCategoryId\": \"62393692-e5fd-4374-8e10-d64ee8352a13\",\n            \"testId\": \"2f062ec1-fc1f-4c16-b416-cfd18b5fdcad\",\n            \"testNo\": \"934\",\n            \"testCode\": \"934\",\n            \"numberOfQuestions\": 10,\n            \"status\": \"active\",\n            \"createdBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"updatedBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"isdeleted\": false,\n            \"createdAt\": \"2026-02-07T10:49:54.506Z\",\n            \"updatedAt\": \"2026-02-07T10:49:54.506Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"698718d266ea12449d2d6b2a\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"classNo\": 12,\n            \"subjectId\": {\n                \"_id\": \"696edfd8330f79312c651f09\",\n                \"subjectCode\": \"MATH\",\n                \"subjectName\": \"MATHS\"\n            },\n            \"topicId\": \"aa39e5e5-8b92-4ae5-8a1e-26d8bee99329\",\n            \"subTopicId\": \"312cb019-fecf-470f-878b-91a5a3e571bf\",\n            \"categoryId\": \"85d48887-67fa-4c52-adf8-84bcd9c037a3\",\n            \"subCategoryId\": \"693dcf16-ff5b-4ee2-b962-68ab7bbf22ff\",\n            \"testId\": \"073f4c36-aad4-47e3-9014-74cb2c02ef73\",\n            \"testNo\": \"2112\",\n            \"testCode\": \"2112\",\n            \"numberOfQuestions\": 10,\n            \"status\": \"active\",\n            \"createdBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"updatedBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"isdeleted\": false,\n            \"createdAt\": \"2026-02-07T10:49:54.506Z\",\n            \"updatedAt\": \"2026-02-07T10:49:54.506Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"698718d266ea12449d2d6b29\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"classNo\": 12,\n            \"subjectId\": {\n                \"_id\": \"696edfd8330f79312c651f09\",\n                \"subjectCode\": \"MATH\",\n                \"subjectName\": \"MATHS\"\n            },\n            \"topicId\": \"aa39e5e5-8b92-4ae5-8a1e-26d8bee99329\",\n            \"subTopicId\": \"312cb019-fecf-470f-878b-91a5a3e571bf\",\n            \"categoryId\": \"85d48887-67fa-4c52-adf8-84bcd9c037a3\",\n            \"subCategoryId\": \"e7e012d2-0fa2-4227-b0d4-28a1b0fc431e\",\n            \"testId\": \"70a5d2e2-8f2f-4efb-872e-3922a0d9d8f4\",\n            \"testNo\": \"837\",\n            \"testCode\": \"837\",\n            \"numberOfQuestions\": 10,\n            \"status\": \"active\",\n            \"createdBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"updatedBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"isdeleted\": false,\n            \"createdAt\": \"2026-02-07T10:49:54.505Z\",\n            \"updatedAt\": \"2026-02-07T10:49:54.505Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"698718d266ea12449d2d6b28\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"classNo\": 12,\n            \"subjectId\": {\n                \"_id\": \"696edfd8330f79312c651f09\",\n                \"subjectCode\": \"MATH\",\n                \"subjectName\": \"MATHS\"\n            },\n            \"topicId\": \"aa39e5e5-8b92-4ae5-8a1e-26d8bee99329\",\n            \"subTopicId\": \"312cb019-fecf-470f-878b-91a5a3e571bf\",\n            \"categoryId\": \"9c554609-b1c1-44d7-823e-e0baac1db6bb\",\n            \"subCategoryId\": \"8f528a6e-c9e3-42c3-bb45-017d959b7b03\",\n            \"testId\": \"109079e1-eafe-4182-8fd3-5516b5806d2f\",\n            \"testNo\": \"843\",\n            \"testCode\": \"843\",\n            \"numberOfQuestions\": 10,\n            \"status\": \"active\",\n            \"createdBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"updatedBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"isdeleted\": false,\n            \"createdAt\": \"2026-02-07T10:49:54.505Z\",\n            \"updatedAt\": \"2026-02-07T10:49:54.505Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"698718d266ea12449d2d6b27\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"classNo\": 12,\n            \"subjectId\": {\n                \"_id\": \"696edfd8330f79312c651f09\",\n                \"subjectCode\": \"MATH\",\n                \"subjectName\": \"MATHS\"\n            },\n            \"topicId\": \"aa39e5e5-8b92-4ae5-8a1e-26d8bee99329\",\n            \"subTopicId\": \"312cb019-fecf-470f-878b-91a5a3e571bf\",\n            \"categoryId\": \"9c554609-b1c1-44d7-823e-e0baac1db6bb\",\n            \"subCategoryId\": \"19ae8384-3fcd-4a9b-8e16-afc49edd7963\",\n            \"testId\": \"868b67ac-ac8f-4c8e-9bee-6ef9a181f2c5\",\n            \"testNo\": \"842\",\n            \"testCode\": \"842\",\n            \"numberOfQuestions\": 10,\n            \"status\": \"active\",\n            \"createdBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"updatedBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"isdeleted\": false,\n            \"createdAt\": \"2026-02-07T10:49:54.504Z\",\n            \"updatedAt\": \"2026-02-07T10:49:54.504Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"698718d266ea12449d2d6b25\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"classNo\": 12,\n            \"subjectId\": {\n                \"_id\": \"696edfd8330f79312c651f09\",\n                \"subjectCode\": \"MATH\",\n                \"subjectName\": \"MATHS\"\n            },\n            \"topicId\": \"aa39e5e5-8b92-4ae5-8a1e-26d8bee99329\",\n            \"subTopicId\": \"aa583f27-b516-40ff-8b86-7902cee5bd26\",\n            \"categoryId\": \"85d48887-67fa-4c52-adf8-84bcd9c037a3\",\n            \"subCategoryId\": \"4f104b18-c99f-488d-9ed1-a2782e26a8a1\",\n            \"testId\": \"f0d2dc98-d829-4340-b7e4-35dee26a3e17\",\n            \"testNo\": \"2662\",\n            \"testCode\": \"2662\",\n            \"numberOfQuestions\": 10,\n            \"status\": \"active\",\n            \"createdBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"updatedBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"isdeleted\": false,\n            \"createdAt\": \"2026-02-07T10:49:54.504Z\",\n            \"updatedAt\": \"2026-02-07T10:49:54.504Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"698718d266ea12449d2d6b26\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"classNo\": 12,\n            \"subjectId\": {\n                \"_id\": \"696edfd8330f79312c651f09\",\n                \"subjectCode\": \"MATH\",\n                \"subjectName\": \"MATHS\"\n            },\n            \"topicId\": \"aa39e5e5-8b92-4ae5-8a1e-26d8bee99329\",\n            \"subTopicId\": \"aa583f27-b516-40ff-8b86-7902cee5bd26\",\n            \"categoryId\": \"85d48887-67fa-4c52-adf8-84bcd9c037a3\",\n            \"subCategoryId\": \"62393692-e5fd-4374-8e10-d64ee8352a13\",\n            \"testId\": \"8d1de49b-6c9b-4674-bf10-6ab57db391a5\",\n            \"testNo\": \"2289\",\n            \"testCode\": \"2289\",\n            \"numberOfQuestions\": 10,\n            \"status\": \"active\",\n            \"createdBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"updatedBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"isdeleted\": false,\n            \"createdAt\": \"2026-02-07T10:49:54.504Z\",\n            \"updatedAt\": \"2026-02-07T10:49:54.504Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"698718d266ea12449d2d6b24\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"classNo\": 12,\n            \"subjectId\": {\n                \"_id\": \"696edfd8330f79312c651f09\",\n                \"subjectCode\": \"MATH\",\n                \"subjectName\": \"MATHS\"\n            },\n            \"topicId\": \"aa39e5e5-8b92-4ae5-8a1e-26d8bee99329\",\n            \"subTopicId\": \"aa583f27-b516-40ff-8b86-7902cee5bd26\",\n            \"categoryId\": \"85d48887-67fa-4c52-adf8-84bcd9c037a3\",\n            \"subCategoryId\": \"693dcf16-ff5b-4ee2-b962-68ab7bbf22ff\",\n            \"testId\": \"ddcbfba6-f3ae-4a33-a32c-3ffa3fbe1464\",\n            \"testNo\": \"2011\",\n            \"testCode\": \"2011\",\n            \"numberOfQuestions\": 10,\n            \"status\": \"active\",\n            \"createdBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"updatedBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"isdeleted\": false,\n            \"createdAt\": \"2026-02-07T10:49:54.503Z\",\n            \"updatedAt\": \"2026-02-07T10:49:54.503Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"698718d266ea12449d2d6b23\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"classNo\": 12,\n            \"subjectId\": {\n                \"_id\": \"696edfd8330f79312c651f09\",\n                \"subjectCode\": \"MATH\",\n                \"subjectName\": \"MATHS\"\n            },\n            \"topicId\": \"aa39e5e5-8b92-4ae5-8a1e-26d8bee99329\",\n            \"subTopicId\": \"aa583f27-b516-40ff-8b86-7902cee5bd26\",\n            \"categoryId\": \"85d48887-67fa-4c52-adf8-84bcd9c037a3\",\n            \"subCategoryId\": \"e7e012d2-0fa2-4227-b0d4-28a1b0fc431e\",\n            \"testId\": \"5ee542c8-5bd3-4058-abaf-1f17be75d8f0\",\n            \"testNo\": \"2010\",\n            \"testCode\": \"2010\",\n            \"numberOfQuestions\": 10,\n            \"status\": \"active\",\n            \"createdBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"updatedBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"isdeleted\": false,\n            \"createdAt\": \"2026-02-07T10:49:54.503Z\",\n            \"updatedAt\": \"2026-02-07T10:49:54.503Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"698718d266ea12449d2d6b21\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"classNo\": 12,\n            \"subjectId\": {\n                \"_id\": \"696edfd8330f79312c651f09\",\n                \"subjectCode\": \"MATH\",\n                \"subjectName\": \"MATHS\"\n            },\n            \"topicId\": \"aa39e5e5-8b92-4ae5-8a1e-26d8bee99329\",\n            \"subTopicId\": \"aa583f27-b516-40ff-8b86-7902cee5bd26\",\n            \"categoryId\": \"9c554609-b1c1-44d7-823e-e0baac1db6bb\",\n            \"subCategoryId\": \"19ae8384-3fcd-4a9b-8e16-afc49edd7963\",\n            \"testId\": \"52e05f52-3fba-4acf-b821-f3fd2f4b3dd2\",\n            \"testNo\": \"1729\",\n            \"testCode\": \"1729\",\n            \"numberOfQuestions\": 10,\n            \"status\": \"active\",\n            \"createdBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"updatedBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"isdeleted\": false,\n            \"createdAt\": \"2026-02-07T10:49:54.503Z\",\n            \"updatedAt\": \"2026-02-07T10:49:54.503Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"698718d266ea12449d2d6b22\",\n            \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n            \"classNo\": 12,\n            \"subjectId\": {\n                \"_id\": \"696edfd8330f79312c651f09\",\n                \"subjectCode\": \"MATH\",\n                \"subjectName\": \"MATHS\"\n            },\n            \"topicId\": \"aa39e5e5-8b92-4ae5-8a1e-26d8bee99329\",\n            \"subTopicId\": \"aa583f27-b516-40ff-8b86-7902cee5bd26\",\n            \"categoryId\": \"9c554609-b1c1-44d7-823e-e0baac1db6bb\",\n            \"subCategoryId\": \"8f528a6e-c9e3-42c3-bb45-017d959b7b03\",\n            \"testId\": \"49035e5b-fe79-4e05-a1fe-6d0c24e93984\",\n            \"testNo\": \"1730\",\n            \"testCode\": \"1730\",\n            \"numberOfQuestions\": 10,\n            \"status\": \"active\",\n            \"createdBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"updatedBy\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n            \"isdeleted\": false,\n            \"createdAt\": \"2026-02-07T10:49:54.503Z\",\n            \"updatedAt\": \"2026-02-07T10:49:54.503Z\",\n            \"__v\": 0\n        }\n    ],\n    \"count\": 12,\n    \"message\": \"Assignment details retrieved Successfully\"\n}"
+              }
+            ]
+          },
+          {
+            "name": "Enable Assignments to batch",
+            "request": {
+              "method": "POST",
+              "header": [
+                {
+                  "key": "x-access-token",
+                  "value": "{{CRMTOKEN}}",
+                  "type": "text"
+                }
+              ],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n    \"entiId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n    \"batchId\": \"1dd2f554-e786-4e40-84a8-2294fdeb9e26\",\n    \"classNo\": 12,\n    \"subjectId\": \"6964806ec9815d14d6a8eda2\",\n    \"tests\": [\n        {\n            \"testId\": \"0e130021-e067-4b2d-b17e-d777a9954dee\",\n            \"testNo\": \"2292\"\n        },\n        {\n            \"testId\": \"3bf90225-fa96-498f-b05e-bc68a310ef78\",\n            \"testNo\": \"2232\"\n        },\n        {\n            \"testId\": \"a35131d8-d5cb-427b-a7f1-241e6cc2ab71\",\n            \"testNo\": \"2168\"\n        },\n        {\n            \"testId\": \"be7671f5-eb24-4760-8a16-b00c6d332dbf\",\n            \"testNo\": \"2167\"\n        },\n        {\n            \"testId\": \"60f56ece-65a4-4319-9faf-ebd6196b89ea\",\n            \"testNo\": \"2142\"\n        },\n        {\n            \"testId\": \"da9ae2c5-dcfa-41bb-95e7-0ff3267b7062\",\n            \"testNo\": \"1212\"\n        },\n        {\n            \"testId\": \"652edde2-bfc5-465b-8567-4ee9e33ea281\",\n            \"testNo\": \"2036\"\n        },\n        {\n            \"testId\": \"5ab684b5-480e-49d3-a954-5287bd2a60a5\",\n            \"testNo\": \"1209\"\n        },\n        {\n            \"testId\": \"8d05efb4-5065-4934-b415-1041b98b1107\",\n            \"testNo\": \"2138\"\n        },\n        {\n            \"testId\": \"7955bb9a-eab5-4d18-9bcc-c19bbb7ba31f\",\n            \"testNo\": \"1953\"\n        },\n        {\n            \"testId\": \"b48502bf-3b7b-4bed-920f-8de7de3a155d\",\n            \"testNo\": \"1937\"\n        },\n        {\n            \"testId\": \"5138e945-d20d-47e6-b40d-62e55d0965cc\",\n            \"testNo\": \"2137\"\n        },\n        {\n            \"testId\": \"80214855-0828-452b-b694-6ab68efec803\",\n            \"testNo\": \"2136\"\n        },\n        {\n            \"testId\": \"6eeda5ec-9442-4e28-b531-306e4f8f23e8\",\n            \"testNo\": \"1938\"\n        },\n        {\n            \"testId\": \"7de2ced7-b1f3-4efd-8ba8-cfa7c69fc8ff\",\n            \"testNo\": \"1939\"\n        },\n        {\n            \"testId\": \"68b7436e-0020-4042-a811-95ffa2209209\",\n            \"testNo\": \"1936\"\n        },\n        {\n            \"testId\": \"6b676a4b-fe74-40b2-ae05-4f05d7ac64ab\",\n            \"testNo\": \"1941\"\n        },\n        {\n            \"testId\": \"afaceaad-f64d-445a-aba8-6a1162ca621d\",\n            \"testNo\": \"1940\"\n        },\n        {\n            \"testId\": \"84320033-ebd1-4337-a7c3-a501dd632125\",\n            \"testNo\": \"1650\"\n        },\n        {\n            \"testId\": \"0ea40129-10a5-4cee-b7cf-b2b23ec708b4\",\n            \"testNo\": \"1651\"\n        },\n        {\n            \"testId\": \"aa3dbe83-f651-49da-acf4-4f4c84967079\",\n            \"testNo\": \"1653\"\n        },\n        {\n            \"testId\": \"4b30895f-e54d-4557-a768-9573d8bd63ec\",\n            \"testNo\": \"1652\"\n        },\n        {\n            \"testId\": \"e26b5e30-2eee-48bd-b34b-107baff3fa00\",\n            \"testNo\": \"1569\"\n        },\n        {\n            \"testId\": \"736f5aef-0c48-4954-a5f0-1ffa9172238b\",\n            \"testNo\": \"1570\"\n        },\n        {\n            \"testId\": \"891ab1ad-c642-4a0b-83e9-211f33861d78\",\n            \"testNo\": \"1795\"\n        },\n        {\n            \"testId\": \"e1ab0d50-06cf-4f81-9aee-fe5b3a82ba59\",\n            \"testNo\": \"1794\"\n        },\n        {\n            \"testId\": \"d15e2286-ff48-42ef-90b0-c806e245f9aa\",\n            \"testNo\": \"1620\"\n        },\n        {\n            \"testId\": \"64917a34-e934-4a73-95fe-70b0d219dbf0\",\n            \"testNo\": \"1488\"\n        },\n        {\n            \"testId\": \"4d74750b-2106-4bc2-b30b-9efa61170071\",\n            \"testNo\": \"1487\"\n        },\n        {\n            \"testId\": \"7e587751-6648-4148-ba6a-7927ef151604\",\n            \"testNo\": \"1571\"\n        }\n    ]\n}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              },
+              "url": {
+                "raw": "{{CRMHOST}}/assignment/enableto/batch",
+                "host": [
+                  "{{CRMHOST}}"
+                ],
+                "path": [
+                  "assignment",
+                  "enableto",
+                  "batch"
+                ]
+              }
+            },
+            "response": [
+              {
+                "name": "Enable to batch",
+                "originalRequest": {
+                  "method": "POST",
+                  "header": [
+                    {
+                      "key": "x-access-token",
+                      "value": "{{CRMTOKEN}}",
+                      "type": "text"
+                    }
+                  ],
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"entiId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n    \"batchId\": \"1dd2f554-e786-4e40-84a8-2294fdeb9e26\",\n    \"classNo\": 12,\n    \"subjectId\": \"6986db9e66ea12449d2d61be\",\n    \"tests\": [\n        {\n            \"testId\": \"0870915a-5067-479e-bc7b-c6fe19affbe4\",\n            \"testNo\": \"1605\"\n        },\n        {\n            \"testId\": \"bdc0c254-72f0-4e62-a5a4-1d5f575f0e89\",\n            \"testNo\": \"1604\"\n        },\n        {\n            \"testId\": \"4418e4c4-ce79-4f8f-af46-197d2cbb3127\",\n            \"testNo\": \"1603\"\n        },\n        {\n            \"testId\": \"3d735920-775f-4444-8b39-a302542f4816\",\n            \"testNo\": \"1602\"\n        },\n        {\n            \"testId\": \"c65ffb6d-bc30-44e8-b79f-aa74ff7ff6a8\",\n            \"testNo\": \"1601\"\n        },\n        {\n            \"testId\": \"1edc8607-bea0-4ab7-9eb1-5611c3d0584a\",\n            \"testNo\": \"1559\"\n        },\n        {\n            \"testId\": \"fbb981e8-108d-4725-9783-6328baa2a665\",\n            \"testNo\": \"2649\"\n        },\n        {\n            \"testId\": \"87f340c1-23af-4de4-a5fa-8efc4b62a9d4\",\n            \"testNo\": \"2648\"\n        },\n        {\n            \"testId\": \"43632a6f-58da-4522-91b4-5a2bcacd9554\",\n            \"testNo\": \"2628\"\n        },\n        {\n            \"testId\": \"9b5a94de-378b-4266-917d-ada59808729f\",\n            \"testNo\": \"2647\"\n        },\n        {\n            \"testId\": \"84f7f361-dc5f-4ac9-bedc-5d167aa4d9a9\",\n            \"testNo\": \"2627\"\n        },\n        {\n            \"testId\": \"4ac2742d-46ee-4818-be42-1e89ef3e42c7\",\n            \"testNo\": \"2579\"\n        },\n        {\n            \"testId\": \"a7f991b3-95f3-49fc-9c19-f79d5027ec8d\",\n            \"testNo\": \"18283\"\n        },\n        {\n            \"testId\": \"928c1560-ffbe-4f3f-9676-16d5844e3553\",\n            \"testNo\": \"18282\"\n        },\n        {\n            \"testId\": \"f4b1c90d-4afd-4b02-b5f3-bf7017d892c0\",\n            \"testNo\": \"18281\"\n        },\n        {\n            \"testId\": \"b1913d12-4c54-4448-903a-c04fda9c036c\",\n            \"testNo\": \"18280\"\n        },\n        {\n            \"testId\": \"857449a4-8eb8-4c3b-b3a3-98424593ddee\",\n            \"testNo\": \"1410\"\n        },\n        {\n            \"testId\": \"8f7004c8-a472-4184-9206-d8ae5113e4b0\",\n            \"testNo\": \"1409\"\n        },\n        {\n            \"testId\": \"38ccfdad-01a8-4c2d-afcc-00717c0d42aa\",\n            \"testNo\": \"1411\"\n        },\n        {\n            \"testId\": \"41e47b54-e7b3-4ab0-9450-2be5faa492db\",\n            \"testNo\": \"1405\"\n        },\n        {\n            \"testId\": \"c8bd6877-2b74-44a4-bf54-83f04afb08d9\",\n            \"testNo\": \"1468\"\n        },\n        {\n            \"testId\": \"1c40d75f-bdb5-41f9-b98a-fde378ecbd55\",\n            \"testNo\": \"1414\"\n        },\n        {\n            \"testId\": \"6c1bef3d-a12c-41b8-a4de-ced7947c036b\",\n            \"testNo\": \"1467\"\n        },\n        {\n            \"testId\": \"16fd4aef-16ca-4313-8cb2-323c68c62472\",\n            \"testNo\": \"1466\"\n        },\n        {\n            \"testId\": \"573ed370-b7ce-4843-885f-7292670f0ec2\",\n            \"testNo\": \"1408\"\n        },\n        {\n            \"testId\": \"e2a4017e-b1ef-4f10-a3ec-194796c6c299\",\n            \"testNo\": \"1407\"\n        },\n        {\n            \"testId\": \"3918e302-caf1-4030-83db-de1adb25773c\",\n            \"testNo\": \"2003\"\n        },\n        {\n            \"testId\": \"b16912c6-1ce3-4d0d-815a-877430ab5588\",\n            \"testNo\": \"1469\"\n        },\n        {\n            \"testId\": \"3fd930f2-a3dd-4e88-bc23-3e5a7389be6e\",\n            \"testNo\": \"1582\"\n        },\n        {\n            \"testId\": \"4f61c549-5701-4322-8337-fca1a8d491b4\",\n            \"testNo\": \"1415\"\n        },\n        {\n            \"testId\": \"c4c4df63-7cb7-4318-8d7b-b508590f2099\",\n            \"testNo\": \"1298\"\n        },\n        {\n            \"testId\": \"41f66e23-5394-40ce-9461-b10c266b5723\",\n            \"testNo\": \"877\"\n        },\n        {\n            \"testId\": \"7b3a59df-de75-493c-91df-bd1546c81cf6\",\n            \"testNo\": \"1413\"\n        },\n        {\n            \"testId\": \"22b2b380-9f45-47d2-bc48-e243a3eaf5ab\",\n            \"testNo\": \"1465\"\n        },\n        {\n            \"testId\": \"148c0194-a53b-458b-8c7d-8ceb679516a2\",\n            \"testNo\": \"1286\"\n        },\n        {\n            \"testId\": \"d06763f4-45fb-4c87-87d1-6efb18ec3cf5\",\n            \"testNo\": \"1285\"\n        }\n    ]\n}",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  },
+                  "url": {
+                    "raw": "{{CRMHOST}}/assignment/enableto/batch",
+                    "host": [
+                      "{{CRMHOST}}"
+                    ],
+                    "path": [
+                      "assignment",
+                      "enableto",
+                      "batch"
+                    ]
+                  }
+                },
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": null,
+                "header": [
+                  {
+                    "key": "X-Powered-By",
+                    "value": "Express"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json; charset=utf-8"
+                  },
+                  {
+                    "key": "Content-Length",
+                    "value": "54"
+                  },
+                  {
+                    "key": "ETag",
+                    "value": "W/\"36-Wbx1s5ppY4ybll1RcOL64JjycoM\""
+                  },
+                  {
+                    "key": "Date",
+                    "value": "Sat, 07 Feb 2026 09:05:59 GMT"
+                  },
+                  {
+                    "key": "Connection",
+                    "value": "keep-alive"
+                  },
+                  {
+                    "key": "Keep-Alive",
+                    "value": "timeout=5"
+                  }
+                ],
+                "cookie": [],
+                "body": "{\n    \"status\": true,\n    \"message\": \"Tests enabled successfully\"\n}"
+              }
+            ]
+          },
+          {
+            "name": "Disable Assignments to batch",
+            "request": {
+              "method": "POST",
+              "header": [
+                {
+                  "key": "x-access-token",
+                  "value": "{{CRMTOKEN}}",
+                  "type": "text"
+                }
+              ],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n    \"entiId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n    \"userId\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n    \"batchId\": \"1dd2f554-e786-4e40-84a8-2294fdeb9e26\",\n    \"subjectId\": \"696edfd8330f79312c651f09\",\n    \"testIds\": [\n        \"70a5d2e2-8f2f-4efb-872e-3922a0d9d8f4\",\n        \"72b8ee7d-3d75-4387-82ef-6545007c84f1\",\n        \"868b67ac-ac8f-4c8e-9bee-6ef9a181f2c5\",\n        \"109079e1-eafe-4182-8fd3-5516b5806d2f\",\n        \"2f062ec1-fc1f-4c16-b416-cfd18b5fdcad\",\n        \"52e05f52-3fba-4acf-b821-f3fd2f4b3dd2\",\n        \"49035e5b-fe79-4e05-a1fe-6d0c24e93984\",\n        \"5ee542c8-5bd3-4058-abaf-1f17be75d8f0\",\n        \"ddcbfba6-f3ae-4a33-a32c-3ffa3fbe1464\",\n        \"073f4c36-aad4-47e3-9014-74cb2c02ef73\",\n        \"8d1de49b-6c9b-4674-bf10-6ab57db391a5\",\n        \"f0d2dc98-d829-4340-b7e4-35dee26a3e17\"\n    ]\n}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              },
+              "url": {
+                "raw": "{{CRMHOST}}/assignment/disableto/batch",
+                "host": [
+                  "{{CRMHOST}}"
+                ],
+                "path": [
+                  "assignment",
+                  "disableto",
+                  "batch"
+                ]
+              }
+            },
+            "response": [
+              {
+                "name": "Disable Assignments to batch",
+                "originalRequest": {
+                  "method": "POST",
+                  "header": [
+                    {
+                      "key": "x-access-token",
+                      "value": "{{CRMTOKEN}}",
+                      "type": "text"
+                    }
+                  ],
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"entiId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n    \"userId\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n    \"batchId\": \"1dd2f554-e786-4e40-84a8-2294fdeb9e26\",\n    \"subjectId\": \"696edfd8330f79312c651f09\",\n    \"testIds\": [\n        \"70a5d2e2-8f2f-4efb-872e-3922a0d9d8f4\",\n        \"72b8ee7d-3d75-4387-82ef-6545007c84f1\",\n        \"868b67ac-ac8f-4c8e-9bee-6ef9a181f2c5\",\n        \"109079e1-eafe-4182-8fd3-5516b5806d2f\",\n        \"2f062ec1-fc1f-4c16-b416-cfd18b5fdcad\",\n        \"52e05f52-3fba-4acf-b821-f3fd2f4b3dd2\",\n        \"49035e5b-fe79-4e05-a1fe-6d0c24e93984\",\n        \"5ee542c8-5bd3-4058-abaf-1f17be75d8f0\",\n        \"ddcbfba6-f3ae-4a33-a32c-3ffa3fbe1464\",\n        \"073f4c36-aad4-47e3-9014-74cb2c02ef73\",\n        \"8d1de49b-6c9b-4674-bf10-6ab57db391a5\",\n        \"f0d2dc98-d829-4340-b7e4-35dee26a3e17\"\n    ]\n}",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  },
+                  "url": {
+                    "raw": "{{CRMHOST}}/assignment/disableto/batch",
+                    "host": [
+                      "{{CRMHOST}}"
+                    ],
+                    "path": [
+                      "assignment",
+                      "disableto",
+                      "batch"
+                    ]
+                  }
+                },
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": null,
+                "header": [
+                  {
+                    "key": "X-Powered-By",
+                    "value": "Express"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json; charset=utf-8"
+                  },
+                  {
+                    "key": "Content-Length",
+                    "value": "55"
+                  },
+                  {
+                    "key": "ETag",
+                    "value": "W/\"37-4Js0RGJvW80FmSyC/QBkGosh8+U\""
+                  },
+                  {
+                    "key": "Date",
+                    "value": "Wed, 11 Feb 2026 15:52:28 GMT"
+                  },
+                  {
+                    "key": "Connection",
+                    "value": "keep-alive"
+                  },
+                  {
+                    "key": "Keep-Alive",
+                    "value": "timeout=5"
+                  }
+                ],
+                "cookie": [],
+                "body": "{\n    \"status\": true,\n    \"message\": \"Tests disabled successfully\"\n}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "User Login",
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "exec": [
+                "// A. Parse the JSON response",
+                "var jsonData = pm.response.json();",
+                "if (pm.response.code === 200 && jsonData && jsonData.data && jsonData.data.token) {",
+                "    var token = jsonData.data.token;",
+                "    pm.environment.set(\"CRMTOKEN\", token);",
+                "    console.log(\"✅ Successfully retrieved and stored token: \" + token);",
+                "} else {",
+                "    pm.test(\"Token retrieval successful\", false);",
+                "    console.log(\"❌ Authentication failed or token not found in response.\");",
+                "}"
+              ],
+              "type": "text/javascript",
+              "packages": {},
+              "requests": {}
+            }
+          }
+        ],
+        "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n    \"email\":\"admin@z7i.com\",\n    \"password\":\"Welcome@123\"\n}\n",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          },
+          "url": {
+            "raw": "{{CRMHOST}}/ims/user/login",
+            "host": [
+              "{{CRMHOST}}"
+            ],
+            "path": [
+              "ims",
+              "user",
+              "login"
+            ]
+          }
+        },
+        "response": [
+          {
+            "name": "User Login",
+            "originalRequest": {
+              "method": "POST",
+              "header": [],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n    \"email\":\"admin@z7i.com\",\n    \"password\":\"Welcome@123\"\n}\n",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              },
+              "url": {
+                "raw": "{{CRMHOST}}/ims/user/login",
+                "host": [
+                  "{{CRMHOST}}"
+                ],
+                "path": [
+                  "ims",
+                  "user",
+                  "login"
+                ]
+              }
+            },
+            "status": "OK",
+            "code": 200,
+            "_postman_previewlanguage": null,
+            "header": [
+              {
+                "key": "X-Powered-By",
+                "value": "Express"
+              },
+              {
+                "key": "Set-Cookie",
+                "value": "refresh_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTQ4MjNjZWMwOWY1NTMzMDIyMDFhN2YiLCJDUk4iOiI3MGJlY2Y3OS0wOGVhLTQ2ZmQtYTVkZi1lMDk0MmIxYmU1YzkiLCJlbWFpbCI6ImFkbWluQHo3aS5jb20iLCJuYW1lIjoiU2FyYXZhbmEgS3VtYXIiLCJpYXQiOjE3NjYzMzYyOTEsImV4cCI6MTc2Njk0MTA5MX0.c8woZsKlaMm-pBdzgaG33AYwnFVQ56_YXYwTQf1ngwY; Max-Age=604800; Path=/; Expires=Sun, 28 Dec 2025 16:58:11 GMT; HttpOnly; SameSite=Strict"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "Content-Length",
+                "value": "750"
+              },
+              {
+                "key": "ETag",
+                "value": "W/\"2ee-9yjW8gQq0bTdBtnyUheRUW523Hk\""
+              },
+              {
+                "key": "Date",
+                "value": "Sun, 21 Dec 2025 16:58:11 GMT"
+              },
+              {
+                "key": "Connection",
+                "value": "keep-alive"
+              },
+              {
+                "key": "Keep-Alive",
+                "value": "timeout=5"
+              }
+            ],
+            "cookie": [],
+            "body": "{\n    \"status\": true,\n    \"message\": \"Login successful\",\n    \"data\": {\n        \"_id\": \"694823cec09f553302201a7f\",\n        \"tenantId\": \"69005a54-19bc-40c1-bff2-646e4d40563b\",\n        \"userId\": \"70becf79-08ea-46fd-a5df-e0942b1be5c9\",\n        \"name\": \"Saravana Kumar\",\n        \"email\": \"admin@z7i.com\",\n        \"phone\": \"9876543210\",\n        \"roleLevel\": \"L1\",\n        \"roleLabel\": \"Academic Head\",\n        \"status\": \"Active\",\n        \"lastLoginAt\": null,\n        \"isdeleted\": false,\n        \"createdAt\": \"2025-12-21T16:43:59.014Z\",\n        \"updatedAt\": \"2025-12-21T16:43:59.014Z\",\n        \"__v\": 0,\n        \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTQ4MjNjZWMwOWY1NTMzMDIyMDFhN2YiLCJDUk4iOiI3MGJlY2Y3OS0wOGVhLTQ2ZmQtYTVkZi1lMDk0MmIxYmU1YzkiLCJlbWFpbCI6ImFkbWluQHo3aS5jb20iLCJuYW1lIjoiU2FyYXZhbmEgS3VtYXIiLCJpYXQiOjE3NjYzMzYyOTEsImV4cCI6MTc2NjQyMjY5MX0.6Uzt8MuqdsgKbC4L_mnYIPCbUMqKvL0znvY7zMH7mCU\"\n    }\n}"
+          }
+        ]
+      }
+    ]
+  }

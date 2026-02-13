@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:suguna_teachers_app/core/routes/app_routes.dart';
+import 'package:suguna_teachers_app/core/services/auth_service.dart';
 import 'package:suguna_teachers_app/modules/chats/chat_conversation_ui.dart';
 import 'package:suguna_teachers_app/modules/home/bindings/home_binding.dart';
 import 'package:suguna_teachers_app/modules/home/views/home_view.dart';
@@ -16,19 +17,54 @@ import 'package:suguna_teachers_app/modules/batch_performance_report/bindings/ba
 import 'package:suguna_teachers_app/modules/batch_performance_report/views/batch_performance_report_view.dart';
 import 'package:suguna_teachers_app/modules/assignment_control/bindings/assignment_control_binding.dart';
 import 'package:suguna_teachers_app/modules/assignment_control/views/assignment_control_view.dart';
+import 'package:suguna_teachers_app/modules/topics_list/bindings/topics_list_binding.dart';
+import 'package:suguna_teachers_app/modules/topics_list/views/topics_list_view.dart';
 import 'package:suguna_teachers_app/modules/phase_plan/bindings/phase_plan_binding.dart';
 import 'package:suguna_teachers_app/modules/phase_plan/views/phase_plan_view.dart';
 import 'package:suguna_teachers_app/modules/my_library/bindings/my_library_binding.dart';
 import 'package:suguna_teachers_app/modules/my_library/views/my_library_view.dart';
 import 'package:suguna_teachers_app/modules/attendance/bindings/attendance_binding.dart';
 import 'package:suguna_teachers_app/modules/attendance/views/attendance_view.dart';
+import 'package:suguna_teachers_app/modules/login/bindings/login_binding.dart';
+import 'package:suguna_teachers_app/modules/login/views/login_view.dart';
 
 import '../../modules/chats/chat_screen.dart';
 
 class RouteConfig {
+  static final AuthService _authService = AuthService();
+
+  static String _getInitialLocation() {
+    return _authService.isAuthenticated() ? AppRoutes.home : AppRoutes.login;
+  }
+
   static final GoRouter router = GoRouter(
-    initialLocation: AppRoutes.home,
+    initialLocation: _getInitialLocation(),
+    redirect: (context, state) {
+      final isAuthenticated = _authService.isAuthenticated();
+      final isLoginRoute = state.matchedLocation == AppRoutes.login;
+
+      // If user is authenticated and trying to access login, redirect to home
+      if (isAuthenticated && isLoginRoute) {
+        return AppRoutes.home;
+      }
+
+      // If user is not authenticated and trying to access protected routes, redirect to login
+      if (!isAuthenticated && !isLoginRoute) {
+        return AppRoutes.login;
+      }
+
+      // No redirect needed
+      return null;
+    },
     routes: [
+      GoRoute(
+        path: AppRoutes.login,
+        name: 'login',
+        builder: (context, state) {
+          LoginBinding().dependencies();
+          return const LoginView();
+        },
+      ),
       GoRoute(
         path: AppRoutes.home,
         name: 'home',
@@ -75,6 +111,14 @@ class RouteConfig {
         builder: (context, state) {
           AssignmentControlBinding().dependencies();
           return const AssignmentControlView();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.topicsList,
+        name: 'topicsList',
+        builder: (context, state) {
+          TopicsListBinding().dependencies();
+          return const TopicsListView();
         },
       ),
       GoRoute(
