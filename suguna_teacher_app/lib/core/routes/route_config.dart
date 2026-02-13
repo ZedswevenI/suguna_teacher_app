@@ -19,6 +19,8 @@ import 'package:suguna_teachers_app/modules/assignment_control/bindings/assignme
 import 'package:suguna_teachers_app/modules/assignment_control/views/assignment_control_view.dart';
 import 'package:suguna_teachers_app/modules/topics_list/bindings/topics_list_binding.dart';
 import 'package:suguna_teachers_app/modules/topics_list/views/topics_list_view.dart';
+import 'package:suguna_teachers_app/modules/enable_test_by_topics/bindings/enable_test_by_topics_binding.dart';
+import 'package:suguna_teachers_app/modules/enable_test_by_topics/views/enable_test_by_topics_view.dart';
 import 'package:suguna_teachers_app/modules/phase_plan/bindings/phase_plan_binding.dart';
 import 'package:suguna_teachers_app/modules/phase_plan/views/phase_plan_view.dart';
 import 'package:suguna_teachers_app/modules/my_library/bindings/my_library_binding.dart';
@@ -119,6 +121,14 @@ class RouteConfig {
         builder: (context, state) {
           TopicsListBinding().dependencies();
           return const TopicsListView();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.enableTestByTopics,
+        name: 'enableTestByTopics',
+        builder: (context, state) {
+          EnableTestByTopicsBinding().dependencies();
+          return const EnableTestByTopicsView();
         },
       ),
       GoRoute(

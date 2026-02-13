@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:suguna_teachers_app/core/routes/app_routes.dart';
+import 'package:suguna_teachers_app/core/routes/route_config.dart';
 import 'package:suguna_teachers_app/core/services/auth_service.dart';
 import 'package:suguna_teachers_app/core/services/batch_service.dart';
 import 'package:suguna_teachers_app/core/services/subject_service.dart';
@@ -289,121 +291,6 @@ class AssignmentControlController extends GetxController {
     }
   }
 
-  Future<void> loadAssignments() async {
-    try {
-      isLoading.value = true;
-      // TODO: Load assignments from API
-      await Future.delayed(
-        const Duration(milliseconds: 500),
-      ); // Simulate API call
-
-      // Sample data based on the design
-      assignmentItems.value = [
-        // Phase 1
-        AssignmentItem(
-          phase: 1,
-          chapter: 'Euclid Geometry(9)',
-          topicGroup: 'Euclid Geometry',
-          isCompleted: true,
-        ),
-        AssignmentItem(
-          phase: 1,
-          chapter: 'Lines And Angles(9)',
-          topicGroup: 'Lines And Angles',
-          isCompleted: true,
-        ),
-        AssignmentItem(
-          phase: 1,
-          chapter: 'NISL(9)',
-          topicGroup: 'Irrational Numbers And Indices',
-          isCompleted: true,
-        ),
-        AssignmentItem(
-          phase: 1,
-          chapter: 'NISL(9)',
-          topicGroup: 'Logarithm',
-          isCompleted: true,
-        ),
-        AssignmentItem(
-          phase: 1,
-          chapter: 'NISL(9)',
-          topicGroup: 'Review Of Numbers',
-          isCompleted: true,
-        ),
-        AssignmentItem(
-          phase: 1,
-          chapter: 'NISL(9)',
-          topicGroup: 'Surds',
-          isCompleted: true,
-        ),
-        AssignmentItem(
-          phase: 1,
-          chapter: 'Polynomials(9)',
-          topicGroup: 'Polynomials',
-          isCompleted: true,
-        ),
-        AssignmentItem(
-          phase: 1,
-          chapter: 'Polynomials(9)',
-          topicGroup: 'Theorems Related To Polynomials',
-          isCompleted: true,
-        ),
-        // Phase 2
-        AssignmentItem(
-          phase: 2,
-          chapter: 'Co-Ordinate Geometry-1(9)',
-          topicGroup: 'Co-Ordinate Geometry',
-          isCompleted: true,
-        ),
-        AssignmentItem(
-          phase: 2,
-          chapter: 'Heron\'s Formula(9)',
-          topicGroup: 'Heron\'s Formula',
-          isCompleted: true,
-        ),
-        AssignmentItem(
-          phase: 2,
-          chapter: 'LETV-1(9)',
-          topicGroup: 'INTRODUCTION TO LINEAR EQUATIONS IN',
-          isCompleted: true,
-        ),
-        AssignmentItem(
-          phase: 2,
-          chapter: 'LETV-1(9)',
-          topicGroup: 'Introduction To Linear Equations In Two',
-          isCompleted: true,
-        ),
-        AssignmentItem(
-          phase: 2,
-          chapter: 'LETV-1(9)',
-          topicGroup: 'Solution Of Linear Equations In Two',
-          isCompleted: true,
-        ),
-        AssignmentItem(
-          phase: 2,
-          chapter: 'Triangles(9)',
-          topicGroup: 'Inequalities Of Triangles',
-          isCompleted: true,
-        ),
-        AssignmentItem(
-          phase: 2,
-          chapter: 'Triangles(9)',
-          topicGroup: 'Properties Of Triangles',
-          isCompleted: true,
-        ),
-      ];
-
-      isLoading.value = false;
-    } catch (e) {
-      isLoading.value = false;
-      Get.snackbar(
-        'Error',
-        'Failed to load assignments: ${e.toString()}',
-        snackPosition: SnackPosition.BOTTOM,
-      );
-    }
-  }
-
   void toggleCompletion(AssignmentItem item) {
     final index = assignmentItems.indexWhere(
       (element) =>
@@ -422,6 +309,39 @@ class AssignmentControlController extends GetxController {
   }
 
   void refreshAssignments() {
-    loadAssignments();
+    // Refresh assignments if needed
+  }
+
+  void navigateToEnableTestByTopics(TopicModel topic) {
+    if (selectedSubject.value == null || selectedBatch.value == null) {
+      Get.snackbar(
+        'Error',
+        'Please select subject and batch',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
+
+    final subject = selectedSubject.value!;
+    final batch = selectedBatch.value!;
+
+    // Store the data to pass to the next page
+    Get.put({
+      'subjectId': subject.id,
+      'batchId': batch.id,
+      'topicId': topic.topicId,
+      'classNo': batch.classNo,
+    }, tag: 'enableTestByTopicsData');
+
+    // Navigate to enable test by topics page using GoRouter
+    try {
+      RouteConfig.router.push(AppRoutes.enableTestByTopics);
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'Failed to navigate: ${e.toString()}',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+    }
   }
 }

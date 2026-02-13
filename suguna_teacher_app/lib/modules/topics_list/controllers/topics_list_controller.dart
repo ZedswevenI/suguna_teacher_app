@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:suguna_teachers_app/core/routes/app_routes.dart';
+import 'package:suguna_teachers_app/core/routes/route_config.dart';
 import 'package:suguna_teachers_app/core/services/auth_service.dart';
 import 'package:suguna_teachers_app/core/services/batch_service.dart';
 import 'package:suguna_teachers_app/core/services/subject_service.dart';
@@ -233,6 +235,39 @@ class TopicsListController extends GetxController {
       );
     } finally {
       isLoadingTopics.value = false;
+    }
+  }
+
+  void navigateToEnableTestByTopics(TopicModel topic) {
+    if (selectedSubject.value == null || selectedBatch.value == null) {
+      Get.snackbar(
+        'Error',
+        'Please select subject and batch',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
+
+    final subject = selectedSubject.value!;
+    final batch = selectedBatch.value!;
+
+    // Store the data to pass to the next page
+    Get.put({
+      'subjectId': subject.id,
+      'batchId': batch.id,
+      'topicId': topic.topicId,
+      'classNo': batch.classNo,
+    }, tag: 'enableTestByTopicsData');
+
+    // Navigate to enable test by topics page using GoRouter
+    try {
+      RouteConfig.router.push(AppRoutes.enableTestByTopics);
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'Failed to navigate: ${e.toString()}',
+        snackPosition: SnackPosition.BOTTOM,
+      );
     }
   }
 }

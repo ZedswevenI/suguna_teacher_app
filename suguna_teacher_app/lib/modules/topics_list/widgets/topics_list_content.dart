@@ -182,71 +182,77 @@ class TopicsListContent extends GetView<TopicsListController> {
   }
 
   Widget _buildTopicCard(TopicModel topic) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: topic.enabled ? AppColors.primary : AppColors.border,
-          width: topic.enabled ? 2 : 1,
+    return GestureDetector(
+      onTap: () {
+        controller.navigateToEnableTestByTopics(topic);
+      },
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(
+            color: topic.enabled ? AppColors.primary : AppColors.border,
+            width: topic.enabled ? 2 : 1,
+          ),
         ),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: topic.enabled
-                  ? AppColors.primary.withOpacity(0.1)
-                  : AppColors.border.withOpacity(0.5),
-              shape: BoxShape.circle,
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: topic.enabled
+                    ? AppColors.primary.withOpacity(0.1)
+                    : AppColors.border.withOpacity(0.5),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                topic.enabled ? Icons.check_circle : Icons.circle_outlined,
+                color: topic.enabled
+                    ? AppColors.primary
+                    : AppColors.textSecondary,
+              ),
             ),
-            child: Icon(
-              topic.enabled ? Icons.check_circle : Icons.circle_outlined,
-              color: topic.enabled
-                  ? AppColors.primary
-                  : AppColors.textSecondary,
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppText(
+                    topic.topicName,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 16,
+                  ),
+                  const SizedBox(height: 4),
+                  AppText(
+                    'Code: ${topic.topicCode} • Tests: ${topic.enabledTestCount}',
+                    color: AppColors.textSecondary,
+                    fontSize: 12,
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppText(
-                  topic.topicName,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 16,
-                ),
-                const SizedBox(height: 4),
-                AppText(
-                  'Code: ${topic.topicCode} • Tests: ${topic.enabledTestCount}',
-                  color: AppColors.textSecondary,
-                  fontSize: 12,
-                ),
-              ],
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: topic.enabled
+                    ? AppColors.success.withOpacity(0.1)
+                    : AppColors.textSecondary.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: AppText(
+                topic.enabled ? 'Enabled' : 'Disabled',
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: topic.enabled
+                    ? AppColors.success
+                    : AppColors.textSecondary,
+              ),
             ),
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: topic.enabled
-                  ? AppColors.success.withOpacity(0.1)
-                  : AppColors.textSecondary.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: AppText(
-              topic.enabled ? 'Enabled' : 'Disabled',
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: topic.enabled
-                  ? AppColors.success
-                  : AppColors.textSecondary,
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
