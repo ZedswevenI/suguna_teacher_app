@@ -14,7 +14,7 @@ class ChatHomeView extends StatefulWidget {
 }
 
 class _ChatHomeViewState extends State<ChatHomeView> {
-  int selectedTab = 0; // 0 = Group, 1 = Individual
+  int selectedTab = 0;
 
   @override
   Widget build(BuildContext context) {

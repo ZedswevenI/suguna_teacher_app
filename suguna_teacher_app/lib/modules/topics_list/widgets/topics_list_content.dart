@@ -4,21 +4,27 @@ import 'package:suguna_teachers_app/core/theme/app_colors.dart';
 import 'package:suguna_teachers_app/core/widgets/app_text.dart';
 import 'package:suguna_teachers_app/modules/topics_list/controllers/topics_list_controller.dart';
 
-class TopicsListContent extends GetView<TopicsListController> {
+class TopicsListContent extends GetView {
   const TopicsListContent({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildDropdowns(),
-          const SizedBox(height: 24),
-          _buildTopicsList(),
-        ],
-      ),
+    return GetBuilder(
+      id: "topics",
+      init: TopicsListController(),
+      builder:(controller) {
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // _buildDropdowns(),
+              // const SizedBox(height: 24),
+              _buildTopicsList(),
+            ],
+          ),
+        );
+      },
     );
   }
 

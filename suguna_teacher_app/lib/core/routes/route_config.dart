@@ -1,6 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:suguna_teachers_app/core/routes/app_routes.dart';
 import 'package:suguna_teachers_app/core/services/auth_service.dart';
+import 'package:suguna_teachers_app/main.dart';
+import 'package:suguna_teachers_app/modules/assignment_control/views/assignment_topic_view.dart';
 import 'package:suguna_teachers_app/modules/chats/chat_conversation_ui.dart';
 import 'package:suguna_teachers_app/modules/home/bindings/home_binding.dart';
 import 'package:suguna_teachers_app/modules/home/views/home_view.dart';
@@ -41,6 +43,7 @@ class RouteConfig {
 
   static final GoRouter router = GoRouter(
     initialLocation: _getInitialLocation(),
+    navigatorKey: navigatorKey,
     redirect: (context, state) {
       final isAuthenticated = _authService.isAuthenticated();
       final isLoginRoute = state.matchedLocation == AppRoutes.login;
@@ -116,10 +119,17 @@ class RouteConfig {
         },
       ),
       GoRoute(
+        path: AppRoutes.assignmentTopics,
+        name: 'assignmentTopic',
+        builder: (context, state) {
+          return const AssignmentTopicView();
+        },
+      ),
+      GoRoute(
         path: AppRoutes.topicsList,
         name: 'topicsList',
         builder: (context, state) {
-          TopicsListBinding().dependencies();
+          // TopicsListBinding().dependencies();
           return const TopicsListView();
         },
       ),

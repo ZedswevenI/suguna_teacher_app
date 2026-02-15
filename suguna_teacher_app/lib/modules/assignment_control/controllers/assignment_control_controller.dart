@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:suguna_teachers_app/core/routes/app_routes.dart';
 import 'package:suguna_teachers_app/core/routes/route_config.dart';
@@ -5,6 +6,12 @@ import 'package:suguna_teachers_app/core/services/auth_service.dart';
 import 'package:suguna_teachers_app/core/services/batch_service.dart';
 import 'package:suguna_teachers_app/core/services/subject_service.dart';
 import 'package:suguna_teachers_app/core/services/assignment_service.dart';
+import 'package:suguna_teachers_app/main.dart';
+
+import '../../../core/constants/api_constants.dart';
+import '../../components/app_snackbar.dart';
+import '../../components/confirmation_dialogue.dart';
+import '../views/assignment_topic_view.dart';
 
 class AssignmentItem {
   final int phase;
@@ -49,13 +56,17 @@ class BatchModel {
   final String batchCode;
   final int classNo;
   final String programName;
+  final String batchId;
   final String centerName;
+  List<StaffMap>? staffMap;
 
   BatchModel({
     required this.id,
     required this.batchName,
     required this.batchCode,
     required this.classNo,
+    required this.batchId,
+    required this.staffMap,
     required this.programName,
     required this.centerName,
   });
@@ -66,9 +77,38 @@ class BatchModel {
       batchName: json['batchName'] ?? '',
       batchCode: json['batchCode'] ?? '',
       classNo: json['classNo'] ?? 0,
+      batchId: json['batchId'] ?? '',
+      staffMap: json['staffMap'] != null
+          ? (json['staffMap'] as List).map((e) => StaffMap.fromJson(e)).toList()
+          : [],
       programName: json['programName'] ?? '',
       centerName: json['centerName'] ?? '',
     );
+  }
+}
+
+class StaffMap {
+  String? subjectId;
+  String? subjectName;
+  String? staffId;
+  String? staffName;
+
+  StaffMap({this.subjectId, this.subjectName, this.staffId, this.staffName});
+
+  StaffMap.fromJson(Map<String, dynamic> json) {
+    subjectId = json['subjectId'];
+    subjectName = json['subjectName'];
+    staffId = json['staffId'];
+    staffName = json['staffName'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['subjectId'] = subjectId;
+    data['subjectName'] = subjectName;
+    data['staffId'] = staffId;
+    data['staffName'] = staffName;
+    return data;
   }
 }
 
@@ -104,6 +144,8 @@ class AssignmentControlController extends GetxController {
   final AssignmentService _assignmentService = AssignmentService();
   final AuthService _authService = AuthService();
 
+  static AssignmentControlController get to => Get.find();
+
   var isLoading = false.obs;
   var isLoadingSubjects = false.obs;
   var isLoadingBatches = false.obs;
@@ -112,7 +154,9 @@ class AssignmentControlController extends GetxController {
   // Dropdown Lists
   var subjects = <SubjectModel>[].obs;
   var batches = <BatchModel>[].obs;
+  var filteredBatch = <BatchModel>[].obs;
   var topics = <TopicModel>[].obs;
+  TopicModel? selectedTopic;
   var topicsWithTests = <String>{}.obs; // Track which topics have tests
 
   // Selected Values
@@ -159,11 +203,7 @@ class AssignmentControlController extends GetxController {
             .toList();
       }
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'Failed to load subjects: ${e.toString()}',
-        snackPosition: SnackPosition.BOTTOM,
-      );
+      AppSnackbar.show( 'Failed to load subjects: ${e.toString()}', type: SnackType.error);
     } finally {
       isLoadingSubjects.value = false;
     }
@@ -191,11 +231,7 @@ class AssignmentControlController extends GetxController {
             .toList();
       }
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'Failed to load batches: ${e.toString()}',
-        snackPosition: SnackPosition.BOTTOM,
-      );
+      AppSnackbar.show( 'Failed to load batches: ${e.toString()}', type: SnackType.error);
     } finally {
       isLoadingBatches.value = false;
     }
@@ -208,8 +244,11 @@ class AssignmentControlController extends GetxController {
       selectedBatch.value = null;
       topics.clear();
       assignmentItems.clear();
+      filteredBatch.value = batches.where((batch) {
+        return batch.staffMap?.any((staff) => staff.subjectId == subject.id) ??
+            false;
+      }).toList();
     } else {
-      // Clear everything if subject is deselected
       selectedBatch.value = null;
       topics.clear();
       assignmentItems.clear();
@@ -247,7 +286,7 @@ class AssignmentControlController extends GetxController {
       );
       return;
     }
-
+    RouteConfig.router.push(AppRoutes.assignmentTopics);
     // Load topics when submit is clicked
     loadTopics();
   }
@@ -260,7 +299,6 @@ class AssignmentControlController extends GetxController {
     if (entiId == null || subject == null || batch == null) {
       return;
     }
-
     // Prevent duplicate API calls if already loading
     if (isLoadingTopics.value) {
       return;
@@ -270,7 +308,7 @@ class AssignmentControlController extends GetxController {
       isLoadingTopics.value = true;
       final response = await _assignmentService.getEnabledTopics(
         entiId: entiId,
-        batchId: batch.id,
+        batchId: batch.batchId,
         classNo: batch.classNo,
         subjectId: subject.id,
       );
@@ -288,22 +326,15 @@ class AssignmentControlController extends GetxController {
               .where((topic) => topic.enabledTestCount > 0)
               .map((topic) => topic.topicId),
         );
-
-        // Also check topics that might have tests by calling API for each topic
-        _checkTopicsForTests();
       }
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'Failed to load topics: ${e.toString()}',
-        snackPosition: SnackPosition.BOTTOM,
-      );
+      AppSnackbar.show( 'Failed to load topics: ${e.toString()}', type: SnackType.error);
     } finally {
       isLoadingTopics.value = false;
     }
   }
 
-  Future<void> _checkTopicsForTests() async {
+  Future<void> _checkTopicsForTests(TopicModel topic) async {
     final entiId = tenantId;
     final subject = selectedSubject.value;
     final batch = selectedBatch.value;
@@ -312,46 +343,107 @@ class AssignmentControlController extends GetxController {
       return;
     }
 
-    // Check each topic to see if it has tests
-    for (final topic in topics) {
-      try {
-        final response = await _assignmentService.getEnabledTestsByTopic(
-          entiId: entiId,
-          batchId: batch.id,
-          classNo: batch.classNo,
-          subjectId: subject.id,
-          topicId: topic.topicId,
-        );
+    try {
+      final response = await _assignmentService.listAssignments(
+        entiId: entiId,
+        // batchId: batch.id,
+        classNo: batch.classNo,
+        subjectId: subject.id,
+        topicId: topic.topicId,
+      );
 
-        if (response['status'] == true && response['data'] != null) {
-          final List<dynamic> testData = response['data'] as List<dynamic>;
-          if (testData.isNotEmpty) {
-            topicsWithTests.add(topic.topicId);
-          }
-        }
-      } catch (e) {
-        // Silently fail for individual topic checks
+      final enableResponse = await _assignmentService.enableAssignmentsToBatch(
+        url: topic.enabled
+            ? ApiConstants.disableAssignmentsToBatch
+            : ApiConstants.enableAssignmentsToBatch,
+        data:  topic.enabled ? disablePayload(
+          response: response,
+          batchId: selectedBatch.value?.batchId ?? '',
+        ) : buildTestsPayload(
+          response: response,
+          batchId: selectedBatch.value?.batchId ?? '',
+        ),
+      );
+      if (enableResponse['status'] == true &&
+          enableResponse['status'] != null) {
+        isLoadingTopics.value = false;
+        loadTopics();
+        AppSnackbar.show( enableResponse['message'], type: SnackType.success);
       }
+    } catch (e) {
+      AppSnackbar.show( 'Failed to enable topics: ${e.toString()}', type: SnackType.error);
+
+      // Silently fail for individual topic checks
     }
+  }
+
+  Map<String, dynamic> disablePayload({
+    required Map<String, dynamic> response,
+    required String batchId,
+  }) {
+    final List<dynamic> dataList = response['data'] ?? [];
+
+    if (dataList.isEmpty) {
+      return {};
+    }
+
+    final firstItem = dataList.first;
+
+    return {
+      "entiId": firstItem['tenantId'],
+      "batchId": batchId,
+      "subjectId": firstItem['subjectId']?['_id'],
+      "classNo": firstItem['classNo'],
+      "testIds": dataList.map((item) {
+        return item['testId'];
+      }).toList(),
+    };
+  }
+
+  Map<String, dynamic> buildTestsPayload({
+    required Map<String, dynamic> response,
+    required String batchId,
+  }) {
+    final List<dynamic> dataList = response['data'] ?? [];
+
+    if (dataList.isEmpty) {
+      return {};
+    }
+
+    final firstItem = dataList.first;
+
+    return {
+      "entiId": firstItem['tenantId'],
+      "batchId": batchId,
+      "subjectId": firstItem['subjectId']?['_id'],
+      "classNo": firstItem['classNo'],
+      "tests": dataList.map((item) {
+        return {"testId": item['testId'], "testNo": item['testNo']};
+      }).toList(),
+    };
   }
 
   bool topicHasTests(String topicId) {
     return topicsWithTests.contains(topicId);
   }
 
-  void toggleCompletion(AssignmentItem item) {
-    final index = assignmentItems.indexWhere(
-      (element) =>
-          element.phase == item.phase &&
-          element.chapter == item.chapter &&
-          element.topicGroup == item.topicGroup,
-    );
-    if (index != -1) {
-      assignmentItems[index] = AssignmentItem(
-        phase: item.phase,
-        chapter: item.chapter,
-        topicGroup: item.topicGroup,
-        isCompleted: !item.isCompleted,
+  void toggleCompletion(TopicModel item) {
+    if (item.enabled) {
+      showDisableConfirmationDialog(
+        onConfirm: () {
+          _checkTopicsForTests(item);
+        },
+      );
+    } else {
+      showCommonDialog(
+        title: "Enable assignment",
+        message:
+            "Are you sure you want enable this ${item.topicName} topic assignments?",
+        confirmText: "Yes",
+        cancelText: "Cancel",
+        onConfirm: () {
+          _checkTopicsForTests(item);
+        },
       );
     }
   }
@@ -361,12 +453,8 @@ class AssignmentControlController extends GetxController {
   }
 
   void navigateToEnableTestByTopics(TopicModel topic) {
-    if (selectedSubject.value == null || selectedBatch.value == null) {
-      Get.snackbar(
-        'Error',
-        'Please select subject and batch',
-        snackPosition: SnackPosition.BOTTOM,
-      );
+    if (!topic.enabled) {
+      AppSnackbar.show( 'Topic is not enabled to view assignment', type: SnackType.error);
       return;
     }
 
@@ -374,15 +462,16 @@ class AssignmentControlController extends GetxController {
     final batch = selectedBatch.value!;
 
     // Store the data to pass to the next page
-    Get.put({
-      'subjectId': subject.id,
-      'batchId': batch.id,
-      'topicId': topic.topicId,
-      'classNo': batch.classNo,
-    }, tag: 'enableTestByTopicsData');
+    // Get.put({
+    //   'subjectId': subject.id,
+    //   'batchId': batch.id,
+    //   'topicId': topic.topicId,
+    //   'classNo': batch.classNo,
+    // }, tag: 'enableTestByTopicsData');
 
     // Navigate to enable test by topics page using GoRouter
     try {
+      selectedTopic = topic;
       RouteConfig.router.push(AppRoutes.enableTestByTopics);
     } catch (e) {
       Get.snackbar(

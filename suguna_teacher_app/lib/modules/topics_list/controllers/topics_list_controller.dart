@@ -90,6 +90,8 @@ class TopicsListController extends GetxController {
   final AssignmentService _assignmentService = AssignmentService();
   final AuthService _authService = AuthService();
 
+
+
   var isLoading = false.obs;
   var isLoadingSubjects = false.obs;
   var isLoadingBatches = false.obs;
@@ -113,7 +115,7 @@ class TopicsListController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    loadSubjects();
+    _checkTopicsForTests();
   }
 
   Future<void> loadSubjects() async {
@@ -306,7 +308,6 @@ class TopicsListController extends GetxController {
       'topicId': topic.topicId,
       'classNo': batch.classNo,
     }, tag: 'enableTestByTopicsData');
-
     // Navigate to enable test by topics page using GoRouter
     try {
       RouteConfig.router.push(AppRoutes.enableTestByTopics);

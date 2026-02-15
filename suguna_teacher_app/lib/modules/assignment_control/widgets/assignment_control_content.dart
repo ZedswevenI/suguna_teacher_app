@@ -15,7 +15,7 @@ class AssignmentControlContent extends GetView<AssignmentControlController> {
       body: Column(
         children: [
           _buildHeader(context),
-          Expanded(child: _buildTopicsList()),
+          // Expanded(child: _buildTopicsList()),
         ],
       ),
     );
@@ -106,7 +106,7 @@ class AssignmentControlContent extends GetView<AssignmentControlController> {
                       value: controller.selectedBatch.value,
                       isExpanded: true,
                       hint: const AppText('Select Batch'),
-                      items: controller.batches.map((BatchModel batch) {
+                      items: controller.filteredBatch.map((BatchModel batch) {
                         return DropdownMenuItem<BatchModel>(
                           value: batch,
                           child: Column(
@@ -265,25 +265,25 @@ class AssignmentControlContent extends GetView<AssignmentControlController> {
                         color: AppColors.textSecondary,
                         fontSize: 12,
                       ),
-                      if (controller.topicHasTests(topic.topicId)) ...[
-                        const SizedBox(width: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.primary.withOpacity(0.1),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: AppText(
-                            'Has Tests',
-                            fontSize: 10,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.primary,
-                          ),
-                        ),
-                      ],
+                      // if (controller.topicHasTests(topic.topicId)) ...[
+                      //   const SizedBox(width: 8),
+                      //   Container(
+                      //     padding: const EdgeInsets.symmetric(
+                      //       horizontal: 6,
+                      //       vertical: 2,
+                      //     ),
+                      //     decoration: BoxDecoration(
+                      //       color: AppColors.primary.withOpacity(0.1),
+                      //       borderRadius: BorderRadius.circular(4),
+                      //     ),
+                      //     child: AppText(
+                      //       'Has Tests',
+                      //       fontSize: 10,
+                      //       fontWeight: FontWeight.w600,
+                      //       color: AppColors.primary,
+                      //     ),
+                      //   ),
+                      // ],
                     ],
                   ),
                 ],

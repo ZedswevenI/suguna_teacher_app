@@ -129,6 +129,7 @@ class AppDrawer extends StatelessWidget {
           homeController.showBatchPerformance(); // Default to timetable
         } else if (route == AppRoutes.assignmentControl) {
           RouteConfig.router.push(route); // Navigate to assignment control page
+          // homeController.showBatchPerformance(); // Default to timetable
         } else if (route == AppRoutes.phasePlan) {
           homeController.showPhasePlan(); // Default to timetable
         } else if (route == AppRoutes.myLibrary) {

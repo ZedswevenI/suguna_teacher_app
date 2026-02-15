@@ -4,6 +4,6 @@ import 'package:suguna_teachers_app/modules/topics_list/controllers/topics_list_
 class TopicsListBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut(() => TopicsListController());
+    Get.lazyPut(() => TopicsListController(),fenix: true);
   }
 }

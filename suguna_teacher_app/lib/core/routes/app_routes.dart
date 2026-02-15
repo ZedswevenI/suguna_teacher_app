@@ -7,6 +7,7 @@ class AppRoutes {
   static const String studentPerformanceReport = '/student-performance-report';
   static const String batchPerformanceReport = '/batch-performance-report';
   static const String assignmentControl = '/assignment-control';
+  static const String assignmentTopics = '/assignment-topics';
   static const String topicsList = '/topics-list';
   static const String enableTestByTopics = '/enable-test-by-topics';
   static const String phasePlan = '/phase-plan';

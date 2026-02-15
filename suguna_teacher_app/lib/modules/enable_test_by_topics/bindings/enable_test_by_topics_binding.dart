@@ -4,6 +4,7 @@ import 'package:suguna_teachers_app/modules/enable_test_by_topics/controllers/en
 class EnableTestByTopicsBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut(() => EnableTestByTopicsController());
+    // Get.lazyPut(() => EnableTestByTopicsController(),fenix: true);
   }
 }
+

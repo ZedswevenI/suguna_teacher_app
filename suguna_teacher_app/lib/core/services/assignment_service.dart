@@ -107,22 +107,13 @@ class AssignmentService {
   /// [tests] - List of test objects with testId and testNo
   /// Returns success status
   Future<Map<String, dynamic>> enableAssignmentsToBatch({
-    required String entiId,
-    required String batchId,
-    required int classNo,
-    required String subjectId,
-    required List<Map<String, dynamic>> tests,
+    required String url,
+    required Map<String, dynamic> data,
   }) async {
     try {
       final response = await _apiService.post(
-        ApiConstants.enableAssignmentsToBatch,
-        body: {
-          'entiId': entiId,
-          'batchId': batchId,
-          'classNo': classNo,
-          'subjectId': subjectId,
-          'tests': tests,
-        },
+        url,
+        body: data,
       );
 
       return response;

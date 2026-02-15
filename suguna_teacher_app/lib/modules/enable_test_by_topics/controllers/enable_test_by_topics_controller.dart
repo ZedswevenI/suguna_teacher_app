@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:suguna_teachers_app/core/services/auth_service.dart';
 import 'package:suguna_teachers_app/core/services/assignment_service.dart';
+import 'package:suguna_teachers_app/modules/assignment_control/controllers/assignment_control_controller.dart';
 
 class SubjectModel {
   final String id;
@@ -79,50 +80,66 @@ class TopicModel {
     );
   }
 }
-
 class TestModel {
+  final String topicId;
+  final String topicName;
+  final String? topicCode;
+
+  final String subTopicId;
+  final String subTopicName;
+  final String? subTopicCode;
+
+  final String categoryId;
+  final String examCategory;
+  final String examCategoryCode;
+
+  final String subCategoryId;
+  final String examSubCategory;
+  final String examSubCategoryCode;
+
   final String testId;
-  final String testName;
+  final int testNo;
   final String testCode;
-  final bool enabled;
-  final String? description;
-  final int? testNo;
 
   TestModel({
+    required this.topicId,
+    required this.topicName,
+    this.topicCode,
+    required this.subTopicId,
+    required this.subTopicName,
+    this.subTopicCode,
+    required this.categoryId,
+    required this.examCategory,
+    required this.examCategoryCode,
+    required this.subCategoryId,
+    required this.examSubCategory,
+    required this.examSubCategoryCode,
     required this.testId,
-    required this.testName,
+    required this.testNo,
     required this.testCode,
-    required this.enabled,
-    this.description,
-    this.testNo,
   });
 
   factory TestModel.fromJson(Map<String, dynamic> json) {
     return TestModel(
-      testId: json['testId'] ?? json['_id'] ?? '',
-      testName: json['testName'] ?? '',
-      testCode: json['testCode'] ?? '',
-      enabled: json['enabled'] ?? false,
-      description: json['description'] as String?,
-      testNo: json['testNo'] as int?,
-    );
-  }
+      topicId: json['topicId'] ?? '',
+      topicName: json['topicName'] ?? '',
+      topicCode: json['topicCode'],
 
-  TestModel copyWith({
-    String? testId,
-    String? testName,
-    String? testCode,
-    bool? enabled,
-    String? description,
-    int? testNo,
-  }) {
-    return TestModel(
-      testId: testId ?? this.testId,
-      testName: testName ?? this.testName,
-      testCode: testCode ?? this.testCode,
-      enabled: enabled ?? this.enabled,
-      description: description ?? this.description,
-      testNo: testNo ?? this.testNo,
+      subTopicId: json['subTopicId'] ?? '',
+      subTopicName: json['subTopicName'] ?? '',
+      subTopicCode: json['subTopicCode'],
+
+      categoryId: json['categoryId'] ?? '',
+      examCategory: json['examCategory'] ?? '',
+      examCategoryCode: json['examCategoryCode'] ?? '',
+
+      subCategoryId: json['subCategoryId'] ?? '',
+      examSubCategory: json['examSubCategory'] ?? '',
+      examSubCategoryCode: json['examSubCategoryCode'] ?? '',
+
+      testId: json['testId'] ?? '',
+      testNo: int.tryParse(json['testNo']?.toString() ?? '0') ?? 0,
+      testCode: json['testCode'] ?? '',
     );
   }
 }
@@ -154,44 +171,51 @@ class EnableTestByTopicsController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+
+    // final data = Get.find<Map<String, dynamic>>(
+    //   tag: 'enableTestByTopicsData',
+    // );
+    // print("Came hrer ${data}");
+
     // Check if data was passed from previous page
-    if (Get.isRegistered(tag: 'enableTestByTopicsData')) {
-      final data = Get.find<Map<String, dynamic>>(
-        tag: 'enableTestByTopicsData',
-      );
-      subjectId = data['subjectId'] as String?;
-      batchId = data['batchId'] as String?;
-      topicId = data['topicId'] as String?;
-      classNo = data['classNo'] as int?;
-
-      // Remove the temporary data
-      Get.delete<Map<String, dynamic>>(tag: 'enableTestByTopicsData');
-
-      // Load tests automatically
-      if (subjectId != null &&
-          batchId != null &&
-          topicId != null &&
-          classNo != null) {
-        loadTests();
-      }
-    }
+    // if (Get.isRegistered(tag: 'enableTestByTopicsData')) {
+    //   final data = Get.find<Map<String, dynamic>>(
+    //     tag: 'enableTestByTopicsData',
+    //   );
+    //   subjectId = data['subjectId'] as String?;
+    //   batchId = data['batchId'] as String?;
+    //   topicId = data['topicId'] as String?;
+    //   classNo = data['classNo'] as int?;
+    //
+    //   // Remove the temporary data
+    //   Get.delete<Map<String, dynamic>>(tag: 'enableTestByTopicsData');
+    //
+    //   // Load tests automatically
+    //   if (subjectId != null &&
+    //       batchId != null &&
+    //       topicId != null &&
+    //       classNo != null) {
+    //
+    //   }
+    // }
+    loadTests();
   }
 
   Future<void> loadTests() async {
     final entiId = tenantId;
 
-    if (entiId == null ||
-        subjectId == null ||
-        batchId == null ||
-        topicId == null ||
-        classNo == null) {
-      Get.snackbar(
-        'Error',
-        'Missing required data. Please try again.',
-        snackPosition: SnackPosition.BOTTOM,
-      );
-      return;
-    }
+    // if (entiId == null ||
+    //     subjectId == null ||
+    //     batchId == null ||
+    //     topicId == null ||
+    //     classNo == null) {
+    //   Get.snackbar(
+    //     'Error',
+    //     'Missing required data. Please try again.',
+    //     snackPosition: SnackPosition.BOTTOM,
+    //   );
+    //   return;
+    // }
 
     // Prevent duplicate API calls if already loading
     if (isLoadingTests.value) {
@@ -201,11 +225,11 @@ class EnableTestByTopicsController extends GetxController {
     try {
       isLoadingTests.value = true;
       final response = await _assignmentService.getEnabledTestsByTopic(
-        entiId: entiId,
-        batchId: batchId!,
-        classNo: classNo!,
-        subjectId: subjectId!,
-        topicId: topicId!,
+        entiId: tenantId ?? '',
+        batchId: AssignmentControlController.to.selectedBatch.value?.batchId ?? '',
+        classNo: 9,
+        subjectId: AssignmentControlController.to.selectedSubject.value?.id ?? '',
+        topicId: AssignmentControlController.to.selectedTopic?.topicId ?? '',
       );
 
       if (response['status'] == true && response['data'] != null) {
@@ -222,104 +246,6 @@ class EnableTestByTopicsController extends GetxController {
       );
     } finally {
       isLoadingTests.value = false;
-    }
-  }
-
-  Future<void> toggleTest(TestModel test) async {
-    final entiId = tenantId;
-    final userIdValue = userId;
-
-    if (entiId == null ||
-        subjectId == null ||
-        batchId == null ||
-        classNo == null ||
-        userIdValue == null) {
-      Get.snackbar(
-        'Error',
-        'Missing required data. Please try again.',
-        snackPosition: SnackPosition.BOTTOM,
-      );
-      return;
-    }
-
-    // Prevent duplicate API calls if already toggling this test
-    if (togglingTestIds.contains(test.testId)) {
-      return;
-    }
-
-    try {
-      togglingTestIds.add(test.testId);
-      final newEnabledState = !test.enabled;
-
-      if (newEnabledState) {
-        // Enable test - call enableAssignmentsToBatch
-        final testsList = [
-          {'testId': test.testId, 'testNo': test.testNo ?? 0},
-        ];
-
-        final response = await _assignmentService.enableAssignmentsToBatch(
-          entiId: entiId,
-          batchId: batchId!,
-          classNo: classNo!,
-          subjectId: subjectId!,
-          tests: testsList,
-        );
-
-        if (response['status'] == true) {
-          // Update test state in the list
-          final index = tests.indexWhere((t) => t.testId == test.testId);
-          if (index != -1) {
-            tests[index] = test.copyWith(enabled: true);
-          }
-          Get.snackbar(
-            'Success',
-            'Test enabled successfully',
-            snackPosition: SnackPosition.BOTTOM,
-          );
-        } else {
-          Get.snackbar(
-            'Error',
-            response['message'] ?? 'Failed to enable test',
-            snackPosition: SnackPosition.BOTTOM,
-          );
-        }
-      } else {
-        // Disable test - call disableAssignmentsToBatch
-        final response = await _assignmentService.disableAssignmentsToBatch(
-          entiId: entiId,
-          userId: userIdValue,
-          batchId: batchId!,
-          subjectId: subjectId!,
-          testIds: [test.testId],
-        );
-
-        if (response['status'] == true) {
-          // Update test state in the list
-          final index = tests.indexWhere((t) => t.testId == test.testId);
-          if (index != -1) {
-            tests[index] = test.copyWith(enabled: false);
-          }
-          Get.snackbar(
-            'Success',
-            'Test disabled successfully',
-            snackPosition: SnackPosition.BOTTOM,
-          );
-        } else {
-          Get.snackbar(
-            'Error',
-            response['message'] ?? 'Failed to disable test',
-            snackPosition: SnackPosition.BOTTOM,
-          );
-        }
-      }
-    } catch (e) {
-      Get.snackbar(
-        'Error',
-        'Failed to toggle test: ${e.toString()}',
-        snackPosition: SnackPosition.BOTTOM,
-      );
-    } finally {
-      togglingTestIds.remove(test.testId);
     }
   }
 }

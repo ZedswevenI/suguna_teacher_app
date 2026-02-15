@@ -22,7 +22,7 @@ class HomeController extends GetxController {
 
   static HomeController get to => Get.find();
 
-  var currentView = HomeViewType.timetable.obs; // Default to timetable
+  var currentView = HomeViewType.dashboard.obs;
 
   void showTimetable() {
     currentView.value = HomeViewType.timetable;

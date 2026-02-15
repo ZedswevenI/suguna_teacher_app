@@ -42,7 +42,7 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
                   icon: const Icon(Icons.arrow_back),
                   onPressed: onBackPressed ??
                       () {
-                        context.go(AppRoutes.home);
+                        context.pop();
                       },
                 )
               : null),
