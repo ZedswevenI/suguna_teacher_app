@@ -151,6 +151,7 @@ class AssignmentControlController extends GetxController {
   var isLoadingBatches = false.obs;
   var isLoadingTopics = false.obs;
 
+
   // Dropdown Lists
   var subjects = <SubjectModel>[].obs;
   var batches = <BatchModel>[].obs;
@@ -162,6 +163,9 @@ class AssignmentControlController extends GetxController {
   // Selected Values
   var selectedSubject = Rxn<SubjectModel>();
   var selectedBatch = Rxn<BatchModel>();
+  final selectedClass = RxnString();
+  final classes = <String>[].obs;   // Example: ["10", "11", "12"]
+
 
   // Assignment Items
   var assignmentItems = <AssignmentItem>[].obs;
@@ -181,7 +185,13 @@ class AssignmentControlController extends GetxController {
     await Future.wait([loadSubjects(), loadBatches()]);
   }
 
+  void onClassSelected(String? value) {
+    selectedClass.value = value;
+  }
+
   Future<void> loadSubjects() async {
+    classes.value = ["6", "7", "8","9", "10", "11", "12", "13"];
+
     final entiId = tenantId;
     if (entiId == null) {
       Get.snackbar(
@@ -245,8 +255,7 @@ class AssignmentControlController extends GetxController {
       topics.clear();
       assignmentItems.clear();
       filteredBatch.value = batches.where((batch) {
-        return batch.staffMap?.any((staff) => staff.subjectId == subject.id) ??
-            false;
+        return batch.classNo.toString() == selectedClass.value.toString();
       }).toList();
     } else {
       selectedBatch.value = null;
@@ -309,7 +318,7 @@ class AssignmentControlController extends GetxController {
       final response = await _assignmentService.getEnabledTopics(
         entiId: entiId,
         batchId: batch.batchId,
-        classNo: batch.classNo,
+        classNo: int.parse(selectedClass.value ?? '0'),
         subjectId: subject.id,
       );
 

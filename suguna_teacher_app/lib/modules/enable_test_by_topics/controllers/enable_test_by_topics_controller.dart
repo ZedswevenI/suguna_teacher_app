@@ -227,7 +227,7 @@ class EnableTestByTopicsController extends GetxController {
       final response = await _assignmentService.getEnabledTestsByTopic(
         entiId: tenantId ?? '',
         batchId: AssignmentControlController.to.selectedBatch.value?.batchId ?? '',
-        classNo: 9,
+        classNo: int.parse(AssignmentControlController.to.selectedClass.value ?? '0'),
         subjectId: AssignmentControlController.to.selectedSubject.value?.id ?? '',
         topicId: AssignmentControlController.to.selectedTopic?.topicId ?? '',
       );

@@ -42,6 +42,46 @@ class AssignmentControlContent extends GetView<AssignmentControlController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
+        Obx(
+              () => Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: AppColors.backgroundLight,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: controller.isLoadingSubjects.value
+                ? const Center(
+              child: SizedBox(
+                height: 20,
+                width: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+            )
+                :DropdownButtonHideUnderline(
+              child: Obx(() => DropdownButton<String>(
+                value: controller.selectedClass.value,
+                isExpanded: true,
+                hint: const AppText('Select Class'),
+                items: controller.classes.map((classNo) {
+                  return DropdownMenuItem<String>(
+                    value: classNo,
+                    child: AppText(
+                      classNo,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                    ),
+                  );
+                }).toList(),
+                onChanged: (String? value) {
+                  controller.onClassSelected(value);
+                },
+              )),
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
         // Subject Dropdown
         Obx(
           () => Container(
