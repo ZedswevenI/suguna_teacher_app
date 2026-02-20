@@ -97,20 +97,37 @@ class TimetableContent extends GetView<TimetableController> {
   /// ---------------- BATCH LIST ----------------
   Widget _buildBatchList() {
     return Obx(
-          () => ListView.builder(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: controller.batches.length,
-        itemBuilder: (_, index) {
-          final batch = controller.batches[index];
-          return _buildInfoCard();
-        },
-      ),
+      () {
+        if (controller.schedules.isEmpty && !controller.isLoading.value) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(32.0),
+              child: Text(
+                'No schedule found for selected date',
+                style: TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: 16,
+                ),
+              ),
+            ),
+          );
+        }
+
+        return ListView.builder(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          itemCount: controller.schedules.length,
+          itemBuilder: (_, index) {
+            final schedule = controller.schedules[index];
+            return _buildInfoCard(schedule);
+          },
+        );
+      },
     );
   }
 
 
   // 🔷 Info Card (Glass Style)
-  Widget _buildInfoCard() {
+  Widget _buildInfoCard(ScheduleModel schedule) {
     return Container(
       margin: EdgeInsets.symmetric(vertical: 4),
       padding: const EdgeInsets.all(16),
@@ -128,18 +145,23 @@ class TimetableContent extends GetView<TimetableController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _infoRow(Icons.groups, 'Batch Code', '-'),
-          _infoRow(Icons.schedule, 'Timing', '00:00 - 00:00'),
-          _infoRow(Icons.location_on, 'Venue', '-'),
-          _infoRow(Icons.lock, 'OTP', 'NA'),
+          _infoRow(Icons.groups, 'Batch Code', schedule.batchCode),
+          _infoRow(Icons.schedule, 'Timing', schedule.timing),
+          if (schedule.venue != null && schedule.venue!.isNotEmpty)
+            _infoRow(Icons.location_on, 'Venue', schedule.venue!),
+          _infoRow(Icons.class_, 'Period', 'Period ${schedule.periodNo}'),
+          if (schedule.description.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            _infoRow(Icons.book, 'Subject', schedule.description),
+          ],
           const SizedBox(height: 20),
           const Divider(),
           const SizedBox(height: 12),
           SizedBox(
             width: double.infinity,
             child: ElevatedButton.icon(
-              icon: const Icon(Icons.fact_check,color: Colors.white,),
-              label: const Text('Mark Attendance',style: TextStyle(color: Colors.white),),
+              icon: const Icon(Icons.fact_check, color: Colors.white),
+              label: const Text('Mark Attendance', style: TextStyle(color: Colors.white)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 padding: const EdgeInsets.symmetric(vertical: 14),
@@ -148,29 +170,13 @@ class TimetableContent extends GetView<TimetableController> {
                 ),
               ),
               onPressed: () {
-                /// Navigate with batch data if needed
+                /// Navigate with schedule data if needed
                 RouteConfig.router.go(
                   AppRoutes.attendance,
                 );
               },
             ),
           ),
-          // const Text(
-          //   'Description',
-          //   style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-          // ),
-          // const SizedBox(height: 12),
-          // Container(
-          //   padding: const EdgeInsets.all(16),
-          //   decoration: BoxDecoration(
-          //     color: AppColors.background,
-          //     borderRadius: BorderRadius.circular(12),
-          //   ),
-          //   child: const Text(
-          //     'Timetable is not uploaded yet. Please visit fiitjeelogin.com or contact your center AO.',
-          //     style: TextStyle(fontSize: 14),
-          //   ),
-          // ),
         ],
       ),
     );

@@ -19,13 +19,17 @@ class ApiService {
       ),
     );
 
-    // Add interceptor to include auth token in headers
+    // Add interceptor to include auth token in headers (except for login)
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) {
-          final token = _storage.read<String>('auth_token');
-          if (token != null) {
-            options.headers['x-access-token'] = token;
+          // Don't add auth token for login endpoint
+          final isLoginEndpoint = options.path.contains('/ims/user/login');
+          if (!isLoginEndpoint) {
+            final token = _storage.read<String>('auth_token');
+            if (token != null) {
+              options.headers['x-access-token'] = token;
+            }
           }
           handler.next(options);
         },
@@ -61,14 +65,29 @@ class ApiService {
     Map<String, String>? headers,
   }) async {
     try {
+      // Ensure endpoint starts with / if baseUrl doesn't end with /
+      final normalizedEndpoint = endpoint.startsWith('/') 
+          ? endpoint 
+          : '/$endpoint';
+      
+      // Log the full URL for debugging
+      final fullUrl = '${AppConstants.baseUrl}$normalizedEndpoint';
+      print('🌐 API Request: POST $fullUrl');
+      print('📦 Request Body: $body');
+      
       final response = await _dio.post(
-        endpoint,
+        normalizedEndpoint,
         data: body,
         queryParameters: queryParameters,
         options: Options(headers: headers),
       );
       return _handleResponse(response);
     } on DioException catch (e) {
+      // Enhanced error logging
+      print('❌ API Error: ${e.message}');
+      print('📡 Status Code: ${e.response?.statusCode}');
+      print('📄 Response Data: ${e.response?.data}');
+      print('🔗 Request URL: ${e.requestOptions.uri}');
       throw _handleDioError(e);
     }
   }
@@ -94,7 +113,21 @@ class ApiService {
 
   ApiException _handleDioError(DioException error) {
     final statusCode = error.response?.statusCode ?? 0;
-    final message = error.response?.data?['message'] ?? 'An error occurred';
+    String message = 'An error occurred';
+    
+    if (error.response?.data != null) {
+      if (error.response!.data is Map<String, dynamic>) {
+        message = error.response!.data['message'] ?? 
+                  error.response!.data['error'] ?? 
+                  error.message ?? 
+                  'An error occurred';
+      } else if (error.response!.data is String) {
+        message = error.response!.data as String;
+      }
+    } else {
+      message = error.message ?? 'Network error occurred';
+    }
+    
     return ApiException(message: message, statusCode: statusCode);
   }
 }

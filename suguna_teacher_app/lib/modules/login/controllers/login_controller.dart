@@ -7,8 +7,8 @@ import 'package:suguna_teachers_app/core/services/auth_service.dart';
 class LoginController extends GetxController {
   final AuthService _authService = AuthService();
 
-  final emailController = TextEditingController(text: '');
-  final passwordController = TextEditingController(text: '');
+  final emailController = TextEditingController(text: 'admin@z7i.com');
+  final passwordController = TextEditingController(text: 'Welcome@123');
   final formKey = GlobalKey<FormState>();
 
   var isLoading = false.obs;

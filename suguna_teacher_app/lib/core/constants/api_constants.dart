@@ -1,6 +1,6 @@
 class ApiConstants {
   // Base URL
-  static const String baseUrl = 'http://143.110.191.245:3012/api/crm';
+  static const String baseUrl = 'http://143.110.182.180:3012/api/crm';
 
   // Authentication Endpoints
   static const String login = '/ims/user/login';

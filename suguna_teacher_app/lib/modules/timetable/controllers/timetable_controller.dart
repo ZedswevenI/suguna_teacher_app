@@ -1,49 +1,174 @@
 import 'package:get/get.dart';
+import 'package:suguna_teachers_app/core/services/attendance_service.dart';
+import 'package:suguna_teachers_app/core/services/auth_service.dart';
+import 'package:suguna_teachers_app/modules/components/app_snackbar.dart';
 
 class TimetableController extends GetxController {
+  final AttendanceService _attendanceService = AttendanceService();
+  final AuthService _authService = AuthService();
+
   RxBool isLoading = false.obs;
   Rx<DateTime> selectedDate = DateTime.now().obs;
+  RxList<ScheduleModel> schedules = <ScheduleModel>[].obs;
 
-  /// Dummy batches (replace with API)
-  RxList<BatchModel> batches = <BatchModel>[
-    BatchModel(
-      batchCode: 'MVLL1',
-      timing: '09:00 - 11:00',
-      venue: 'Room 203',
-      otp: '4567',
-      description: 'Physics - Kinematics',
-    ),
-    BatchModel(
-      batchCode: 'MVLL2',
-      timing: '12:00 - 02:00',
-      venue: 'Room 105',
-      otp: 'NA',
-      description: 'Chemistry - Atomic Structure',
-    ),
-    BatchModel(
-      batchCode: 'MVLL2',
-      timing: '12:00 - 02:00',
-      venue: 'Room 105',
-      otp: 'NA',
-      description: 'Chemistry - Atomic Structure',
-    ),
-  ].obs;
+  String? tenantId = "2b94c137-3397-426a-b563-58f378a06142";
+
+  String? facultyId = "1e21ae85-1b51-45e4-95c9-391a95ffd7b3";
+
+  @override
+  void onInit() {
+    super.onInit();
+    // Load schedule for the initial selected date
+    loadSchedule();
+    // Listen to date changes and reload schedule
+    ever(selectedDate, (_) => loadSchedule());
+  }
+
+  Future<void> loadSchedule() async {
+    final tenantIdValue = tenantId;
+    final facultyIdValue = facultyId;
+
+    if (tenantIdValue == null || facultyIdValue == null) {
+      AppSnackbar.show(
+        'Unable to load schedule. Please login again.',
+        type: SnackType.error,
+      );
+      return;
+    }
+
+    // Prevent duplicate API calls if already loading
+    if (isLoading.value) {
+      return;
+    }
+
+    try {
+      isLoading.value = true;
+
+      // Convert selected date to milliseconds timestamp
+      // final dateTimestamp = selectedDate.value.millisecondsSinceEpoch;
+
+      final response = await _attendanceService.getStaffSchedule(
+        tenantId: tenantIdValue,
+        facultyId: facultyIdValue,
+        date: 1771482600000,
+      );
+
+      if (response['status'] == true && response['data'] != null) {
+        final List<dynamic> data = response['data'] as List<dynamic>;
+        schedules.value = data
+            .map((json) => ScheduleModel.fromJson(json as Map<String, dynamic>))
+            .toList();
+      } else {
+        schedules.clear();
+      }
+    } catch (e) {
+      AppSnackbar.show(
+        'Failed to load schedule: ${e.toString()}',
+        type: SnackType.error,
+      );
+      schedules.clear();
+    } finally {
+      isLoading.value = false;
+    }
+  }
 }
 
 /// ---------------- MODEL ----------------
-class BatchModel {
+class ScheduleModel {
   final String batchCode;
-  final String timing;
-  final String venue;
-  final String otp;
-  final String description;
+  final String timetableId;
+  final int periodNo;
+  final TimeModel time;
+  final String facultyId;
+  final String facultyName;
+  final String subjectId;
+  final String? subjectCode;
+  final String? subjectName;
+  final String? topic;
+  final String? venue;
+  final bool isCancelled;
+  final String? cancelReason;
+  final String? rearrangedTo;
+  final String? replacementFacultyId;
+  final String? replacementSubjectId;
+  final String? notes;
+  final String id;
 
-  BatchModel({
+  ScheduleModel({
     required this.batchCode,
-    required this.timing,
-    required this.venue,
-    required this.otp,
-    required this.description,
+    required this.timetableId,
+    required this.periodNo,
+    required this.time,
+    required this.facultyId,
+    required this.facultyName,
+    required this.subjectId,
+    this.subjectCode,
+    this.subjectName,
+    this.topic,
+    this.venue,
+    required this.isCancelled,
+    this.cancelReason,
+    this.rearrangedTo,
+    this.replacementFacultyId,
+    this.replacementSubjectId,
+    this.notes,
+    required this.id,
   });
+
+  factory ScheduleModel.fromJson(Map<String, dynamic> json) {
+    return ScheduleModel(
+      batchCode: json['batchCode'] ?? '',
+      timetableId: json['timetableId'] ?? '',
+      periodNo: json['periodNo'] ?? 0,
+      time: TimeModel.fromJson(json['time'] as Map<String, dynamic>? ?? {}),
+      facultyId: json['facultyId'] ?? '',
+      facultyName: json['facultyName'] ?? '',
+      subjectId: json['subjectId'] ?? '',
+      subjectCode: json['subjectCode'],
+      subjectName: json['subjectName'],
+      topic: json['topic'],
+      venue: json['venue'],
+      isCancelled: json['isCancelled'] ?? false,
+      cancelReason: json['cancelReason'],
+      rearrangedTo: json['rearrangedTo'],
+      replacementFacultyId: json['replacementFacultyId'],
+      replacementSubjectId: json['replacementSubjectId'],
+      notes: json['notes'],
+      id: json['_id'] ?? '',
+    );
+  }
+
+  String get timing {
+    return '${time.startLabel} - ${time.endLabel}';
+  }
+
+  String get description {
+    if (topic != null && topic!.isNotEmpty) {
+      return '${subjectName ?? subjectCode ?? 'Subject'} - $topic';
+    }
+    return subjectName ?? subjectCode ?? 'Subject';
+  }
 }
 
+class TimeModel {
+  final int startMin;
+  final int endMin;
+  final String startLabel;
+  final String endLabel;
+
+  TimeModel({
+    required this.startMin,
+    required this.endMin,
+    required this.startLabel,
+    required this.endLabel,
+  });
+
+  factory TimeModel.fromJson(Map<String, dynamic> json) {
+    return TimeModel(
+      startMin: json['startMin'] ?? 0,
+      endMin: json['endMin'] ?? 0,
+      startLabel: json['startLabel'] ?? '',
+      endLabel: json['endLabel'] ?? '',
+    );
+  }
+}
