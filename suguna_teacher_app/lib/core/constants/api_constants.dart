@@ -18,4 +18,11 @@ class ApiConstants {
   static const String listAssignments = '/assignment/list';
   static const String enableAssignmentsToBatch = '/assignment/enableto/batch';
   static const String disableAssignmentsToBatch = '/assignment/disableto/batch';
+
+  // Attendance Endpoints
+  static const String getStaffSchedule = '/attendance/schedule/staff';
+  static const String getStudentListForAttendance = '/attendance/students/list';
+  static const String markAttendance = '/attendance/mark';
+  static const String attendancePending = '/attendance/pending';
+  static const String attendanceAbsentees = '/attendance/absentees';
 }
