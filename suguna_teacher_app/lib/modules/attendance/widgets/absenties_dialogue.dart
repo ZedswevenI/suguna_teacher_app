@@ -85,12 +85,12 @@ void showSubmitConfirmation(BuildContext context,AttendanceController controller
                             const SizedBox(width: 8),
                             Expanded(
                               child: AppText(
-                                student.studentName,
+                                student.name,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
                             AppText(
-                              student.enrolmentNumber,
+                              student.admissionNo,
                               style: AppTextStyle.bodySmall,
                               color: AppColors.textSecondary,
                             ),

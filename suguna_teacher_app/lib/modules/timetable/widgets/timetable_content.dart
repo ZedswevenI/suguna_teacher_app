@@ -170,8 +170,24 @@ class TimetableContent extends GetView<TimetableController> {
                 ),
               ),
               onPressed: () {
-                /// Navigate with schedule data if needed
-                RouteConfig.router.go(
+                /// Pass schedule data to attendance page
+                final selectedDate = controller.selectedDate.value;
+                final dateTimestamp = selectedDate.millisecondsSinceEpoch;
+                
+                // Store data using Get.put with tag for attendance page
+                final attendanceData = <String, dynamic>{
+                  'tenantId': controller.tenantId ?? '',
+                  'batchCode': schedule.batchCode,
+                  'date': dateTimestamp,
+                  'periodNo': schedule.periodNo,
+                  'timetableId': schedule.timetableId,
+                  'subjectId': schedule.subjectId,
+                  'facultyId': schedule.facultyId,
+                };
+                
+                Get.put<Map<String, dynamic>>(attendanceData, tag: 'attendanceData');
+                
+                RouteConfig.router.push(
                   AppRoutes.attendance,
                 );
               },

@@ -55,9 +55,17 @@ class AttendanceService {
         },
       );
 
+      // Return the API response which contains: {status, data: [...], isEditMode, existingFeedback, existingTopicTaught}
       return response;
     } catch (e) {
-      rethrow;
+      // On error, return empty response structure
+      return {
+        'status': false,
+        'data': <Map<String, dynamic>>[],
+        'isEditMode': false,
+        'existingFeedback': '',
+        'existingTopicTaught': '',
+      };
     }
   }
 

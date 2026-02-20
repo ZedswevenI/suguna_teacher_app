@@ -60,9 +60,9 @@ class AttendanceContent extends GetView<AttendanceController> {
   Widget _headerContent() {
     return Row(
       children: [
-        _headerItem('Class', controller.className.value),
-        _divider(),
         _headerItem('Batch', controller.batchCode.value),
+        _divider(),
+        _headerItem('Period', 'Period ${controller.periodNo.value}'),
         _divider(),
         _headerItem('Date', _formatDate(controller.date.value)),
       ],
@@ -230,12 +230,12 @@ class AttendanceContent extends GetView<AttendanceController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppText(
-                  item.studentName.toUpperCase(),
+                  item.name.toUpperCase(),
                   fontWeight: FontWeight.w600,
                 ),
                 const SizedBox(height: 4),
                 AppText(
-                  item.enrolmentNumber,
+                  item.admissionNo,
                   style: AppTextStyle.bodySmall,
                   color: AppColors.textSecondary,
                 ),
