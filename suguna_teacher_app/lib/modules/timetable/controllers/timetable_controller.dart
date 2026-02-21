@@ -11,18 +11,23 @@ class TimetableController extends GetxController {
   Rx<DateTime> selectedDate = DateTime.now().obs;
   RxList<ScheduleModel> schedules = <ScheduleModel>[].obs;
 
-  String? tenantId = "2b94c137-3397-426a-b563-58f378a06142";
+  String? tenantId = "";
 
-  String? facultyId = "1e21ae85-1b51-45e4-95c9-391a95ffd7b3";
+  String? facultyId = "";
+
 
   @override
   void onInit() {
     super.onInit();
-    // Load schedule for the initial selected date
+    // Load schedule for the initial selectedDate.value date
+    tenantId =  _authService.getUserData()?['tenantId'] as String?;
+    facultyId =  _authService.getUserData()?['facultyId'] ?? '1e21ae85-1b51-45e4-95c9-391a95ffd7b3' ;
+
     loadSchedule();
     // Listen to date changes and reload schedule
-    ever(selectedDate, (_) => loadSchedule());
+    ever(selectedDate , (_) => loadSchedule());
   }
+
 
   Future<void> loadSchedule() async {
     final tenantIdValue = tenantId;
@@ -44,13 +49,21 @@ class TimetableController extends GetxController {
     try {
       isLoading.value = true;
 
-      // Convert selected date to milliseconds timestamp
-      // final dateTimestamp = selectedDate.value.millisecondsSinceEpoch;
+      // Convert selectedDate.value date to milliseconds timestamp
+      // final dateTimestamp = selectedDate.valueDate.value.millisecondsSinceEpoch;
+
 
       final response = await _attendanceService.getStaffSchedule(
         tenantId: tenantIdValue,
         facultyId: facultyIdValue,
-        date: 1771482600000,
+        date: DateTime(
+          selectedDate.value.year,
+          selectedDate.value.month,
+          selectedDate.value.day,
+          0,
+          0,
+        0,
+        ).microsecondsSinceEpoch,
       );
 
       if (response['status'] == true && response['data'] != null) {

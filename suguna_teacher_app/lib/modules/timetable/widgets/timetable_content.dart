@@ -113,13 +113,17 @@ class TimetableContent extends GetView<TimetableController> {
           );
         }
 
-        return ListView.builder(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          itemCount: controller.schedules.length,
-          itemBuilder: (_, index) {
-            final schedule = controller.schedules[index];
-            return _buildInfoCard(schedule);
-          },
+        return RefreshIndicator(
+          onRefresh: controller.loadSchedule,
+          child: ListView.builder(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            itemCount: controller.schedules.length,
+            // physics: ClampingScrollPhysics(),
+            itemBuilder: (_, index) {
+              final schedule = controller.schedules[index];
+              return _buildInfoCard(schedule);
+            },
+          ),
         );
       },
     );
