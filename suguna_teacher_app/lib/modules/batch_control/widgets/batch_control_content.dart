@@ -5,6 +5,9 @@ import 'package:suguna_teachers_app/core/utils/responsive_helper.dart';
 import 'package:suguna_teachers_app/core/widgets/app_text.dart';
 import 'package:suguna_teachers_app/modules/batch_control/controllers/batch_control_controller.dart';
 
+import '../../../core/models/assignment_models.dart';
+import '../../assignment_control/controllers/assignment_control_controller.dart';
+
 class BatchControlContent extends GetView<BatchControlController> {
   const BatchControlContent({super.key});
 
@@ -33,117 +36,140 @@ class BatchControlContent extends GetView<BatchControlController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Select Action Dropdown
-        // _buildLabel('Select action'),
-        // const SizedBox(height: 8),
-        // _buildDropdown<String>(
-        //   value: controller.selectedAction.value,
-        //   items: controller.actionOptions.map((action) {
-        //     return DropdownMenuItem<String>(
-        //       value: action,
-        //       child: Text(
-        //         action,
-        //         style: const TextStyle(
-        //           fontSize: 16,
-        //           fontWeight: FontWeight.w400,
-        //           color: AppColors.textPrimary,
-        //         ),
-        //       ),
-        //     );
-        //   }).toList(),
-        //   onChanged: controller.selectAction,
-        //   hint: 'Select action',
-        // ),
-        // const SizedBox(height: 24),
-
-        // Select Batch Code Dropdown
-        _buildLabel('Select batch code'),
-        const SizedBox(height: 8),
         Obx(
-          () => controller.isLoadingBatches.value
-              ? Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 16,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.grey[100],
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: AppColors.border),
-                  ),
-                  child: const Center(
-                    child: SizedBox(
-                      height: 20,
-                      width: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
+              () => Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: AppColors.backgroundLight,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: controller.isLoadingSubjects.value
+                ? const Center(
+              child: SizedBox(
+                height: 20,
+                width: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+            )
+                :DropdownButtonHideUnderline(
+              child: Obx(() => DropdownButton<String>(
+                value: controller.selectedClass.value,
+                isExpanded: true,
+                hint: const AppText('Select Class'),
+                items: controller.classes.map((classNo) {
+                  return DropdownMenuItem<String>(
+                    value: classNo,
+                    child: AppText(
+                      classNo,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
                     ),
-                  ),
-                )
-              : _buildDropdown<String>(
-                  value: controller.selectedBatchCode.value,
-                  items: controller.batchCodeOptions.map((batchCode) {
-                    return DropdownMenuItem<String>(
-                      value: batchCode,
-                      child: Text(
-                        batchCode,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                    );
-                  }).toList(),
-                  onChanged: controller.selectBatchCode,
-                  hint: 'Select batch code',
-                ),
+                  );
+                }).toList(),
+                onChanged: (String? value) {
+                  controller.onClassSelected(value);
+                },
+              )),
+            ),
+          ),
         ),
-        const SizedBox(height: 24),
-
-        // Select Subject Dropdown
-        _buildLabel('Select Subject'),
-        const SizedBox(height: 8),
+        const SizedBox(height: 12),
+        // Subject Dropdown
         Obx(
-          () => controller.isLoadingSubjects.value
-              ? Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 16,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.grey[100],
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: AppColors.border),
-                  ),
-                  child: const Center(
-                    child: SizedBox(
-                      height: 20,
-                      width: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
+              () => Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: AppColors.backgroundLight,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: controller.isLoadingSubjects.value
+                ? const Center(
+              child: SizedBox(
+                height: 20,
+                width: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+            )
+                : DropdownButtonHideUnderline(
+              child: DropdownButton<SubjectModel>(
+                value: controller.selectedSubject.value,
+                isExpanded: true,
+                hint: const AppText('Select Subject'),
+                items: controller.subjects.map((SubjectModel subject) {
+                  return DropdownMenuItem<SubjectModel>(
+                    value: subject,
+                    child: AppText(
+                      subject.subjectName,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
                     ),
-                  ),
-                )
-              : _buildDropdown<String>(
-                  value: controller.selectedSubject.value,
-                  items: controller.subjectOptions.map((subject) {
-                    return DropdownMenuItem<String>(
-                      value: subject,
-                      child: Text(
-                        subject,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                    );
-                  }).toList(),
-                  onChanged: controller.selectSubject,
-                  hint: 'Select Subject',
-                ),
+                  );
+                }).toList(),
+                onChanged: (SubjectModel? value) {
+                  controller.onSubjectSelected(value);
+                },
+              ),
+            ),
+          ),
         ),
+        const SizedBox(height: 12),
+        // Batch Dropdown
+        Obx(
+              () => Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: AppColors.backgroundLight,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: controller.isLoadingBatches.value
+                ? const Center(
+              child: SizedBox(
+                height: 20,
+                width: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+            )
+                : DropdownButtonHideUnderline(
+              child: DropdownButton<BatchModel>(
+                value: controller.selectedBatch.value,
+                isExpanded: true,
+                hint: const AppText('Select Batch'),
+                items: controller.filteredBatch.map((BatchModel batch) {
+                  return DropdownMenuItem<BatchModel>(
+                    value: batch,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AppText(
+                          batch.batchCode,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                        ),
+                        AppText(
+                          'Class ${batch.classNo} • ${batch.centerName}',
+                          color: AppColors.textSecondary,
+                          fontSize: 12,
+                        ),
+                      ],
+                    ),
+                  );
+                }).toList(),
+                onChanged: (BatchModel? value) {
+                  controller.onBatchSelected(value);
+                },
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
         const SizedBox(height: 40),
-
         // Submit Button
         SizedBox(
           width: double.infinity,

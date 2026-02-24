@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/models/task_model.dart';
 import '../tasks_list_screen.dart';
 
 class StatusChip extends StatelessWidget {

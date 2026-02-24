@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:suguna_teachers_app/core/routes/app_routes.dart';
 import 'package:suguna_teachers_app/core/routes/route_config.dart';
 import 'package:suguna_teachers_app/core/services/auth_service.dart';
+import 'package:suguna_teachers_app/modules/components/app_snackbar.dart';
 
 import '../../batch_control/controllers/batch_control_controller.dart';
 
@@ -69,10 +70,6 @@ class HomeController extends GetxController {
     // Navigate to login using GoRouter
     RouteConfig.router.go(AppRoutes.login);
 
-    Get.snackbar(
-      'Logout',
-      'You have been logged out successfully',
-      snackPosition: SnackPosition.BOTTOM,
-    );
+    AppSnackbar.show("You have been logged out successfully");
   }
 }

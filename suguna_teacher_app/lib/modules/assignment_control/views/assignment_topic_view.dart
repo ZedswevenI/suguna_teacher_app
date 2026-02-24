@@ -4,7 +4,7 @@ import 'package:suguna_teachers_app/core/theme/app_colors.dart';
 import 'package:suguna_teachers_app/core/utils/responsive_helper.dart';
 import 'package:suguna_teachers_app/core/widgets/app_text.dart';
 import 'package:suguna_teachers_app/modules/assignment_control/controllers/assignment_control_controller.dart';
-
+import '../../../core/models/assignment_models.dart';
 import '../../../core/widgets/app_app_bar.dart';
 
 class AssignmentTopicView extends GetView<AssignmentControlController> {

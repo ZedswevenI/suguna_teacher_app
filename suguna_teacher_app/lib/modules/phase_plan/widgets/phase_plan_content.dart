@@ -17,7 +17,18 @@ class PhasePlanContent extends GetView<PhasePlanController> {
         body: Column(
           children: [
             _buildHeader(context),
-            Expanded(child: _buildAccordionList(context)),
+            if (controller.phasePlanItems!.value.isEmpty) Center(child:  Padding(
+              padding: EdgeInsets.only(top: 300),
+              child: Text(
+                "No phase added yet",
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.textPrimary,
+                  letterSpacing: 0.4,
+                ),
+              ),
+            ),) else Expanded(child: _buildAccordionList(context)),
           ],
         ),
       ),
@@ -49,7 +60,7 @@ class PhasePlanContent extends GetView<PhasePlanController> {
       children: [
         // Main Title
         Text(
-          controller.subject.value.toUpperCase(),
+          controller.subject?.value.toUpperCase() ?? '',
           style: const TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w700,
@@ -62,8 +73,7 @@ class PhasePlanContent extends GetView<PhasePlanController> {
         // Meta Info
         Text(
           '${controller.className.value} • '
-              'Batch ${controller.batchCode.value} • '
-              '${controller.programCode.value}',
+              'Batch ${controller.batchCode?.value} ',
           style: const TextStyle(
             fontSize: 13,
             color: AppColors.textSecondary,
@@ -209,13 +219,13 @@ class PhasePlanContent extends GetView<PhasePlanController> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Checkbox(
-            value: item.isCompleted,
-            activeColor: AppColors.primary,
-            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            onChanged: (_) => controller.toggleCompletion(item),
-          ),
-          const SizedBox(width: 8),
+          // Checkbox(
+          //   value: item.isCompleted,
+          //   activeColor: AppColors.primary,
+          //   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          //   onChanged: (_) => controller.toggleCompletion(item),
+          // ),
+          const SizedBox(width: 32),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -228,7 +238,7 @@ class PhasePlanContent extends GetView<PhasePlanController> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Seq ${item.seq} • CC ${item.courseCode} • ${item.hours} hrs',
+                  'Seq ${item.seq} • ${item.hours} hrs',
                   style: const TextStyle(
                     fontSize: 12,
                     color: AppColors.textSecondary,

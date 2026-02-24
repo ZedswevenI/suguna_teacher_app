@@ -5,6 +5,8 @@ import 'package:suguna_teachers_app/core/utils/responsive_helper.dart';
 import 'package:suguna_teachers_app/core/widgets/app_text.dart';
 import 'package:suguna_teachers_app/modules/assignment_control/controllers/assignment_control_controller.dart';
 
+import '../../../core/models/assignment_models.dart';
+
 class AssignmentControlContent extends GetView<AssignmentControlController> {
   const AssignmentControlContent({super.key});
 

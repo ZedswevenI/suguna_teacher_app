@@ -5,6 +5,9 @@ import 'package:suguna_teachers_app/core/services/auth_service.dart';
 import 'package:suguna_teachers_app/core/services/batch_service.dart';
 import 'package:suguna_teachers_app/core/services/subject_service.dart';
 
+import '../../../core/models/assignment_models.dart';
+import '../../components/app_snackbar.dart';
+
 class BatchControlController extends GetxController {
   final SubjectService _subjectService = SubjectService();
   final BatchService _batchService = BatchService();
@@ -13,6 +16,7 @@ class BatchControlController extends GetxController {
   var isLoading = false.obs;
   var isLoadingSubjects = false.obs;
   var isLoadingBatches = false.obs;
+
 
   static BatchControlController get to => Get.find();
 
@@ -27,15 +31,24 @@ class BatchControlController extends GetxController {
 
   var selectedAction = Rxn<String>();
 
-  // Batch code options - loaded from API
-  var batchCodeOptions = <String>[].obs;
 
-  var selectedBatchCode = Rxn<String>();
+  // Dropdown Lists
+  var subjects = <SubjectModel>[].obs;
+  var batches = <BatchModel>[].obs;
+  var filteredBatch = <BatchModel>[].obs;
+  var topics = <TopicModel>[].obs;
+  TopicModel? selectedTopic;
+  var topicsWithTests = <String>{}.obs; // Track which topics have tests
 
-  // Subject options - loaded from API
-  var subjectOptions = <String>[].obs;
+  // Selected Values
+  var selectedSubject = Rxn<SubjectModel>();
+  var selectedBatch = Rxn<BatchModel>();
+  final selectedClass = RxnString();
+  final classes = <String>[].obs;   // Example: ["10", "11", "12"]
 
-  var selectedSubject = Rxn<String>();
+
+  // Assignment Items
+  var assignmentItems = <AssignmentItem>[].obs;
 
   String? get tenantId {
     final userData = _authService.getUserData();
@@ -52,7 +65,13 @@ class BatchControlController extends GetxController {
     await Future.wait([loadSubjects(), loadBatches()]);
   }
 
+  void onClassSelected(String? value) {
+    selectedClass.value = value;
+  }
+
   Future<void> loadSubjects() async {
+    classes.value = ["6", "7", "8","9", "10", "11", "12", "13"];
+
     final entiId = tenantId;
     if (entiId == null) {
       Get.snackbar(
@@ -69,18 +88,12 @@ class BatchControlController extends GetxController {
 
       if (response['status'] == true && response['data'] != null) {
         final List<dynamic> data = response['data'] as List<dynamic>;
-        subjectOptions.value = data
-            .map((json) => json['subjectName'] as String?)
-            .whereType<String>()
-            .where((name) => name.isNotEmpty)
+        subjects.value = data
+            .map((json) => SubjectModel.fromJson(json as Map<String, dynamic>))
             .toList();
       }
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'Failed to load subjects: ${e.toString()}',
-        snackPosition: SnackPosition.BOTTOM,
-      );
+      AppSnackbar.show( 'Failed to load subjects: ${e.toString()}', type: SnackType.error);
     } finally {
       isLoadingSubjects.value = false;
     }
@@ -103,49 +116,51 @@ class BatchControlController extends GetxController {
 
       if (response['status'] == true && response['data'] != null) {
         final List<dynamic> data = response['data'] as List<dynamic>;
-        batchCodeOptions.value = data
-            .map((json) => json['batchCode'] as String?)
-            .whereType<String>()
-            .where((code) => code.isNotEmpty)
+        batches.value = data
+            .map((json) => BatchModel.fromJson(json as Map<String, dynamic>))
             .toList();
       }
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'Failed to load batches: ${e.toString()}',
-        snackPosition: SnackPosition.BOTTOM,
-      );
+      AppSnackbar.show( 'Failed to load batches: ${e.toString()}', type: SnackType.error);
     } finally {
       isLoadingBatches.value = false;
     }
   }
 
-  void selectAction(String? action) {
-    selectedAction.value = action;
-  }
-
-  void selectBatchCode(String? batchCode) {
-    selectedBatchCode.value = batchCode;
-  }
-
-  void selectSubject(String? subject) {
+  void onSubjectSelected(SubjectModel? subject) {
     selectedSubject.value = subject;
+    if (subject != null) {
+      // Clear selected batch and topics when subject changes
+      selectedBatch.value = null;
+      topics.clear();
+      assignmentItems.clear();
+      filteredBatch.value = batches.where((batch) {
+        return batch.classNo.toString() == selectedClass.value.toString();
+      }).toList();
+    } else {
+      selectedBatch.value = null;
+      topics.clear();
+      assignmentItems.clear();
+    }
+  }
+
+  void onBatchSelected(BatchModel? batch) {
+    selectedBatch.value = batch;
+    if (batch == null) {
+      // Clear topics if batch is deselected
+      topics.clear();
+      assignmentItems.clear();
+    }
   }
 
   String? validateForm() {
-    if (selectedAction.value == null) {
-      return 'Please select an action';
-    }
-
-    if (selectedBatchCode.value == null) {
-      return 'Please select a batch code';
-    }
-
     if (selectedSubject.value == null) {
       return 'Please select a subject';
     }
-
-    return null; // Validation passed
+    if (selectedBatch.value == null) {
+      return 'Please select a batch';
+    }
+    return null;
   }
 
   void submit() {
@@ -169,7 +184,7 @@ class BatchControlController extends GetxController {
         RouteConfig.router.push(AppRoutes.assignmentControl);
         break;
       case 'Phase Plan':
-        RouteConfig.router.go(AppRoutes.phasePlan);
+        RouteConfig.router.push(AppRoutes.phasePlan);
         break;
       case 'My Library':
         RouteConfig.router.go(AppRoutes.myLibrary);
@@ -179,7 +194,7 @@ class BatchControlController extends GetxController {
 
   void resetForm() {
     selectedAction.value = null;
-    selectedBatchCode.value = null;
+    selectedBatch.value = null;
     selectedSubject.value = null;
   }
 }

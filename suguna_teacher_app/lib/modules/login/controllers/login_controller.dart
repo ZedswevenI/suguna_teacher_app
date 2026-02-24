@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:suguna_teachers_app/core/routes/app_routes.dart';
 import 'package:suguna_teachers_app/core/routes/route_config.dart';
 import 'package:suguna_teachers_app/core/services/auth_service.dart';
+import 'package:suguna_teachers_app/modules/components/app_snackbar.dart';
 
 class LoginController extends GetxController {
   final AuthService _authService = AuthService();
@@ -32,13 +33,7 @@ class LoginController extends GetxController {
       );
 
       if (response['status'] == true) {
-        Get.snackbar(
-          'Success',
-          response['message'] ?? 'Login successful',
-          snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Get.theme.colorScheme.primaryContainer,
-          colorText: Get.theme.colorScheme.onPrimaryContainer,
-        );
+        AppSnackbar.show(response['message'] ?? 'Login successful');
 
         // Navigate to home using GoRouter
         RouteConfig.router.go(AppRoutes.home);
@@ -46,13 +41,8 @@ class LoginController extends GetxController {
         throw Exception(response['message'] ?? 'Login failed');
       }
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        e.toString().replaceAll('Exception: ', ''),
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Get.theme.colorScheme.errorContainer,
-        colorText: Get.theme.colorScheme.onErrorContainer,
-      );
+      AppSnackbar.show(e.toString().replaceAll('Exception: ', ''),type: SnackType.error);
+
     } finally {
       isLoading.value = false;
     }
