@@ -31,11 +31,11 @@ class PhasePlanController extends GetxController {
 
 
   // Faculty and Batch Information
-  var facultyName = 'Velliyangiri Nataraj'.obs;
   var batchCode = BatchControlController.to.selectedBatch.value?.batchName.obs;
   var subject =  BatchControlController.to.selectedSubject.value?.subjectName.obs;
   var className =  BatchControlController.to.selectedClass.value.obs;
   // var programCode = '9020'.obs;
+
 
   // Phase Plan Items
   var phasePlanItems = <PhasePlanItem>[].obs;
@@ -65,6 +65,7 @@ class PhasePlanController extends GetxController {
       final response = await phaseService.getPhasePLan(
         entiId: tenantId ?? '',
         batchId:  BatchControlController.to.selectedBatch.value?.id ?? '',
+        programId:  BatchControlController.to.selectedBatch.value?.programId ?? '',
         classNo: int.parse( BatchControlController.to.selectedClass.value ?? '0'),
         subjectId: BatchControlController.to.selectedSubject.value?.id ?? '',
       );

@@ -1,7 +1,9 @@
 class ApiConstants {
   // Base URL
-  static const String baseUrl = 'http://143.110.182.180:3012/api/crm';
+  // static const String baseUrl = 'http://143.110.182.180:3012/api/crm';
+  // static const String baseUrl = 'http://143.110.191.245:3012/api/crm';
   // static const String baseUrl = 'http://192.168.1.161:3012/api/crm';
+  static const String baseUrl = 'http://139.59.74.100:3012/api/crm';
 
 
   // Authentication Endpoints
@@ -28,7 +30,13 @@ class ApiConstants {
   static const String attendancePending = '/attendance/pending';
   static const String attendanceAbsentees = '/attendance/absentees';
 
-  static const String phasePlan = '/batch/phase/list';
+  static const String phasePlan = '/institue/phase/list';
+
+
+  //Performace batchreport
+  static const String studentPerformanceApi = '/institue/student/performance/getbatch';
+
+
 
   //Task endPoints
   static const String taskList = '/teacher/task/list?page=1&limit=100';

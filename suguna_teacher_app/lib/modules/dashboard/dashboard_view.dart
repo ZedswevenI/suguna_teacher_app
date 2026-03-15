@@ -19,54 +19,54 @@ class TeacherDashboardView extends GetView<DashboardController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _sectionTitle("Today’s Overview"),
-            const SizedBox(height: 12),
+            // _sectionTitle("Today’s Overview"),
+            // const SizedBox(height: 12),
 
-            _infoCard(
-              icon: Icons.schedule,
-              iconColor: Colors.blue,
-              background: const Color(0xFFE8F0FF),
-              title: "Next Class",
-              subtitle: "10:00 AM – Class 8 – English",
-            ),
-            InkWell(
-              onTap: () {
-                context.push(AppRoutes.tasksList);
-              },
-              child: _infoCard(
-                icon: Icons.assignment_outlined,
-                iconColor: Colors.red,
-                background: const Color(0xFFFFECE8),
-                title: "Pending Tasks",
-                subtitle: "5 Homework Submissions to Review",
-              ),
-            ),
-
-            InkWell(
-              onTap: () {
-                HomeController.to.showTimetable();
-              },
-              child: _infoCard(
-                icon: Icons.how_to_reg_outlined,
-                iconColor: Colors.orange,
-                background: const Color(0xFFFFF2E8),
-                title: "Attendance",
-                subtitle: "2 Attendance Not Taken",
-              ),
-            ),
-
-            InkWell(
-              onTap: () {
-                context.push(AppRoutes.chats);
-              },
-              child: _infoCard(
-                icon: Icons.chat,
-                iconColor: Colors.green,
-                background: const Color(0xFFE8F5E9),
-                title: "Chat",
-                subtitle: "2 new chats",
-              ),
-            ),
+            // _infoCard(
+            //   icon: Icons.schedule,
+            //   iconColor: Colors.blue,
+            //   background: const Color(0xFFE8F0FF),
+            //   title: "Next Class",
+            //   subtitle: "10:00 AM – Class 8 – English",
+            // ),
+            // InkWell(
+            //   onTap: () {
+            //     context.push(AppRoutes.tasksList);
+            //   },
+            //   child: _infoCard(
+            //     icon: Icons.assignment_outlined,
+            //     iconColor: Colors.red,
+            //     background: const Color(0xFFFFECE8),
+            //     title: "Pending Tasks",
+            //     subtitle: "5 Homework Submissions to Review",
+            //   ),
+            // ),
+            //
+            // InkWell(
+            //   onTap: () {
+            //     HomeController.to.showTimetable();
+            //   },
+            //   child: _infoCard(
+            //     icon: Icons.how_to_reg_outlined,
+            //     iconColor: Colors.orange,
+            //     background: const Color(0xFFFFF2E8),
+            //     title: "Attendance",
+            //     subtitle: "2 Attendance Not Taken",
+            //   ),
+            // ),
+            //
+            // InkWell(
+            //   onTap: () {
+            //     context.push(AppRoutes.chats);
+            //   },
+            //   child: _infoCard(
+            //     icon: Icons.chat,
+            //     iconColor: Colors.green,
+            //     background: const Color(0xFFE8F5E9),
+            //     title: "Chat",
+            //     subtitle: "2 new chats",
+            //   ),
+            // ),
 
             const SizedBox(height: 24),
 
@@ -101,21 +101,21 @@ class TeacherDashboardView extends GetView<DashboardController> {
                     color: Color(0xFFE2574C),
                   ),
                 ),
-                InkWell(
-                  onTap: () {
-                    context.push(AppRoutes.chats);
-                  },
-                  child: _QuickActionCard(
-                    title: "Chats",
-                    icon: Icons.campaign_outlined,
-                    color: Color(0xFFB0413E),
-                  ),
-                ),
-                _QuickActionCard(
-                  title: "My Profile",
-                  icon: Icons.calendar_today_outlined,
-                  color: Color(0xFF2D5BE3),
-                ),
+                // InkWell(
+                //   onTap: () {
+                //     context.push(AppRoutes.chats);
+                //   },
+                //   child: _QuickActionCard(
+                //     title: "Chats",
+                //     icon: Icons.campaign_outlined,
+                //     color: Color(0xFFB0413E),
+                //   ),
+                // ),
+                // _QuickActionCard(
+                //   title: "My Profile",
+                //   icon: Icons.calendar_today_outlined,
+                //   color: Color(0xFF2D5BE3),
+                // ),
               ],
             ),
           ],

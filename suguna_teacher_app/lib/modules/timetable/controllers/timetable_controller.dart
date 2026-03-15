@@ -11,17 +11,31 @@ class TimetableController extends GetxController {
   Rx<DateTime> selectedDate = DateTime.now().obs;
   RxList<ScheduleModel> schedules = <ScheduleModel>[].obs;
 
+  static TimetableController get to => Get.find();
+
   String? tenantId = "";
 
   String? facultyId = "";
+
+  RxList<DateTime> weekDates = <DateTime>[].obs;
+
+  void generateWeekDates() {
+    final today = DateTime.now();
+
+    weekDates.value = List.generate(
+      7 - today.weekday + 1,
+          (i) => today.add(Duration(days: i)),
+    );
+  }
 
 
   @override
   void onInit() {
     super.onInit();
+    generateWeekDates();
     // Load schedule for the initial selectedDate.value date
     tenantId =  _authService.getUserData()?['tenantId'] as String?;
-    facultyId =  _authService.getUserData()?['facultyId'] ?? '1e21ae85-1b51-45e4-95c9-391a95ffd7b3' ;
+    facultyId =  _authService.getUserData()?['staffId'] ?? '' ;
 
     loadSchedule();
     // Listen to date changes and reload schedule
@@ -56,16 +70,17 @@ class TimetableController extends GetxController {
       final response = await _attendanceService.getStaffSchedule(
         tenantId: tenantIdValue,
         facultyId: facultyIdValue,
-        date: DateTime(
+        date: DateTime.utc(
           selectedDate.value.year,
           selectedDate.value.month,
           selectedDate.value.day,
           0,
           0,
         0,
-        ).microsecondsSinceEpoch,
+        ).millisecondsSinceEpoch,
       );
 
+      
       if (response['status'] == true && response['data'] != null) {
         final List<dynamic> data = response['data'] as List<dynamic>;
         schedules.value = data

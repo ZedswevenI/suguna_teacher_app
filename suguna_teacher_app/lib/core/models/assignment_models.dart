@@ -43,6 +43,8 @@ class BatchModel {
   final String batchCode;
   final int classNo;
   final String programName;
+  final String programId;
+
   final String batchId;
   final String centerName;
   List<StaffMap>? staffMap;
@@ -51,6 +53,7 @@ class BatchModel {
     required this.id,
     required this.batchName,
     required this.batchCode,
+    required this.programId,
     required this.classNo,
     required this.batchId,
     required this.staffMap,
@@ -60,9 +63,10 @@ class BatchModel {
 
   factory BatchModel.fromJson(Map<String, dynamic> json) {
     return BatchModel(
-      id: json['_id'] ?? json['batchId'] ?? '',
+      id: json['batchId'] ?? json['batchId'] ?? '',
       batchName: json['batchName'] ?? '',
       batchCode: json['batchCode'] ?? '',
+      programId: json['programId'] ?? '',
       classNo: json['classNo'] ?? 0,
       batchId: json['batchId'] ?? '',
       staffMap: json['staffMap'] != null

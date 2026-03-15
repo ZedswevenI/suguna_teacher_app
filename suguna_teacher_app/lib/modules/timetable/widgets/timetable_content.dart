@@ -30,10 +30,10 @@ class TimetableContent extends GetView<TimetableController> {
 
   /// ---------------- DATE SELECTOR ----------------
   Widget _buildDateSelector() {
-    final dates = List.generate(
-      14,
-          (i) => DateTime.now().add(Duration(days: i)),
-    );
+
+    final today = DateTime.now();
+
+    final dates = controller.weekDates;
 
     return SizedBox(
       height: 90,
@@ -43,9 +43,12 @@ class TimetableContent extends GetView<TimetableController> {
         itemCount: dates.length,
         separatorBuilder: (_, __) => const SizedBox(width: 12),
         itemBuilder: (context, index) {
+
           final date = dates[index];
+
           final isSelected =
               controller.selectedDate.value.day == date.day;
+
           return GestureDetector(
             onTap: () => controller.selectedDate.value = date,
             child: AnimatedContainer(

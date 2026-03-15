@@ -25,7 +25,7 @@ class LoginView extends GetView<LoginController> {
                   const Icon(Icons.school, size: 80, color: AppColors.primary),
                   const SizedBox(height: 24),
                   AppText.headlineMedium(
-                    'Suguna Teacher App',
+                    'Z Teacher',
                     textAlign: TextAlign.center,
                     color: AppColors.primary,
                   ),

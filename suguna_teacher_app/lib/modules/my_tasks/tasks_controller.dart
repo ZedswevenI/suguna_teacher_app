@@ -118,9 +118,7 @@ class TasksController extends GetxController {
         status: status,
         remarks: remarks,
       );
-
       _replaceTask(taskId, updatedTask);
-      Get.back(); // close bottom sheet if open
       AppSnackbar.show('Task updated successfully');
     } catch (e) {
       AppSnackbar.show(e.toString(),type: SnackType.error);

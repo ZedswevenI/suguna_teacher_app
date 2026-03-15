@@ -13,6 +13,9 @@ class StudentProfileView extends GetView<StudentProfileController> {
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.loadProfileData();
+    });
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: const AppAppBar(title: "Student profile"),
@@ -101,18 +104,18 @@ class StudentProfileView extends GetView<StudentProfileController> {
                   value: controller.profileData['studyCentre'] ?? AppStrings.na,
                   isTablet: false,
                 ),
-                _buildProfileRow(
-                  context,
-                  label: "Mission Status",
-                  value: controller.profileData['studyCentre'] ?? AppStrings.na,
-                  isTablet: false,
-                ),
-                _buildProfileRow(
-                  context,
-                  label: "Preparation Mode",
-                  value: controller.profileData['studyCentre'] ?? AppStrings.na,
-                  isTablet: false,
-                ),
+                // _buildProfileRow(
+                //   context,
+                //   label: "Mission Status",
+                //   value: controller.profileData['studyCentre'] ?? AppStrings.na,
+                //   isTablet: false,
+                // ),
+                // _buildProfileRow(
+                //   context,
+                //   label: "Preparation Mode",
+                //   value: controller.profileData['studyCentre'] ?? AppStrings.na,
+                //   isTablet: false,
+                // ),
               ],
             ),
           ),
@@ -199,22 +202,22 @@ class StudentProfileView extends GetView<StudentProfileController> {
                       isTablet: true,
                     ),
                     const SizedBox(height: 32),
-                    _buildProfileRow(
-                      context,
-                      label: AppStrings.batchCode,
-                      value:
-                          controller.profileData['batchCode'] ?? AppStrings.na,
-                      isTablet: true,
-                    ),
-                    const SizedBox(height: 32),
-                    _buildProfileRow(
-                      context,
-                      label: AppStrings.studyCentre,
-                      value:
-                          controller.profileData['studyCentre'] ??
-                          AppStrings.na,
-                      isTablet: true,
-                    ),
+                    // _buildProfileRow(
+                    //   context,
+                    //   label: AppStrings.batchCode,
+                    //   value:
+                    //       controller.profileData['batchCode'] ?? AppStrings.na,
+                    //   isTablet: true,
+                    // ),
+                    // const SizedBox(height: 32),
+                    // _buildProfileRow(
+                    //   context,
+                    //   label: AppStrings.studyCentre,
+                    //   value:
+                    //       controller.profileData['studyCentre'] ??
+                    //       AppStrings.na,
+                    //   isTablet: true,
+                    // ),
                   ],
                 ),
               ),

@@ -130,6 +130,41 @@ class ApiService {
     
     return ApiException(message: message, statusCode: statusCode);
   }
+
+  Future<Map<String, dynamic>> postFormData(
+      String endpoint, {
+        required FormData formData,
+        Map<String, dynamic>? queryParameters,
+        Map<String, String>? headers,
+      }) async {
+    try {
+      final normalizedEndpoint =
+      endpoint.startsWith('/') ? endpoint : '/$endpoint';
+
+      final fullUrl = '${AppConstants.baseUrl}$normalizedEndpoint';
+      print('🌐 API Request: POST (multipart) $fullUrl');
+
+      final response = await _dio.post(
+        normalizedEndpoint,
+        data: formData,
+        queryParameters: queryParameters,
+        options: Options(
+          headers: {
+            'Content-Type': 'multipart/form-data',
+            ...?headers,
+          },
+        ),
+      );
+      return _handleResponse(response);
+    } on DioException catch (e) {
+      print('❌ API Error: ${e.message}');
+      print('📡 Status Code: ${e.response?.statusCode}');
+      print('📄 Response Data: ${e.response?.data}');
+      print('🔗 Request URL: ${e.requestOptions.uri}');
+      throw _handleDioError(e);
+    }
+  }
+
 }
 
 class ApiException implements Exception {

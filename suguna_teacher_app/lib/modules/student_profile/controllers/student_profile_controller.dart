@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:suguna_teachers_app/modules/student_performance_report/controllers/student_performance_report_controller.dart';
 import '../../../core/resources/app_strings.dart';
 import '../../../core/services/api_service.dart';
 
@@ -14,13 +15,6 @@ class StudentProfileController extends GetxController {
   }
 
   Future<void> loadProfileData() async {
-    profileData.value = {
-      'name': 'AARADHYA SANVI',
-      'enrolmentNo': '7051622460001',
-      'programName':
-      'UDAYA - Two Year Classroom Program for NTSE-Regular Week Contact Classes',
-      'batchCode': 'MDUTW46H01',
-      'studyCentre': '(61) Chennai (Kilpauk)',
-    };
+    profileData.value = StudentPerformanceReportController.to.profileData;
   }
 }

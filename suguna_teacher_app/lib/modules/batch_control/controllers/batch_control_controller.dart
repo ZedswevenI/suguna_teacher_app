@@ -175,10 +175,10 @@ class BatchControlController extends GetxController {
 
     switch (action) {
       case 'Student Performance Report':
-        RouteConfig.router.go(AppRoutes.studentPerformanceReport);
+        RouteConfig.router.push(AppRoutes.studentPerformanceReport);
         break;
       case 'Batch Performance Report':
-        RouteConfig.router.go(AppRoutes.batchPerformanceReport);
+        RouteConfig.router.push(AppRoutes.batchPerformanceReport);
         break;
       case 'Assignment Control':
         RouteConfig.router.push(AppRoutes.assignmentControl);
@@ -187,7 +187,7 @@ class BatchControlController extends GetxController {
         RouteConfig.router.push(AppRoutes.phasePlan);
         break;
       case 'My Library':
-        RouteConfig.router.go(AppRoutes.myLibrary);
+        RouteConfig.router.push(AppRoutes.myLibrary);
         break;
     }
   }

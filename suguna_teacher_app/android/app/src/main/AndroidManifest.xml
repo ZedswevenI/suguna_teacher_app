@@ -1,8 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="suguna_teachers_app"
+        android:label="Z Teacher"
         android:name="${applicationName}"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="true"
+        android:fullBackupContent="false"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"

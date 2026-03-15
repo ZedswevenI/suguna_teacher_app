@@ -12,6 +12,8 @@ void showSubmitConfirmation(
       .toList();
 
   final remarksController = TextEditingController();
+  final toughtController = TextEditingController();
+
   final formKey = GlobalKey<FormState>();
 
   showDialog(
@@ -121,16 +123,39 @@ void showSubmitConfirmation(
 
                 /// 🔥 Mandatory Remarks Field
                 const AppText(
-                  'Remarks *',
+                  'Topic taught *',
                   fontWeight: FontWeight.w600,
                 ),
                 const SizedBox(height: 6),
-
+                TextFormField(
+                  controller: toughtController,
+                  maxLines: 1,
+                  onChanged: (value) {
+                    controller.existingTopicTaught.value =value;
+                  },
+                  decoration: InputDecoration(
+                    hintText: 'Enter topic taught',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return 'Topic taught is mandatory';
+                    }
+                    return null;
+                  },
+                ),
+                SizedBox(height: 12,),
+                const AppText(
+                  'Remarks *',
+                  fontWeight: FontWeight.w600,
+                ),
                 TextFormField(
                   controller: remarksController,
                   maxLines: 3,
                   onChanged: (value) {
-                    controller.existingFeedback.value =value;
+                    controller.existingFeedback.value = value;
                   },
                   decoration: InputDecoration(
                     hintText: 'Enter attendance remarks',

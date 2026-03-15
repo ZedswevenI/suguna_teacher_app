@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:suguna_teachers_app/core/routes/app_routes.dart';
 import 'package:suguna_teachers_app/core/routes/route_config.dart';
+import 'package:suguna_teachers_app/core/services/auth_service.dart';
 import 'package:suguna_teachers_app/core/theme/app_colors.dart';
 import 'package:suguna_teachers_app/core/widgets/app_text.dart';
 import 'package:suguna_teachers_app/modules/home/controllers/home_controller.dart';
@@ -11,6 +12,7 @@ class AppDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AuthService authService = AuthService();
     return Drawer(
       child: Column(
         children: [
@@ -32,7 +34,19 @@ class AppDrawer extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   AppText.headlineMedium(
-                    'Teacher App',
+                    authService.getUserData()?['name'],
+                    color: AppColors.textWhite,
+                  ),
+                  AppText.titleMedium(
+                    authService.getUserData()?['phone'],
+                    color: AppColors.textWhite,
+                  ),
+                  AppText.titleMedium(
+                    authService.getUserData()?['roleLabel'],
+                    color: AppColors.textWhite,
+                  ),
+                  AppText.titleMedium(
+                    authService.getUserData()?['centerName'] ?? '-',
                     color: AppColors.textWhite,
                   ),
                 ],
@@ -62,18 +76,18 @@ class AppDrawer extends StatelessWidget {
                 //   title: 'Batch Control',
                 //   route: AppRoutes.batchControl,
                 // ),
-                _buildMenuItem(
-                  context,
-                  icon: Icons.auto_graph,
-                  title: 'Performance Report',
-                  route: AppRoutes.studentPerformanceReport,
-                ),
-                _buildMenuItem(
-                  context,
-                  icon: Icons.auto_graph,
-                  title: 'Batch Performance Report',
-                  route: AppRoutes.batchPerformanceReport,
-                ),
+                // _buildMenuItem(
+                //   context,
+                //   icon: Icons.auto_graph,
+                //   title: 'Performance Report',
+                //   route: AppRoutes.studentPerformanceReport,
+                // ),
+                // _buildMenuItem(
+                //   context,
+                //   icon: Icons.auto_graph,
+                //   title: 'Batch Performance Report',
+                //   route: AppRoutes.batchPerformanceReport,
+                // ),
                 _buildMenuItem(
                   context,
                   icon: Icons.assignment,

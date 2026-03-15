@@ -1,7 +1,9 @@
 // views/tasks_card.dart
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:suguna_teachers_app/modules/components/app_snackbar.dart';
 import '../../../core/models/task_model.dart';
 import 'file_view_screen.dart';
 import 'status_chip.dart';
@@ -98,7 +100,7 @@ class TaskCard extends StatelessWidget {
             // PENDING → show "Start Task" button
             if (task.status == TaskStatus.pending) {
               return _ActionButton(
-                label: 'Start Task',
+                label: 'Mark in Progress',
                 color: Colors.blue,
                 isLoading: isTaskLoading,
                 onTap: () => controller.markInProgress(task.taskId),
@@ -229,13 +231,10 @@ class TaskCard extends StatelessWidget {
                           ? null
                           : () {
                         // Delay reason is required
-                        if (targetStatus == 'DELAYED' &&
+                        Navigator.pop(context);
+                        if (targetStatus == 'COMPLETED' &&
                             remarksController.text.trim().isEmpty) {
-                          Get.snackbar(
-                            'Required',
-                            'Please enter a reason for the delay',
-                            snackPosition: SnackPosition.BOTTOM,
-                          );
+                          AppSnackbar.show("Remarks is required",type: SnackType.error);
                           return;
                         }
                         controller.updateStatus(

@@ -5,6 +5,7 @@ import 'package:suguna_teachers_app/core/utils/responsive_helper.dart';
 import 'package:suguna_teachers_app/core/widgets/app_text.dart';
 import 'package:suguna_teachers_app/modules/attendance/controllers/attendance_controller.dart';
 
+import '../../../core/models/attandace_model.dart';
 import 'absenties_dialogue.dart';
 
 class AttendanceContent extends GetView<AttendanceController> {
@@ -203,7 +204,7 @@ class AttendanceContent extends GetView<AttendanceController> {
     });
   }
 
-  Widget _studentCard(StudentAttendanceItem item, int index) {
+  Widget _studentCard(StudentModel item, int index) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),

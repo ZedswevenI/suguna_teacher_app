@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:suguna_teachers_app/core/routes/app_routes.dart';
@@ -8,12 +9,13 @@ import 'package:suguna_teachers_app/modules/components/app_snackbar.dart';
 class LoginController extends GetxController {
   final AuthService _authService = AuthService();
 
-  final emailController = TextEditingController(text: 'admin@z7i.com');
-  final passwordController = TextEditingController(text: 'Welcome@123');
+  final emailController = TextEditingController(text: kDebugMode ? 'velliyangiri.n@z7i.com' : '');
+  final passwordController = TextEditingController(text:  kDebugMode ?  'Welcome@123' : '');
   final formKey = GlobalKey<FormState>();
 
   var isLoading = false.obs;
   var obscurePassword = true.obs;
+
 
   void togglePasswordVisibility() {
     obscurePassword.value = !obscurePassword.value;
@@ -32,9 +34,15 @@ class LoginController extends GetxController {
         password: passwordController.text,
       );
 
-      if (response['status'] == true) {
-        AppSnackbar.show(response['message'] ?? 'Login successful');
 
+      if (response['status'] == true) {
+        if(!kDebugMode) {
+          if(response['data']['roleLevel'] != 'L4') {
+            AppSnackbar.show('You are not authorized to login',type: SnackType.error);
+            return;
+          }
+        }
+        AppSnackbar.show(response['message'] ?? 'Login successful');
         // Navigate to home using GoRouter
         RouteConfig.router.go(AppRoutes.home);
       } else {

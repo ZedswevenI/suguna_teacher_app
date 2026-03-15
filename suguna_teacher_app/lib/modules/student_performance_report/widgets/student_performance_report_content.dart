@@ -12,6 +12,9 @@ class StudentPerformanceReportContent
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.loadStudentReports();
+    });
     return Obx(
           () => controller.isLoading.value
           ? const Center(child: CircularProgressIndicator())
@@ -166,7 +169,8 @@ class StudentPerformanceReportContent
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InkWell(
-                  onTap: () {
+                  onTap: () async {
+                    await controller.loadProfileData(item.enrolmentNumber);
                     context.push(AppRoutes.studentProfile);
                   },
                   child: Text(

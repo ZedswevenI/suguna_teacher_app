@@ -9,6 +9,9 @@ class MyLibraryView extends GetView<MyLibraryController> {
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.loadStudentsForSelectedBatches();
+    });
     return Scaffold(
       appBar: const AppAppBar(title: 'Upload reading material'),
       body: const MyLibraryContent(),

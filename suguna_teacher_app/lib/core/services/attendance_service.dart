@@ -105,11 +105,12 @@ class AttendanceService {
         'subjectId': subjectId,
         'topicTaught': topicTaught,
         'students': students,
+        'feedback' : feedback
       };
 
-      if (feedback != null && feedback.isNotEmpty) {
-        body['feedback'] = feedback;
-      }
+      // if (feedback != null && feedback.isNotEmpty) {
+      //   body['feedback'] = feedback;
+      // }
 
       final response = await _apiService.post(
         ApiConstants.markAttendance,
