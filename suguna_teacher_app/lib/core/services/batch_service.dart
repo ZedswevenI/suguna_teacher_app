@@ -1,6 +1,5 @@
 import 'package:suguna_teachers_app/core/constants/api_constants.dart';
 import 'package:suguna_teachers_app/core/services/api_service.dart';
-import '../../modules/enable_test_by_topics/controllers/enable_test_by_topics_controller.dart';
 
 class BatchService {
   final ApiService _apiService = ApiService();
@@ -19,6 +18,29 @@ class BatchService {
         ApiConstants.listBatches,
         body: {'entiId': entiId},
         queryParameters: {'list': list},
+      );
+
+      return response;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  /// Get staff maps (batches, subjects, classes assigned to a staff)
+  ///
+  /// [tenantId] - Tenant ID
+  /// [staffId] - Staff ID
+  Future<Map<String, dynamic>> getStaffMaps({
+    required String tenantId,
+    required String staffId,
+  }) async {
+    try {
+      final response = await _apiService.post(
+        ApiConstants.getStaffMaps,
+        body: {
+          'tenantId': tenantId,
+          'staffId': staffId,
+        },
       );
 
       return response;

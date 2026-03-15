@@ -39,8 +39,6 @@ class ApiConstants {
 
 
   //Task endPoints
-  static const String taskList = '/teacher/task/list?page=1&limit=100';
-
-
+  static const String getStaffMaps = '/teacher/getstaffmaps';
 
 }
