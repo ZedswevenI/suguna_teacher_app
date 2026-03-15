@@ -3,6 +3,7 @@ import 'package:suguna_teachers_app/core/routes/app_routes.dart';
 import 'package:suguna_teachers_app/core/routes/route_config.dart';
 import 'package:suguna_teachers_app/core/services/auth_service.dart';
 import 'package:suguna_teachers_app/core/services/batch_service.dart';
+import 'package:suguna_teachers_app/modules/assignment_control/controllers/assignment_control_controller.dart';
 
 import '../../../core/models/assignment_models.dart';
 import '../../components/app_snackbar.dart';
@@ -223,7 +224,22 @@ class BatchControlController extends GetxController {
         RouteConfig.router.push(AppRoutes.batchPerformanceReport);
         break;
       case 'Assignment Control':
-        RouteConfig.router.push(AppRoutes.assignmentControl);
+        // Prepare AssignmentControlController state
+        try {
+          final assignmentController = Get.find<AssignmentControlController>();
+          assignmentController.selectedClass.value = selectedClass.value;
+          assignmentController.selectedSubject.value = selectedSubject.value;
+          assignmentController.selectedBatch.value = selectedBatch.value;
+          assignmentController.batches.value = batches;
+          assignmentController.filteredBatch.value = filteredBatch;
+
+          // Navigate directly to topics and load them
+          RouteConfig.router.push(AppRoutes.assignmentTopics);
+          assignmentController.loadTopics();
+        } catch (e) {
+          // If not found, we might need to navigate to assignmentControl first or put the controller
+          RouteConfig.router.push(AppRoutes.assignmentControl);
+        }
         break;
       case 'Phase Plan':
         RouteConfig.router.push(AppRoutes.phasePlan);

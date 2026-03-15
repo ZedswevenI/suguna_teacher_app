@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:suguna_teachers_app/core/routes/app_routes.dart';
 import 'package:suguna_teachers_app/core/services/auth_service.dart';
 import 'package:suguna_teachers_app/main.dart';
+import 'package:suguna_teachers_app/modules/assignment_control/views/assignment_control_view.dart';
 import 'package:suguna_teachers_app/modules/assignment_control/views/assignment_topic_view.dart';
 import 'package:suguna_teachers_app/modules/chats/chat_conversation_ui.dart';
 import 'package:suguna_teachers_app/modules/home/bindings/home_binding.dart';
@@ -18,7 +19,6 @@ import 'package:suguna_teachers_app/modules/student_performance_report/views/stu
 import 'package:suguna_teachers_app/modules/batch_performance_report/bindings/batch_performance_report_binding.dart';
 import 'package:suguna_teachers_app/modules/batch_performance_report/views/batch_performance_report_view.dart';
 import 'package:suguna_teachers_app/modules/assignment_control/bindings/assignment_control_binding.dart';
-import 'package:suguna_teachers_app/modules/assignment_control/views/assignment_control_view.dart';
 import 'package:suguna_teachers_app/modules/topics_list/bindings/topics_list_binding.dart';
 import 'package:suguna_teachers_app/modules/topics_list/views/topics_list_view.dart';
 import 'package:suguna_teachers_app/modules/enable_test_by_topics/bindings/enable_test_by_topics_binding.dart';
