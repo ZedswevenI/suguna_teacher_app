@@ -1,21 +1,16 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:suguna_teachers_app/core/routes/app_routes.dart';
 import 'package:suguna_teachers_app/core/routes/route_config.dart';
 import 'package:suguna_teachers_app/core/services/auth_service.dart';
 import 'package:suguna_teachers_app/core/services/batch_service.dart';
-import 'package:suguna_teachers_app/core/services/subject_service.dart';
 import 'package:suguna_teachers_app/core/services/assignment_service.dart';
-import 'package:suguna_teachers_app/main.dart';
 
 import '../../../core/constants/api_constants.dart';
 import '../../../core/models/assignment_models.dart';
 import '../../components/app_snackbar.dart';
 import '../../components/confirmation_dialogue.dart';
-import '../views/assignment_topic_view.dart';
 
 class AssignmentControlController extends GetxController {
-  final SubjectService _subjectService = SubjectService();
   final BatchService _batchService = BatchService();
   final AssignmentService _assignmentService = AssignmentService();
   final AuthService _authService = AuthService();
@@ -58,85 +53,124 @@ class AssignmentControlController extends GetxController {
   }
 
   Future<void> loadData() async {
-    await Future.wait([loadSubjects(), loadBatches()]);
+    final tenantIdValue = tenantId;
+    final userData = _authService.getUserData();
+    final staffId = userData?['staffId'] as String?;
+
+    if (tenantIdValue == null || staffId == null) {
+      AppSnackbar.show('User data not found. Please login again.', type: SnackType.error);
+      return;
+    }
+
+    try {
+      isLoading.value = true;
+      isLoadingSubjects.value = true;
+      isLoadingBatches.value = true;
+
+      final response = await _batchService.getStaffMaps(
+        tenantId: tenantIdValue,
+        staffId: staffId,
+      );
+
+      if (response['status'] == true && response['data'] != null) {
+        final data = response['data'] as Map<String, dynamic>;
+
+        // Load Classes
+        if (data['classes'] != null) {
+          final List<dynamic> classList = data['classes'] as List<dynamic>;
+          classes.value = classList.map((e) => e['classNo'].toString()).toSet().toList();
+          classes.sort((a, b) => int.parse(a).compareTo(int.parse(b)));
+        }
+
+        // Load all batches assigned to teacher
+        if (data['batches'] != null) {
+          final List<dynamic> batchList = data['batches'] as List<dynamic>;
+          batches.value = batchList.map((json) {
+            return BatchModel(
+              id: json['batchId'] ?? '',
+              batchName: json['batchName'] ?? '',
+              batchCode: json['batchCode'] ?? '',
+              programId: json['programId'] ?? '',
+              classNo: json['classNo'] ?? 0,
+              batchId: json['batchId'] ?? '',
+              programName: json['programName'] ?? '',
+              centerName: json['centerName'] ?? '',
+              staffMap: (json['subjects'] as List<dynamic>? ?? []).map((s) => StaffMap(
+                subjectId: s['subjectId'],
+                subjectName: s['subjectName'],
+                staffId: staffId,
+              )).toList(),
+            );
+          }).toList();
+        }
+
+        // Load all subjects assigned to teacher
+        if (data['subjects'] != null) {
+          final List<dynamic> subjectList = data['subjects'] as List<dynamic>;
+          subjects.value = subjectList.map((json) => SubjectModel(
+            id: json['subjectId'] ?? '',
+            subjectCode: '',
+            subjectName: json['subjectName'] ?? '',
+            category: '',
+          )).toList();
+        }
+      }
+    } catch (e) {
+      AppSnackbar.show('Failed to load data: ${e.toString()}', type: SnackType.error);
+    } finally {
+      isLoading.value = false;
+      isLoadingSubjects.value = false;
+      isLoadingBatches.value = false;
+    }
   }
 
   void onClassSelected(String? value) {
     selectedClass.value = value;
-  }
+    selectedSubject.value = null;
+    selectedBatch.value = null;
+    filteredBatch.clear();
+    topics.clear();
 
-  Future<void> loadSubjects() async {
-    classes.value = ["6", "7", "8","9", "10", "11", "12", "13"];
+    if (value != null) {
+      final classInt = int.tryParse(value);
+      final subjectsInClass = <SubjectModel>[];
+      final seenSubjectIds = <String>{};
 
-    final entiId = tenantId;
-    if (entiId == null) {
-      Get.snackbar(
-        'Error',
-        'Tenant ID not found. Please login again.',
-        snackPosition: SnackPosition.BOTTOM,
-      );
-      return;
-    }
-
-    try {
-      isLoadingSubjects.value = true;
-      final response = await _subjectService.listSubjects(entiId: entiId);
-
-      if (response['status'] == true && response['data'] != null) {
-        final List<dynamic> data = response['data'] as List<dynamic>;
-        subjects.value = data
-            .map((json) => SubjectModel.fromJson(json as Map<String, dynamic>))
-            .toList();
+      for (var batch in batches) {
+        if (batch.classNo == classInt) {
+          for (var sm in batch.staffMap ?? []) {
+            if (sm.subjectId != null && !seenSubjectIds.contains(sm.subjectId)) {
+              seenSubjectIds.add(sm.subjectId!);
+              subjectsInClass.add(SubjectModel(
+                id: sm.subjectId!,
+                subjectCode: '',
+                subjectName: sm.subjectName ?? 'Unknown Subject',
+                category: '',
+              ));
+            }
+          }
+        }
       }
-    } catch (e) {
-      AppSnackbar.show( 'Failed to load subjects: ${e.toString()}', type: SnackType.error);
-    } finally {
-      isLoadingSubjects.value = false;
-    }
-  }
-
-  Future<void> loadBatches() async {
-    final entiId = tenantId;
-    if (entiId == null) {
-      Get.snackbar(
-        'Error',
-        'Tenant ID not found. Please login again.',
-        snackPosition: SnackPosition.BOTTOM,
-      );
-      return;
-    }
-
-    try {
-      isLoadingBatches.value = true;
-      final response = await _batchService.listBatches(entiId: entiId);
-
-      if (response['status'] == true && response['data'] != null) {
-        final List<dynamic> data = response['data'] as List<dynamic>;
-        batches.value = data
-            .map((json) => BatchModel.fromJson(json as Map<String, dynamic>))
-            .toList();
-      }
-    } catch (e) {
-      AppSnackbar.show( 'Failed to load batches: ${e.toString()}', type: SnackType.error);
-    } finally {
-      isLoadingBatches.value = false;
+      subjects.value = subjectsInClass;
+    } else {
+      loadData();
     }
   }
 
   void onSubjectSelected(SubjectModel? subject) {
     selectedSubject.value = subject;
-    if (subject != null) {
-      // Clear selected batch and topics when subject changes
-      selectedBatch.value = null;
-      topics.clear();
-      assignmentItems.clear();
+    selectedBatch.value = null;
+    topics.clear();
+
+    if (subject != null && selectedClass.value != null) {
+      final classInt = int.tryParse(selectedClass.value!);
       filteredBatch.value = batches.where((batch) {
-        return batch.classNo.toString() == selectedClass.value.toString();
+        final matchesClass = batch.classNo == classInt;
+        final matchesSubject = (batch.staffMap ?? []).any((sm) => sm.subjectId == subject.id);
+        return matchesClass && matchesSubject;
       }).toList();
     } else {
-      selectedBatch.value = null;
-      topics.clear();
-      assignmentItems.clear();
+      filteredBatch.clear();
     }
   }
 
@@ -344,8 +378,6 @@ class AssignmentControlController extends GetxController {
       return;
     }
 
-    final subject = selectedSubject.value!;
-    final batch = selectedBatch.value!;
 
     // Store the data to pass to the next page
     // Get.put({
