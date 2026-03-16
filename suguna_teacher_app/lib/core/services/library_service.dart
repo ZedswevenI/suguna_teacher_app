@@ -1,9 +1,13 @@
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:dio/dio.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:suguna_teachers_app/core/constants/app_constants.dart';
 import 'package:suguna_teachers_app/core/services/api_service.dart';
 import 'package:suguna_teachers_app/core/services/service_locator.dart';
 
 import '../models/attandace_model.dart';
+import '../models/library_material_model.dart';
 
 class LibraryService {
   final ApiService _api = ApiService();
@@ -72,6 +76,40 @@ class LibraryService {
         'status': status,
       },
     );
+  }
+
+  // ── Fetch library list ───────────────────────────────────────────────────
+  /// POST /institue/library/list?page=1&limit=10
+  Future<Map<String, dynamic>> fetchLibraryList({
+    required String tenantId,
+    int page = 1,
+    int limit = 10,
+  }) async {
+    return await _api.post(
+      '/institue/library/list',
+      queryParameters: {'page': page, 'limit': limit},
+      body: {'tenantId': tenantId},
+    );
+  }
+
+  // ── Download file as bytes ────────────────────────────────────────────────
+  /// POST /ims/download  body: { url }
+  /// Returns raw PDF bytes to render with flutter_pdfview
+  Future<Uint8List> downloadFileBytes({required String fileUrl}) async {
+    final token = GetStorage().read<String>('auth_token');
+    final dio = Dio();
+    final response = await dio.post(
+      '${AppConstants.baseUrl}/ims/download',
+      data: {'url': fileUrl},
+      options: Options(
+        responseType: ResponseType.bytes,
+        headers: {
+          'Content-Type': 'application/json',
+          'x-access-token': token ?? '',
+        },
+      ),
+    );
+    return Uint8List.fromList(response.data as List<int>);
   }
 
   // ── Fetch students by batchCode ──────────────────────────────────────────

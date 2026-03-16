@@ -10,6 +10,7 @@ import 'package:suguna_teachers_app/modules/components/app_snackbar.dart';
 import 'package:suguna_teachers_app/modules/batch_control/controllers/batch_control_controller.dart';
 import '../../../core/models/assignment_models.dart';
 import '../../../core/models/attandace_model.dart';
+import '../../../core/models/library_material_model.dart';
 import '../../../core/services/library_service.dart';
 
 class MyLibraryController extends GetxController {
@@ -53,6 +54,13 @@ class MyLibraryController extends GetxController {
   // ─── Batches (for multi-select) ───────────────────────────────────────────
   var availableBatches = <BatchModel>[].obs; // BatchModel from batchService
 
+  // ─── Library list ─────────────────────────────────────────────────────────
+  var libraryItems = <LibraryMaterialModel>[].obs;
+  var isLoadingList = false.obs;
+  var listPage = 1;
+  var listTotalPages = 1;
+  var hasMorePages = false.obs;
+
   // ─── Derived from BatchControlController ──────────────────────────────────
   String get tenantId => _authService.getUserData()?['tenantId'] ?? '';
 
@@ -70,8 +78,8 @@ class MyLibraryController extends GetxController {
   void onInit() {
     super.onInit();
     _prefillBatch();
-    // _loadBatches();
     loadStudentsForSelectedBatches();
+    fetchLibraryList();
   }
 
   @override
@@ -87,6 +95,44 @@ class MyLibraryController extends GetxController {
     fileNameController.dispose();
     topicController.dispose();
     super.onClose();
+  }
+
+  // ─── Library list ─────────────────────────────────────────────────────────
+  Future<void> fetchLibraryList({bool refresh = false}) async {
+    if (refresh) {
+      listPage = 1;
+      libraryItems.clear();
+    }
+    try {
+      isLoadingList.value = true;
+      final response = await _libraryService.fetchLibraryList(
+        tenantId: tenantId,
+        page: listPage,
+      );
+      if (response['status'] == true && response['data'] != null) {
+        final List<dynamic> data = response['data'] as List<dynamic>;
+        final items = data
+            .map((e) => LibraryMaterialModel.fromJson(e as Map<String, dynamic>))
+            .toList();
+        if (refresh) {
+          libraryItems.value = items;
+        } else {
+          libraryItems.addAll(items);
+        }
+        listTotalPages = response['pages'] ?? 1;
+        hasMorePages.value = listPage < listTotalPages;
+      }
+    } catch (e) {
+      AppSnackbar.show('Failed to load library: $e', type: SnackType.error);
+    } finally {
+      isLoadingList.value = false;
+    }
+  }
+
+  Future<void> loadNextPage() async {
+    if (!hasMorePages.value || isLoadingList.value) return;
+    listPage++;
+    await fetchLibraryList();
   }
 
   // ─── Pre-fill from current batch selection ────────────────────────────────
@@ -291,6 +337,7 @@ class MyLibraryController extends GetxController {
       );
 
       _resetForm();
+      fetchLibraryList(refresh: true);
       AppSnackbar.show(
         'Reading material uploaded successfully!',
         type: SnackType.success,

@@ -67,6 +67,9 @@ class HomeController extends GetxController {
     // Clear storage using AuthService
     await _authService.logout();
 
+    // Delete all GetX controller instances so fresh ones are created on next login
+    Get.deleteAll(force: true);
+
     // Navigate to login using GoRouter
     RouteConfig.router.go(AppRoutes.login);
 

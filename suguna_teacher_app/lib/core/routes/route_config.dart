@@ -1,3 +1,4 @@
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:suguna_teachers_app/core/routes/app_routes.dart';
 import 'package:suguna_teachers_app/core/services/auth_service.dart';
@@ -26,7 +27,10 @@ import 'package:suguna_teachers_app/modules/enable_test_by_topics/views/enable_t
 import 'package:suguna_teachers_app/modules/phase_plan/bindings/phase_plan_binding.dart';
 import 'package:suguna_teachers_app/modules/phase_plan/views/phase_plan_view.dart';
 import 'package:suguna_teachers_app/modules/my_library/bindings/my_library_binding.dart';
+import 'package:suguna_teachers_app/modules/my_library/controllers/my_library_controller.dart';
 import 'package:suguna_teachers_app/modules/my_library/views/my_library_view.dart';
+import 'package:suguna_teachers_app/modules/my_library/views/library_material_detail_view.dart';
+import 'package:suguna_teachers_app/core/models/library_material_model.dart';
 import 'package:suguna_teachers_app/modules/attendance/bindings/attendance_binding.dart';
 import 'package:suguna_teachers_app/modules/attendance/views/attendance_view.dart';
 import 'package:suguna_teachers_app/modules/login/bindings/login_binding.dart';
@@ -153,8 +157,17 @@ class RouteConfig {
         path: AppRoutes.myLibrary,
         name: 'myLibrary',
         builder: (context, state) {
+          Get.delete<MyLibraryController>(force: true);
           MyLibraryBinding().dependencies();
           return const MyLibraryView();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.libraryDetail,
+        name: 'libraryDetail',
+        builder: (context, state) {
+          final material = state.extra as LibraryMaterialModel;
+          return LibraryMaterialDetailView(material: material);
         },
       ),
       GoRoute(
