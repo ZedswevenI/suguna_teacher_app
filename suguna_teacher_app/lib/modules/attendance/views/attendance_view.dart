@@ -11,9 +11,6 @@ class AttendanceView extends GetView<AttendanceController> {
 
   @override
   Widget build(BuildContext context) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      controller.loadAttendance();
-    });
     return Scaffold(
       appBar: AppAppBar(
         title: 'Attendance',

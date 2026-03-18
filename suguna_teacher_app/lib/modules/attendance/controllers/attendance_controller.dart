@@ -5,7 +5,6 @@ import 'package:suguna_teachers_app/modules/components/app_snackbar.dart';
 import 'package:suguna_teachers_app/modules/timetable/controllers/timetable_controller.dart';
 
 import '../../../core/models/attandace_model.dart';
-import '../../../core/services/library_service.dart';
 
 
 class AttendanceController extends GetxController {
@@ -24,8 +23,6 @@ class AttendanceController extends GetxController {
   var timetableId = ''.obs;
   var subjectId = ''.obs;
   var facultyId = ''.obs;
-
-  final LibraryService _libraryService = LibraryService();
 
   // Student attendance data
   var studentAttendanceItems = <StudentModel>[].obs;
@@ -49,76 +46,82 @@ class AttendanceController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    _loadDataFromTimetable();
-
+    Future.microtask(() => _loadDataFromTimetable());
   }
 
   void _loadDataFromTimetable() {
-    // Get data passed from timetable page
-    try {
-      final data = Get.find<Map<String, dynamic>>(tag: 'attendanceData');
-      if (data.isNotEmpty) {
-        tenantId.value = data['tenantId'] as String? ?? tenantIdValue ?? '';
-        batchCode.value = data['batchCode'] as String? ?? '';
-        periodNo.value = data['periodNo'] as int? ?? 0;
-        timetableId.value = data['timetableId'] as String? ?? '';
-        subjectId.value = data['subjectId'] as String? ?? '';
-        facultyId.value = data['facultyId'] as String? ?? '';
-
-        final dateTimestamp = data['date'] as int? ?? DateTime.now().millisecondsSinceEpoch;
-        date.value = DateTime.fromMillisecondsSinceEpoch(dateTimestamp);
-
-        // Remove the temporary data
-        Get.delete<Map<String, dynamic>>(tag: 'attendanceData');
-        loadAttendance();
-        return;
-      }
-    } catch (e) {
-      // Data not found, use fallback
-      // This is expected if navigating directly to attendance page
+    if (!Get.isRegistered<Map<String, dynamic>>(tag: 'attendanceData')) {
+      tenantId.value = tenantIdValue ?? '';
+      return;
     }
-    
-    // Fallback: use auth service tenantId
-    tenantId.value = tenantIdValue ?? '';
+
+    final data = Get.find<Map<String, dynamic>>(tag: 'attendanceData');
+    tenantId.value = data['tenantId'] as String? ?? tenantIdValue ?? '';
+    batchCode.value = data['batchCode'] as String? ?? '';
+    periodNo.value = data['periodNo'] as int? ?? 0;
+    timetableId.value = data['timetableId'] as String? ?? '';
+    subjectId.value = data['subjectId'] as String? ?? '';
+    facultyId.value = data['facultyId'] as String? ?? '';
+
+    final dateTimestamp = data['date'] as int? ?? DateTime.now().millisecondsSinceEpoch;
+    date.value = DateTime.fromMillisecondsSinceEpoch(dateTimestamp);
+
+    // Remove the temporary data
+    Get.delete<Map<String, dynamic>>(tag: 'attendanceData');
+    loadAttendance();
   }
 
   Future<void> loadAttendance() async {
     try {
       isLoading.value = true;
 
+      final dateTimestamp = DateTime.utc(
+        date.value.year,
+        date.value.month,
+        date.value.day,
+        0, 0, 0,
+      ).millisecondsSinceEpoch;
 
-      final result =
-      await _libraryService.fetchStudents(batchCode: batchCode.value,tenantId: tenantId.value);
-
-
-      // Convert hardcoded data to StudentAttendanceItem objects
-      // final students = hardcodedData
-      //     .map((item) => StudentAttendanceItem.fromJson(item as Map<String, dynamic>))
-      //     .toList();
+      final response = await _attendanceService.getStudentListForAttendance(
+        tenantId: tenantId.value,
+        batchCode: batchCode.value,
+        date: dateTimestamp,
+        periodNo: periodNo.value,
+      );
 
       studentAttendanceItems.clear();
-      studentAttendanceItems.addAll(result);
 
+      if (response['status'] == true && response['data'] != null) {
+        final List<dynamic> dataList = response['data'] as List<dynamic>;
+        final students = dataList.map((item) {
+          final json = item as Map<String, dynamic>;
+          final status = (json['status'] as String?)?.toUpperCase() ?? '';
+          return StudentModel(
+            studentId: json['studentId'] ?? '',
+            admissionNo: json['admissionNo'] ?? '',
+            name: json['name'] ?? '',
+            batchCode: batchCode.value,
+            isPresent: status == 'PRESENT',
+          );
+        }).toList();
 
-      // Load students array with their default status values
-      // studentAttendanceItems.value = students;
-      
-      // Set default values for edit mode and existing data
-      isEditMode.value = false;
-      existingFeedback.value = '';
-      existingTopicTaught.value = '';
+        studentAttendanceItems.addAll(students);
+      }
+
+      isEditMode.value = response['isEditMode'] as bool? ?? false;
+      existingFeedback.value = response['existingFeedback'] as String? ?? '';
+      existingTopicTaught.value = response['existingTopicTaught'] as String? ?? '';
 
       updateCheckAllState();
       isLoading.value = false;
     } catch (e) {
       isLoading.value = false;
-      
-      // Clear the list on error
+
       studentAttendanceItems.clear();
       isEditMode.value = false;
       existingFeedback.value = '';
       existingTopicTaught.value = '';
-      
+
       AppSnackbar.show(
         'Failed to load attendance: ${e.toString()}',
         type: SnackType.error,
@@ -251,6 +254,10 @@ class AttendanceController extends GetxController {
           'Attendance submitted successfully',
           type: SnackType.success,
         );
+        // Refresh timetable so the schedule shows updated attendance status
+        if (Get.isRegistered<TimetableController>()) {
+          TimetableController.to.loadSchedule();
+        }
       } else {
         AppSnackbar.show(
           response['message'] ?? 'Failed to submit attendance',

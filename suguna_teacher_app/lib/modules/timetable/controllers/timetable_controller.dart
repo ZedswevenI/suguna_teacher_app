@@ -102,6 +102,35 @@ class TimetableController extends GetxController {
 }
 
 /// ---------------- MODEL ----------------
+class ScheduleAttendance {
+  final bool isMarked;
+  final String? attendanceId;
+  final int? totalCount;
+  final int? presentCount;
+  final int? absentCount;
+  final int? lateCount;
+
+  ScheduleAttendance({
+    required this.isMarked,
+    this.attendanceId,
+    this.totalCount,
+    this.presentCount,
+    this.absentCount,
+    this.lateCount,
+  });
+
+  factory ScheduleAttendance.fromJson(Map<String, dynamic> json) {
+    return ScheduleAttendance(
+      isMarked: json['isMarked'] ?? false,
+      attendanceId: json['attendanceId'],
+      totalCount: json['totalCount'],
+      presentCount: json['presentCount'],
+      absentCount: json['absentCount'],
+      lateCount: json['lateCount'],
+    );
+  }
+}
+
 class ScheduleModel {
   final String batchCode;
   final String timetableId;
@@ -121,6 +150,7 @@ class ScheduleModel {
   final String? replacementSubjectId;
   final String? notes;
   final String id;
+  final ScheduleAttendance attendance;
 
   ScheduleModel({
     required this.batchCode,
@@ -141,6 +171,7 @@ class ScheduleModel {
     this.replacementSubjectId,
     this.notes,
     required this.id,
+    required this.attendance,
   });
 
   factory ScheduleModel.fromJson(Map<String, dynamic> json) {
@@ -163,6 +194,9 @@ class ScheduleModel {
       replacementSubjectId: json['replacementSubjectId'],
       notes: json['notes'],
       id: json['_id'] ?? '',
+      attendance: ScheduleAttendance.fromJson(
+        json['attendance'] as Map<String, dynamic>? ?? {'isMarked': false},
+      ),
     );
   }
 

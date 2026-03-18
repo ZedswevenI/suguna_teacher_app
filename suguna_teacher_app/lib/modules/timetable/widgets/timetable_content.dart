@@ -100,7 +100,7 @@ class TimetableContent extends GetView<TimetableController> {
   /// ---------------- BATCH LIST ----------------
   Widget _buildBatchList() {
     return Obx(
-      () {
+          () {
         if (controller.schedules.isEmpty && !controller.isLoading.value) {
           return Center(
             child: Padding(
@@ -162,15 +162,59 @@ class TimetableContent extends GetView<TimetableController> {
             _infoRow(Icons.book, 'Subject', schedule.description),
           ],
           const SizedBox(height: 20),
+          // ── Attendance summary when already marked ──
+          if (schedule.attendance.isMarked) ...[
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: Colors.green.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.green.withValues(alpha: 0.2)),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.check_circle, color: Colors.green, size: 18),
+                  const SizedBox(width: 8),
+                  const Text(
+                    'Attendance Marked',
+                    style: TextStyle(
+                      color: Colors.green,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13,
+                    ),
+                  ),
+                  const Spacer(),
+                  if (schedule.attendance.presentCount != null)
+                    Text(
+                      'P: ${schedule.attendance.presentCount}  A: ${schedule.attendance.absentCount ?? 0}',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
           const Divider(),
           const SizedBox(height: 12),
           SizedBox(
             width: double.infinity,
             child: ElevatedButton.icon(
-              icon: const Icon(Icons.fact_check, color: Colors.white),
-              label: const Text('Mark Attendance', style: TextStyle(color: Colors.white)),
+              icon: Icon(
+                schedule.attendance.isMarked ? Icons.visibility : Icons.fact_check,
+                color: Colors.white,
+              ),
+              label: Text(
+                schedule.attendance.isMarked ? 'View Attendance' : 'Mark Attendance',
+                style: const TextStyle(color: Colors.white),
+              ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
+                backgroundColor: schedule.attendance.isMarked
+                    ? Colors.green
+                    : AppColors.primary,
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
@@ -180,7 +224,7 @@ class TimetableContent extends GetView<TimetableController> {
                 /// Pass schedule data to attendance page
                 final selectedDate = controller.selectedDate.value;
                 final dateTimestamp = selectedDate.millisecondsSinceEpoch;
-                
+
                 // Store data using Get.put with tag for attendance page
                 final attendanceData = <String, dynamic>{
                   'tenantId': controller.tenantId ?? '',
@@ -191,9 +235,9 @@ class TimetableContent extends GetView<TimetableController> {
                   'subjectId': schedule.subjectId,
                   'facultyId': schedule.facultyId,
                 };
-                
+
                 Get.put<Map<String, dynamic>>(attendanceData, tag: 'attendanceData');
-                
+
                 RouteConfig.router.push(
                   AppRoutes.attendance,
                 );
@@ -229,6 +273,4 @@ class TimetableContent extends GetView<TimetableController> {
       ),
     );
   }
-
 }
-

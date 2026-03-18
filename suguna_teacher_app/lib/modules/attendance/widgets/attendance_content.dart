@@ -23,12 +23,16 @@ class AttendanceContent extends GetView<AttendanceController> {
             _buildHeaderCard(context),
             _buildSearchBar(context),
             const SizedBox(height: 20),
-            _buildCheckAllCard(context),
-            const SizedBox(height: 8),
+            if (!controller.isEditMode.value) ...[
+              _buildCheckAllCard(context),
+              const SizedBox(height: 8),
+            ],
             Expanded(child: _buildStudentsList(context)),
           ],
         ),
-        bottomNavigationBar: _buildSubmitBar(context),
+        bottomNavigationBar: controller.isEditMode.value
+            ? null
+            : _buildSubmitBar(context),
       ),
     );
   }
@@ -220,11 +224,14 @@ class AttendanceContent extends GetView<AttendanceController> {
       ),
       child: Row(
         children: [
-          Checkbox(
-            value: item.isPresent,
-            activeColor: AppColors.primary,
-            onChanged: (_) => controller.toggleStudentAttendance(index),
-          ),
+          if (!controller.isEditMode.value)
+            Checkbox(
+              value: item.isPresent,
+              activeColor: AppColors.primary,
+              onChanged: (_) => controller.toggleStudentAttendance(index),
+            ),
+          if (controller.isEditMode.value)
+            const SizedBox(width: 8),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

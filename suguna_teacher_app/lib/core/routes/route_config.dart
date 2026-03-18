@@ -34,6 +34,7 @@ import 'package:suguna_teachers_app/modules/my_library/views/my_library_view.dar
 import 'package:suguna_teachers_app/modules/my_library/views/library_material_detail_view.dart';
 import 'package:suguna_teachers_app/core/models/library_material_model.dart';
 import 'package:suguna_teachers_app/modules/attendance/bindings/attendance_binding.dart';
+import 'package:suguna_teachers_app/modules/attendance/controllers/attendance_controller.dart';
 import 'package:suguna_teachers_app/modules/attendance/views/attendance_view.dart';
 import 'package:suguna_teachers_app/modules/login/bindings/login_binding.dart';
 import 'package:suguna_teachers_app/modules/login/views/login_view.dart';
@@ -176,6 +177,7 @@ class RouteConfig {
         path: AppRoutes.attendance,
         name: 'attendance',
         builder: (context, state) {
+          Get.delete<AttendanceController>(force: true);
           AttendanceBinding().dependencies();
           return const AttendanceView();
         },
