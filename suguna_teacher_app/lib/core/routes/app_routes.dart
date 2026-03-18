@@ -16,6 +16,7 @@ class AppRoutes {
   static const String attendance = '/attendance';
   static const String studentProfile = '/student_profile';
   static const String tasksList = '/task_list';
+  static const String taskDetail = '/task_list/detail';
   static const String chats = '/chat_list';
   static const String chatView = '/chat_view';
 }

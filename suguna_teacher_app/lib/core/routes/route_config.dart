@@ -8,7 +8,9 @@ import 'package:suguna_teachers_app/modules/assignment_control/views/assignment_
 import 'package:suguna_teachers_app/modules/chats/chat_conversation_ui.dart';
 import 'package:suguna_teachers_app/modules/home/bindings/home_binding.dart';
 import 'package:suguna_teachers_app/modules/home/views/home_view.dart';
+import 'package:suguna_teachers_app/core/models/task_model.dart';
 import 'package:suguna_teachers_app/modules/my_tasks/tasks_list_screen.dart';
+import 'package:suguna_teachers_app/modules/my_tasks/views/task_detail_view.dart';
 import 'package:suguna_teachers_app/modules/student_profile/bindings/student_profile_binding.dart';
 import 'package:suguna_teachers_app/modules/student_profile/views/student_profile_view.dart';
 import 'package:suguna_teachers_app/modules/timetable/bindings/timetable_binding.dart';
@@ -191,6 +193,14 @@ class RouteConfig {
         name: 'taskList',
         builder: (context, state) {
           return const TasksListScreen();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.taskDetail,
+        name: 'taskDetail',
+        builder: (context, state) {
+          final task = state.extra as Task;
+          return TaskDetailView(task: task);
         },
       ),
       GoRoute(

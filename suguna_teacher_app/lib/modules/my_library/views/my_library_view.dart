@@ -35,15 +35,16 @@ class MyLibraryView extends GetView<MyLibraryController> {
             indicatorColor: AppColors.textWhite,
             indicatorWeight: 3,
             tabs: [
-              Tab(text: 'Materials'),
               Tab(text: 'Upload'),
+              Tab(text: 'Materials'),
             ],
           ),
         ),
         body:  TabBarView(
           children: [
-            LibraryListContent(),
             MyLibraryContent(),
+            LibraryListContent(),
+
           ],
         ),
       ),

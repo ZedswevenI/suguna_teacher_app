@@ -9,7 +9,7 @@ import 'package:suguna_teachers_app/modules/components/app_snackbar.dart';
 class LoginController extends GetxController {
   final AuthService _authService = AuthService();
 
-  final emailController = TextEditingController(text: kDebugMode ? 'velliyangiri.n@z7i.com' : '');
+  final emailController = TextEditingController(text: kDebugMode ? 'velliyangiri.n@z7i.in' : '');
   final passwordController = TextEditingController(text:  kDebugMode ?  'Welcome@123' : '');
   final formKey = GlobalKey<FormState>();
 

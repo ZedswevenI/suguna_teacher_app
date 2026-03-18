@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:suguna_teachers_app/modules/components/app_snackbar.dart';
 import '../../../core/models/task_model.dart';
+import '../../../core/routes/app_routes.dart';
 import 'file_view_screen.dart';
 import 'status_chip.dart';
 import 'package:get/get.dart';
@@ -18,7 +19,9 @@ class TaskCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.find<TasksController>();
 
-    return Container(
+    return GestureDetector(
+      onTap: () => context.push(AppRoutes.taskDetail, extra: task),
+      child: Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -148,6 +151,7 @@ class TaskCard extends StatelessWidget {
           }),
         ],
       ),
+    ),
     );
   }
 

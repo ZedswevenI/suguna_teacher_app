@@ -25,6 +25,7 @@ class Task {
   final DateTime createdAt;
   final TaskStatus status;
   final String? remarks;
+  final String? staffName;
   final List<TaskAttachment> attachments;
 
   Task({
@@ -36,10 +37,15 @@ class Task {
     required this.createdAt,
     required this.status,
     this.remarks,
+    this.staffName,
     required this.attachments,
   });
 
   factory Task.fromJson(Map<String, dynamic> json) {
+    String? staffName;
+    if (json['staffId'] is Map<String, dynamic>) {
+      staffName = json['staffId']['staffName'];
+    }
     return Task(
       id: json['_id'] ?? '',
       taskId: json['taskId'] ?? '',
@@ -49,6 +55,7 @@ class Task {
       createdAt: DateTime.parse(json['createdAt']),
       status: _parseStatus(json['status']),
       remarks: json['remarks'],
+      staffName: staffName,
       attachments: (json['attachmentUrl'] as List<dynamic>? ?? [])
           .map((e) => TaskAttachment.fromJson(e))
           .toList(),
