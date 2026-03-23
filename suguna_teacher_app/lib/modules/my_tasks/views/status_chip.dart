@@ -22,7 +22,7 @@ class StatusChip extends StatelessWidget {
         break;
       default:
         color = Colors.orange;
-        text = "Pending";
+        text = "IN PROGRESS";
     }
 
     return Container(

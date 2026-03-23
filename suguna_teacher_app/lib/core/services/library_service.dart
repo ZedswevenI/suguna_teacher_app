@@ -78,6 +78,63 @@ class LibraryService {
     );
   }
 
+  // ── Edit library entry ──────────────────────────────────────────────────
+  /// POST /institue/library/edit
+  Future<Map<String, dynamic>> editLibraryEntry({
+    required String tenantId,
+    required String materialId,
+    required String title,
+    required String description,
+    required int classNo,
+    required String subjectId,
+    required String topicId,
+    required List<String> batchIds,
+    required List<String> studentIds,
+    required int availableFrom,
+    required int availableUntil,
+    required List<Map<String, String>> attachmentUrl,
+    String status = 'Active',
+  }) async {
+    return await _api.post(
+      'institue/library/edit',
+      body: {
+        'tenantId': tenantId,
+        'materialId': materialId,
+        'title': title,
+        'description': description,
+        'classNo': classNo,
+        'subjectId': subjectId,
+        'topicId': topicId,
+        'batchIds': batchIds,
+        'studentIds': studentIds,
+        'availableFrom': availableFrom,
+        'availableUntil': availableUntil,
+        'attachmentUrl': attachmentUrl,
+        'status': status,
+      },
+    );
+  }
+
+  // ── View single library material ────────────────────────────────────────
+  /// POST /institue/library/view
+  Future<LibraryMaterialModel> viewLibraryMaterial({
+    required String tenantId,
+    required String materialId,
+  }) async {
+    final response = await _api.post(
+      'institue/library/view',
+      body: {
+        'tenantId': tenantId,
+        'materialId': materialId,
+      },
+    );
+    if (response['status'] == true && response['data'] != null) {
+      return LibraryMaterialModel.fromJson(
+          response['data'] as Map<String, dynamic>);
+    }
+    throw Exception(response['message'] ?? 'Failed to fetch material');
+  }
+
   // ── Fetch library list ───────────────────────────────────────────────────
   /// POST /institue/library/list?page=1&limit=10
   Future<Map<String, dynamic>> fetchLibraryList({
@@ -95,12 +152,16 @@ class LibraryService {
   // ── Download file as bytes ────────────────────────────────────────────────
   /// POST /ims/download  body: { url }
   /// Returns raw PDF bytes to render with flutter_pdfview
-  Future<Uint8List> downloadFileBytes({required String fileUrl}) async {
+  Future<Uint8List> downloadFileBytes({
+    required String fileUrl,
+    CancelToken? cancelToken,
+  }) async {
     final token = GetStorage().read<String>('auth_token');
     final dio = Dio();
     final response = await dio.post(
       '${AppConstants.baseUrl}/ims/download',
       data: {'url': fileUrl},
+      cancelToken: cancelToken,
       options: Options(
         responseType: ResponseType.bytes,
         headers: {
@@ -122,15 +183,15 @@ class LibraryService {
     int limit = 150,
   }) async {
     final response = await _api.post(
-      '/student/list',
-      queryParameters: {
-        'page': page,
-        'limit': limit,
-        'batchCode': batchCode,
-      },
-      body: {
-        "tenantId": tenantId
-      }
+        '/student/list',
+        queryParameters: {
+          'page': page,
+          'limit': limit,
+          'batchCode': batchCode,
+        },
+        body: {
+          "tenantId": tenantId
+        }
     );
 
     final List<dynamic> data = response['data'] ?? [];

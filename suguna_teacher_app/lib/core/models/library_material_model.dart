@@ -9,6 +9,8 @@ class LibraryMaterialModel {
   final String subjectName;
   final String subjectCode;
   final List<String> batchIds;
+  final List<String> studentIds;
+  final String topicId;
   final int availableFrom;
   final int availableUntil;
   final String status;
@@ -25,6 +27,8 @@ class LibraryMaterialModel {
     required this.subjectName,
     required this.subjectCode,
     required this.batchIds,
+    required this.studentIds,
+    this.topicId = '',
     required this.availableFrom,
     required this.availableUntil,
     required this.status,
@@ -60,6 +64,8 @@ class LibraryMaterialModel {
       subjectName: subjectName,
       subjectCode: subjectCode,
       batchIds: List<String>.from(json['batchIds'] ?? []),
+      studentIds: List<String>.from(json['studentIds'] ?? []),
+      topicId: json['topicId'] ?? '',
       availableFrom: json['availableFrom'] ?? 0,
       availableUntil: json['availableUntil'] ?? 0,
       status: json['status'] ?? '',

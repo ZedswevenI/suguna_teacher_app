@@ -33,6 +33,43 @@ class BatchControlContent extends GetView<BatchControlController> {
   }
 
   Widget _buildForm(BuildContext context) {
+    return Obx(() {
+      if (!controller.isLoading.value && controller.batches.isEmpty) {
+        return Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 80),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.info_outline,
+                  size: 64,
+                  color: AppColors.textSecondary.withValues(alpha: 0.5),
+                ),
+                const SizedBox(height: 16),
+                const AppText(
+                  'No batches are assigned to you',
+                  fontWeight: FontWeight.w600,
+                  fontSize: 16,
+                  color: AppColors.textPrimary,
+                ),
+                const SizedBox(height: 8),
+                const AppText(
+                  'Please contact Admin/AO',
+                  style: AppTextStyle.bodyMedium,
+                  color: AppColors.textSecondary,
+                ),
+              ],
+            ),
+          ),
+        );
+      }
+
+      return _buildFormContent(context);
+    });
+  }
+
+  Widget _buildFormContent(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:suguna_teachers_app/core/theme/app_colors.dart';
+import 'package:suguna_teachers_app/core/widgets/app_text.dart';
 import 'package:suguna_teachers_app/modules/timetable/controllers/timetable_controller.dart';
 
 import '../../../core/routes/app_routes.dart';
@@ -11,10 +12,46 @@ class TimetableContent extends GetView<TimetableController> {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(
-          () => controller.isLoading.value
-          ? const Center(child: CircularProgressIndicator())
-          : Scaffold(
+    return Obx(() {
+      if (controller.isLoading.value) {
+        return const Center(child: CircularProgressIndicator());
+      }
+
+      if (!controller.hasBatches.value) {
+        return Scaffold(
+          backgroundColor: AppColors.background,
+          body: Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 80),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.info_outline,
+                    size: 64,
+                    color: AppColors.textSecondary.withValues(alpha: 0.5),
+                  ),
+                  const SizedBox(height: 16),
+                  const AppText(
+                    'No batches are assigned to you',
+                    fontWeight: FontWeight.w600,
+                    fontSize: 16,
+                    color: AppColors.textPrimary,
+                  ),
+                  const SizedBox(height: 8),
+                  const AppText(
+                    'Please contact Admin/AO',
+                    style: AppTextStyle.bodyMedium,
+                    color: AppColors.textSecondary,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      }
+
+      return Scaffold(
         backgroundColor: AppColors.background,
         body: Column(
           children: [
@@ -24,8 +61,8 @@ class TimetableContent extends GetView<TimetableController> {
             Expanded(child: _buildBatchList()),
           ],
         ),
-      ),
-    );
+      );
+    });
   }
 
   /// ---------------- DATE SELECTOR ----------------

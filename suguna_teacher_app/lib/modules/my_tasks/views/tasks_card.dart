@@ -1,12 +1,15 @@
 // views/tasks_card.dart
 
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
+import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:suguna_teachers_app/core/theme/app_colors.dart';
+import 'package:suguna_teachers_app/core/widgets/download_dialog.dart';
 import 'package:suguna_teachers_app/modules/components/app_snackbar.dart';
 import '../../../core/models/task_model.dart';
 import '../../../core/routes/app_routes.dart';
-import 'file_view_screen.dart';
 import 'status_chip.dart';
 import 'package:get/get.dart';
 import '../tasks_controller.dart';
@@ -369,38 +372,47 @@ class _ActionButton extends StatelessWidget {
   }
 }
 
-// ── Attachment chip (unchanged from before) ───────────────────────────────────
+// ── Attachment chip with download dialog ──────────────────────────────────────
 class _AttachmentChip extends StatelessWidget {
   final TaskAttachment attachment;
   const _AttachmentChip({required this.attachment});
 
   bool get isPdf => attachment.url.toLowerCase().endsWith('.pdf');
-  bool get isImage =>
-      ['.jpg', '.jpeg', '.png', '.webp']
-          .any((ext) => attachment.url.toLowerCase().endsWith(ext));
 
   String get fileName {
     final segments = Uri.tryParse(attachment.url)?.pathSegments ?? [];
     return segments.isNotEmpty ? segments.last : 'File';
   }
 
+  Future<void> _openFile(BuildContext context) async {
+    try {
+      final bytes = await showDownloadDialog(
+        context: context,
+        fileUrl: attachment.url,
+        fileName: fileName,
+      );
+      if (bytes == null || !context.mounted) return;
+
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => _TaskPdfViewerScreen(
+            title: fileName,
+            pdfBytes: bytes,
+          ),
+        ),
+      );
+    } catch (e) {
+      if (!context.mounted) return;
+      AppSnackbar.show('Download failed: $e', type: SnackType.error);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () async {
-        TasksController controller = Get.find<TasksController>();
-      String url = await controller.getUrl( attachment.url);
-    Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) =>
-                FileViewerScreen(url: url, isPdf: isPdf),
-          ),
-        );
-      },
+      onTap: () => _openFile(context),
       child: Container(
-        padding:
-        const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
           color: const Color(0xFFF0F4FF),
           borderRadius: BorderRadius.circular(8),
@@ -410,11 +422,7 @@ class _AttachmentChip extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              isPdf
-                  ? Icons.picture_as_pdf
-                  : isImage
-                  ? Icons.image
-                  : Icons.attach_file,
+              isPdf ? Icons.picture_as_pdf : Icons.attach_file,
               size: 16,
               color: isPdf ? Colors.red : Colors.blue,
             ),
@@ -423,13 +431,87 @@ class _AttachmentChip extends StatelessWidget {
               constraints: const BoxConstraints(maxWidth: 140),
               child: Text(
                 fileName,
-                style:
-                const TextStyle(fontSize: 12, color: Colors.blue),
+                style: const TextStyle(fontSize: 12, color: Colors.blue),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+// ── PDF Viewer for task list attachments ─────────────────────────────────────
+class _TaskPdfViewerScreen extends StatefulWidget {
+  final String title;
+  final Uint8List pdfBytes;
+
+  const _TaskPdfViewerScreen({required this.title, required this.pdfBytes});
+
+  @override
+  State<_TaskPdfViewerScreen> createState() => _TaskPdfViewerScreenState();
+}
+
+class _TaskPdfViewerScreenState extends State<_TaskPdfViewerScreen> {
+  int _totalPages = 0;
+  int _currentPage = 0;
+  bool _isReady = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          widget.title,
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            color: AppColors.textWhite,
+          ),
+          overflow: TextOverflow.ellipsis,
+        ),
+        backgroundColor: AppColors.primary,
+        foregroundColor: AppColors.textWhite,
+        actions: [
+          if (_isReady)
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: Center(
+                child: Text(
+                  '${_currentPage + 1} / $_totalPages',
+                  style: const TextStyle(
+                    color: AppColors.textWhite,
+                    fontSize: 13,
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+      body: Stack(
+        children: [
+          PDFView(
+            pdfData: widget.pdfBytes,
+            enableSwipe: true,
+            swipeHorizontal: false,
+            autoSpacing: true,
+            pageFling: true,
+            onRender: (pages) {
+              setState(() {
+                _totalPages = pages ?? 0;
+                _isReady = true;
+              });
+            },
+            onPageChanged: (page, total) {
+              setState(() {
+                _currentPage = page ?? 0;
+              });
+            },
+          ),
+          if (!_isReady)
+            const Center(child: CircularProgressIndicator()),
+        ],
       ),
     );
   }

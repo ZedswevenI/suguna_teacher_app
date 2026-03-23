@@ -8,8 +8,36 @@ import 'package:suguna_teachers_app/modules/my_library/controllers/my_library_co
 import '../../../core/models/library_material_model.dart';
 import 'package:go_router/go_router.dart';
 
-class LibraryListContent extends GetView<MyLibraryController> {
+class LibraryListContent extends StatefulWidget {
   const LibraryListContent({super.key});
+
+  @override
+  State<LibraryListContent> createState() => _LibraryListContentState();
+}
+
+class _LibraryListContentState extends State<LibraryListContent> {
+  final ScrollController _scrollController = ScrollController();
+  late MyLibraryController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = Get.find<MyLibraryController>();
+    _scrollController.addListener(_onScroll);
+  }
+
+  void _onScroll() {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - 200) {
+      controller.loadNextPage();
+    }
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,12 +67,16 @@ class LibraryListContent extends GetView<MyLibraryController> {
       return RefreshIndicator(
         onRefresh: () => controller.fetchLibraryList(refresh: true),
         child: ListView.builder(
+          controller: _scrollController,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-          itemCount:
-              controller.libraryItems.length + (controller.hasMorePages.value ? 1 : 0),
+          itemCount: controller.libraryItems.length +
+              (controller.isLoadingList.value ? 1 : 0),
           itemBuilder: (context, index) {
-            if (index == controller.libraryItems.length) {
-              return _loadMoreButton();
+            if (index >= controller.libraryItems.length) {
+              return const Padding(
+                padding: EdgeInsets.all(16),
+                child: Center(child: CircularProgressIndicator()),
+              );
             }
             return _materialCard(context, controller.libraryItems[index]);
           },
@@ -176,24 +208,6 @@ class LibraryListContent extends GetView<MyLibraryController> {
           AppText(label,
               style: AppTextStyle.bodySmall, color: AppColors.primary),
         ],
-      ),
-    );
-  }
-
-  Widget _loadMoreButton() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16),
-      child: Center(
-        child: Obx(() => controller.isLoadingList.value
-            ? const CircularProgressIndicator()
-            : TextButton(
-                onPressed: controller.loadNextPage,
-                child: const AppText(
-                  'Load more',
-                  style: AppTextStyle.bodyMedium,
-                  color: AppColors.primary,
-                ),
-              )),
       ),
     );
   }

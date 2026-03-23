@@ -1,13 +1,16 @@
 import 'package:get/get.dart';
 import 'package:suguna_teachers_app/core/services/attendance_service.dart';
 import 'package:suguna_teachers_app/core/services/auth_service.dart';
+import 'package:suguna_teachers_app/core/services/batch_service.dart';
 import 'package:suguna_teachers_app/modules/components/app_snackbar.dart';
 
 class TimetableController extends GetxController {
   final AttendanceService _attendanceService = AttendanceService();
   final AuthService _authService = AuthService();
+  final BatchService _batchService = BatchService();
 
   RxBool isLoading = false.obs;
+  RxBool hasBatches = true.obs;
   Rx<DateTime> selectedDate = DateTime.now().obs;
   RxList<ScheduleModel> schedules = <ScheduleModel>[].obs;
 
@@ -33,13 +36,39 @@ class TimetableController extends GetxController {
   void onInit() {
     super.onInit();
     generateWeekDates();
-    // Load schedule for the initial selectedDate.value date
-    tenantId =  _authService.getUserData()?['tenantId'] as String?;
-    facultyId =  _authService.getUserData()?['staffId'] ?? '' ;
+    tenantId = _authService.getUserData()?['tenantId'] as String?;
+    facultyId = _authService.getUserData()?['staffId'] ?? '';
 
-    loadSchedule();
-    // Listen to date changes and reload schedule
-    ever(selectedDate , (_) => loadSchedule());
+    _checkBatchesAndLoad();
+    ever(selectedDate, (_) => loadSchedule());
+  }
+
+  Future<void> _checkBatchesAndLoad() async {
+    try {
+      isLoading.value = true;
+      final staffId = _authService.getUserData()?['staffId'] as String?;
+      if (tenantId != null && staffId != null) {
+        final response = await _batchService.getStaffMaps(
+          tenantId: tenantId!,
+          staffId: staffId,
+        );
+        if (response['status'] == true && response['data'] != null) {
+          final data = response['data'] as Map<String, dynamic>;
+          final batches = data['batches'] as List<dynamic>? ?? [];
+          hasBatches.value = batches.isNotEmpty;
+        } else {
+          hasBatches.value = false;
+        }
+      }
+    } catch (_) {
+      hasBatches.value = false;
+    } finally {
+      isLoading.value = false;
+    }
+
+    if (hasBatches.value) {
+      loadSchedule();
+    }
   }
 
 
