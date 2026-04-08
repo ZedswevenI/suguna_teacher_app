@@ -185,7 +185,7 @@ class BatchControlContent extends GetView<BatchControlController> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         AppText(
-                          batch.batchCode,
+                          batch.batchName.isNotEmpty ? '${batch.batchName} (${batch.batchCode})' : batch.batchCode,
                           fontWeight: FontWeight.w600,
                           fontSize: 16,
                         ),

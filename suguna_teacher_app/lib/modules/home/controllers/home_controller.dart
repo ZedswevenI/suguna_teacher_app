@@ -65,6 +65,9 @@ class HomeController extends GetxController {
 
   void logout() async {
     // Clear storage using AuthService
+
+
+
     await _authService.logout();
 
     // Delete all GetX controller instances so fresh ones are created on next login

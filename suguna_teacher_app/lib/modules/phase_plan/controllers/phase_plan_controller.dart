@@ -186,7 +186,7 @@ class PhasePlanController extends GetxController {
     final List<PhasePlanItem> items = [];
 
     for (final phaseData in data) {
-      final int phase = phaseData['sortOrder'] ?? 1;
+      final int phase = int.tryParse('${phaseData['phaseName']}') ?? (phaseData['sortOrder'] ?? 1);
       final List<dynamic> topics = phaseData['topics'] ?? [];
 
       for (final topic in topics) {

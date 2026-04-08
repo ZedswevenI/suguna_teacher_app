@@ -1,10 +1,14 @@
 import 'package:dio/dio.dart';
+import 'package:get/get.dart' hide Response, FormData;
 import 'package:get_storage/get_storage.dart';
 import 'package:suguna_teachers_app/core/constants/app_constants.dart';
+import 'package:suguna_teachers_app/core/routes/app_routes.dart';
+import 'package:suguna_teachers_app/core/routes/route_config.dart';
 
 class ApiService {
   late Dio _dio;
   final GetStorage _storage = GetStorage();
+  bool _isRefreshing = false;
 
   ApiService() {
     _dio = Dio(
@@ -23,15 +27,45 @@ class ApiService {
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) {
-          // Don't add auth token for login endpoint
-          final isLoginEndpoint = options.path.contains('/ims/user/login');
-          if (!isLoginEndpoint) {
+          // Don't add auth token for login or refresh endpoints
+          final isAuthEndpoint = options.path.contains('/ims/user/login');
+              // || options.path.contains('/ims/user/auth/refresh');
+          if (!isAuthEndpoint) {
             final token = _storage.read<String>('auth_token');
             if (token != null) {
               options.headers['x-access-token'] = token;
             }
           }
           handler.next(options);
+        },
+        onError: (error, handler) async {
+          // Handle 401 — attempt token refresh
+          if (error.response?.statusCode == 401 && !_isRefreshing) {
+            final isAuthEndpoint =
+                error.requestOptions.path.contains('/ims/user/login') ||
+                    error.requestOptions.path.contains('/ims/user/auth/refresh');
+            if (isAuthEndpoint) {
+              return handler.next(error);
+            }
+
+            _isRefreshing = true;
+            try {
+              final newToken = await _refreshToken();
+              if (newToken != null) {
+                // Retry the original request with the new token
+                error.requestOptions.headers['x-access-token'] = newToken;
+                final retryResponse = await _dio.fetch(error.requestOptions);
+                _isRefreshing = false;
+                return handler.resolve(retryResponse);
+              }
+            } catch (_) {
+              // Refresh failed
+            }
+            _isRefreshing = false;
+            // Refresh failed — force logout
+            _forceLogout();
+          }
+          handler.next(error);
         },
       ),
     );
@@ -41,11 +75,71 @@ class ApiService {
     );
   }
 
+  /// Call the refresh endpoint using the stored refresh token cookie.
+  Future<String?> _refreshToken() async {
+    final refreshToken = _storage.read<String>('refresh_token');
+    if (refreshToken == null) return null;
+
+    try {
+      final response = await Dio(BaseOptions(
+        baseUrl: AppConstants.baseUrl,
+        connectTimeout: AppConstants.timeout,
+        receiveTimeout: AppConstants.timeout,
+      )).post(
+        '/ims/user/auth/refresh',
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            'Cookie': 'refresh_token=$refreshToken',
+          },
+        ),
+      );
+
+      final data = response.data as Map<String, dynamic>;
+      if (data['status'] == true && data['data'] != null) {
+        final newToken = data['data']['token'] as String?;
+        if (newToken != null) {
+          await _storage.write('auth_token', newToken);
+
+          // Update refresh token if a new one is set
+          final cookies = response.headers['set-cookie'];
+          if (cookies != null) {
+            for (final cookie in cookies) {
+              if (cookie.contains('refresh_token=')) {
+                final match =
+                RegExp(r'refresh_token=([^;]+)').firstMatch(cookie);
+                if (match != null) {
+                  await _storage.write('refresh_token', match.group(1));
+                }
+              }
+            }
+          }
+
+          return newToken;
+        }
+      }
+      return null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  void _forceLogout() {
+    _storage.remove('auth_token');
+    _storage.remove('refresh_token');
+    _storage.remove('user_data');
+    _storage.remove('login_response');
+    Get.deleteAll(force: true);
+
+    // Navigate to login using GoRouter
+    RouteConfig.router.go(AppRoutes.login);
+  }
+
   Future<Map<String, dynamic>> get(
-    String endpoint, {
-    Map<String, dynamic>? queryParameters,
-    Map<String, String>? headers,
-  }) async {
+      String endpoint, {
+        Map<String, dynamic>? queryParameters,
+        Map<String, String>? headers,
+      }) async {
     try {
       final response = await _dio.get(
         endpoint,
@@ -59,22 +153,22 @@ class ApiService {
   }
 
   Future<Map<String, dynamic>> post(
-    String endpoint, {
-    Map<String, dynamic>? body,
-    Map<String, dynamic>? queryParameters,
-    Map<String, String>? headers,
-  }) async {
+      String endpoint, {
+        Map<String, dynamic>? body,
+        Map<String, dynamic>? queryParameters,
+        Map<String, String>? headers,
+      }) async {
     try {
       // Ensure endpoint starts with / if baseUrl doesn't end with /
-      final normalizedEndpoint = endpoint.startsWith('/') 
-          ? endpoint 
+      final normalizedEndpoint = endpoint.startsWith('/')
+          ? endpoint
           : '/$endpoint';
-      
+
       // Log the full URL for debugging
       final fullUrl = '${AppConstants.baseUrl}$normalizedEndpoint';
       print('🌐 API Request: POST $fullUrl');
       print('📦 Request Body: $body');
-      
+
       final response = await _dio.post(
         normalizedEndpoint,
         data: body,
@@ -88,6 +182,28 @@ class ApiService {
       print('📡 Status Code: ${e.response?.statusCode}');
       print('📄 Response Data: ${e.response?.data}');
       print('🔗 Request URL: ${e.requestOptions.uri}');
+      throw _handleDioError(e);
+    }
+  }
+
+  Future<Response> postWithResponse(
+      String endpoint, {
+        Map<String, dynamic>? body,
+        Map<String, dynamic>? queryParameters,
+        Map<String, String>? headers,
+      }) async {
+    try {
+      final normalizedEndpoint =
+      endpoint.startsWith('/') ? endpoint : '/$endpoint';
+
+      final response = await _dio.post(
+        normalizedEndpoint,
+        data: body,
+        queryParameters: queryParameters,
+        options: Options(headers: headers),
+      );
+      return response;
+    } on DioException catch (e) {
       throw _handleDioError(e);
     }
   }
@@ -114,20 +230,20 @@ class ApiService {
   ApiException _handleDioError(DioException error) {
     final statusCode = error.response?.statusCode ?? 0;
     String message = 'An error occurred';
-    
+
     if (error.response?.data != null) {
       if (error.response!.data is Map<String, dynamic>) {
-        message = error.response!.data['message'] ?? 
-                  error.response!.data['error'] ?? 
-                  error.message ?? 
-                  'An error occurred';
+        message = error.response!.data['message'] ??
+            error.response!.data['error'] ??
+            error.message ??
+            'An error occurred';
       } else if (error.response!.data is String) {
         message = error.response!.data as String;
       }
     } else {
       message = error.message ?? 'Network error occurred';
     }
-    
+
     return ApiException(message: message, statusCode: statusCode);
   }
 

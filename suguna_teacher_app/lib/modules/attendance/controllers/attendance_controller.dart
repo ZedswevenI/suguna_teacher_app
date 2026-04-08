@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:suguna_teachers_app/core/routes/route_config.dart';
 import 'package:suguna_teachers_app/core/services/attendance_service.dart';
 import 'package:suguna_teachers_app/core/services/auth_service.dart';
 import 'package:suguna_teachers_app/modules/components/app_snackbar.dart';
@@ -248,7 +249,6 @@ class AttendanceController extends GetxController {
 
       isLoading.value = false;
 
-      // Check if API call was successful
       if (response['status'] == true) {
         AppSnackbar.show(
           'Attendance submitted successfully',
@@ -258,6 +258,8 @@ class AttendanceController extends GetxController {
         if (Get.isRegistered<TimetableController>()) {
           TimetableController.to.loadSchedule();
         }
+        // Navigate back to timetable
+        RouteConfig.router.pop();
       } else {
         AppSnackbar.show(
           response['message'] ?? 'Failed to submit attendance',
