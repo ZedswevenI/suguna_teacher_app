@@ -2,8 +2,8 @@ class ApiConstants {
   // Base URL
   // static const String baseUrl = 'http://143.110.182.180:3012/api/crm';
   // static const String baseUrl = 'http://143.110.191.245:3012/api/crm';
-  // static const String baseUrl = 'http://192.168.1.180:3012/api/crm';
-  static const String baseUrl = 'http://139.59.74.100:3012/api/crm';
+  static const String baseUrl = 'http://192.168.0.113:3012/api/crm';
+  // static const String baseUrl = 'http://139.59.74.100:3012/api/crm';
 
 
   // Authentication Endpoints
@@ -34,7 +34,7 @@ class ApiConstants {
 
 
   //Performace batchreport
-  static const String studentPerformanceApi = '/institue/student/performance/getbatch';
+  static const String studentPerformanceApi = '/performance/batch/list';
 
 
 

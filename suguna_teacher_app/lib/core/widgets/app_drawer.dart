@@ -75,18 +75,18 @@ class AppDrawer extends StatelessWidget {
                 //   title: 'Batch Control',
                 //   route: AppRoutes.batchControl,
                 // ),
-                // _buildMenuItem(
-                //   context,
-                //   icon: Icons.auto_graph,
-                //   title: 'Performance Report',
-                //   route: AppRoutes.studentPerformanceReport,
-                // ),
-                // _buildMenuItem(
-                //   context,
-                //   icon: Icons.auto_graph,
-                //   title: 'Batch Performance Report',
-                //   route: AppRoutes.batchPerformanceReport,
-                // ),
+                _buildMenuItem(
+                  context,
+                  icon: Icons.auto_graph,
+                  title: 'Performance Report',
+                  route: AppRoutes.studentPerformanceReport,
+                ),
+                _buildMenuItem(
+                  context,
+                  icon: Icons.auto_graph,
+                  title: 'Batch Performance Report',
+                  route: AppRoutes.batchPerformanceReport,
+                ),
                 _buildMenuItem(
                   context,
                   icon: Icons.assignment,

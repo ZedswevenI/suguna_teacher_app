@@ -101,8 +101,8 @@ class AuthService {
       );
 
       final data = response.data as Map<String, dynamic>;
-      if (data['status'] == true && data['data'] != null) {
-        final newToken = data['data']['token'] as String?;
+      if (data['status'] == true) {
+        final newToken = (data['token'] ?? data['data']?['token']) as String?;
         if (newToken != null) {
           await _storage.write(_tokenKey, newToken);
 

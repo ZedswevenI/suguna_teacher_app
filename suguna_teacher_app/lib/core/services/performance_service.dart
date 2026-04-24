@@ -16,7 +16,9 @@ class PerformanceService {
           'entiId': entiId,
           'subjectId': subjectId,
           'batchId' : batchId,
-          "academicYear": "2025-2026",
+          "academicYear": "2026-2027",
+          "page": 1,
+          "limit": 100,
         },
       );
       return response;

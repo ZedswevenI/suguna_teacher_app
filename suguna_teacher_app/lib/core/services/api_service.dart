@@ -23,6 +23,11 @@ class ApiService {
       ),
     );
 
+    // Log interceptor first (so it logs before auth interceptor handles errors)
+    _dio.interceptors.add(
+      LogInterceptor(requestBody: true, responseBody: true, error: true),
+    );
+
     // Add interceptor to include auth token in headers (except for login)
     _dio.interceptors.add(
       InterceptorsWrapper(
@@ -39,6 +44,8 @@ class ApiService {
           handler.next(options);
         },
         onError: (error, handler) async {
+          print('🔐 Interceptor onError: ${error.response?.statusCode} - ${error.requestOptions.path}');
+          print('🔐 _isRefreshing: $_isRefreshing');
           // Handle 401 — attempt token refresh
           if (error.response?.statusCode == 401 && !_isRefreshing) {
             final isAuthEndpoint =
@@ -50,7 +57,9 @@ class ApiService {
 
             _isRefreshing = true;
             try {
+              print('🔐 Attempting token refresh...');
               final newToken = await _refreshToken();
+              print('🔐 Refresh result: ${newToken != null ? 'success' : 'failed'}');
               if (newToken != null) {
                 // Retry the original request with the new token
                 error.requestOptions.headers['x-access-token'] = newToken;
@@ -58,26 +67,24 @@ class ApiService {
                 _isRefreshing = false;
                 return handler.resolve(retryResponse);
               }
-            } catch (_) {
-              // Refresh failed
+            } catch (e) {
+              print('🔐 Refresh exception: $e');
             }
             _isRefreshing = false;
             // Refresh failed — force logout
+            print('🔐 Refresh failed — forcing logout');
             _forceLogout();
           }
           handler.next(error);
         },
       ),
     );
-
-    _dio.interceptors.add(
-      LogInterceptor(requestBody: true, responseBody: true, error: true),
-    );
   }
 
   /// Call the refresh endpoint using the stored refresh token cookie.
   Future<String?> _refreshToken() async {
     final refreshToken = _storage.read<String>('refresh_token');
+    print('🔐 Stored refresh_token: ${refreshToken != null ? '${refreshToken.substring(0, 20)}...' : 'NULL'}');
     if (refreshToken == null) return null;
 
     try {
@@ -95,9 +102,12 @@ class ApiService {
         ),
       );
 
+      print('🔐 Refresh API response: ${response.data}');
+      print('🔐 Refresh API headers: ${response.headers}');
       final data = response.data as Map<String, dynamic>;
-      if (data['status'] == true && data['data'] != null) {
-        final newToken = data['data']['token'] as String?;
+      if (data['status'] == true) {
+        // Token can be at root level or nested under 'data'
+        final newToken = (data['token'] ?? data['data']?['token']) as String?;
         if (newToken != null) {
           await _storage.write('auth_token', newToken);
 
@@ -120,6 +130,11 @@ class ApiService {
       }
       return null;
     } catch (e) {
+      if (e is DioException) {
+        print('🔐 Refresh API error: ${e.response?.statusCode} - ${e.response?.data}');
+      } else {
+        print('🔐 Refresh API error: $e');
+      }
       return null;
     }
   }
