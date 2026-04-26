@@ -81,12 +81,12 @@ class AppDrawer extends StatelessWidget {
                   title: 'Performance Report',
                   route: AppRoutes.studentPerformanceReport,
                 ),
-                _buildMenuItem(
-                  context,
-                  icon: Icons.auto_graph,
-                  title: 'Batch Performance Report',
-                  route: AppRoutes.batchPerformanceReport,
-                ),
+                // _buildMenuItem(
+                //   context,
+                //   icon: Icons.auto_graph,
+                //   title: 'Batch Performance Report',
+                //   route: AppRoutes.batchPerformanceReport,
+                // ),
                 _buildMenuItem(
                   context,
                   icon: Icons.assignment,

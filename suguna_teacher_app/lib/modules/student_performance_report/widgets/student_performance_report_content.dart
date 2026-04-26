@@ -5,6 +5,9 @@ import 'package:suguna_teachers_app/core/routes/app_routes.dart';
 import 'package:suguna_teachers_app/core/theme/app_colors.dart';
 import 'package:suguna_teachers_app/core/utils/responsive_helper.dart';
 import 'package:suguna_teachers_app/modules/student_performance_report/controllers/student_performance_report_controller.dart';
+import 'package:suguna_teachers_app/core/models/performance_summary_model.dart';
+import 'package:suguna_teachers_app/modules/components/app_snackbar.dart';
+import 'student_summary_detail_sheet.dart';
 
 class StudentPerformanceReportContent
     extends GetView<StudentPerformanceReportController> {
@@ -19,7 +22,7 @@ class StudentPerformanceReportContent
           () => controller.isLoading.value
           ? const Center(child: CircularProgressIndicator())
           : Scaffold(
-        backgroundColor: AppColors.backgroundLight,
+        backgroundColor: const Color(0xFFF8FAFC),
         body: Column(
           children: [
             _buildHeader(context),
@@ -31,56 +34,40 @@ class StudentPerformanceReportContent
     );
   }
 
-  // ---------------- HEADER (TONAL) ----------------
+  // ---------------- HEADER ----------------
   Widget _buildHeader(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
       decoration: BoxDecoration(
-        color: AppColors.primary.withOpacity(0.06),
-        border: const Border(
-          bottom: BorderSide(color: AppColors.border),
+        color: Colors.white,
+        border: Border(
+          bottom: BorderSide(color: Colors.grey.shade200),
         ),
       ),
-      child: ResponsiveHelper.isTablet(context)
-          ? ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 900),
-        child: _headerContent(),
-      )
-          : _headerContent(),
-    );
-  }
-
-  Widget _headerContent() {
-    return Row(
-      children: [
-        _headerItem('Batch', controller.batchCode.value),
-        _divider(),
-        _headerItem('Subject', controller.subject.value),
-      ],
-    );
-  }
-
-  Widget _headerItem(String label, String value) {
-    return Expanded(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Text(
-            label.toUpperCase(),
-            style: const TextStyle(
-              fontSize: 11,
-              letterSpacing: 0.5,
-              color: AppColors.textSecondary,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            value,
-            style: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-              color: AppColors.textPrimary,
+          _headerItem('Batch', controller.batchCode.value, Icons.group_work_rounded),
+          Container(width: 1, height: 30, color: Colors.grey.shade200, margin: const EdgeInsets.symmetric(horizontal: 16)),
+          _headerItem('Subject', controller.subject.value, Icons.book_rounded),
+        ],
+      ),
+    );
+  }
+
+  Widget _headerItem(String label, String value, IconData icon) {
+    return Expanded(
+      child: Row(
+        children: [
+          Icon(icon, size: 18, color: const Color(0xFFEA580B)),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: TextStyle(fontSize: 11, color: Colors.grey.shade500, fontWeight: FontWeight.bold)),
+                Text(value, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, overflow: TextOverflow.ellipsis)),
+              ],
             ),
           ),
         ],
@@ -88,32 +75,18 @@ class StudentPerformanceReportContent
     );
   }
 
-  Widget _divider() {
-    return Container(
-      width: 1,
-      height: 36,
-      margin: const EdgeInsets.symmetric(horizontal: 12),
-      color: AppColors.border,
-    );
-  }
-
   // ---------------- LEGEND ----------------
   Widget _buildLegend() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: const BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: AppColors.border),
-        ),
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      color: Colors.white,
       child: Row(
         children: const [
-          Expanded(flex: 3,child: SizedBox.shrink()),
-          _LegendDot(label: 'Asgn', color: Colors.blue),
-          _LegendDot(label: 'Test', color: Colors.green),
-          _LegendDot(label: 'Net', color: Colors.pink),
-          // SizedBox(width: 12),
-          // _LegendDot(label: 'Net (High)', color: Colors.orange),
+          Expanded(flex: 3, child: Text("STUDENT LIST", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF64748B)))),
+          _LegendDot(label: 'ASGN %', color: Colors.blue),
+          _LegendDot(label: 'MOCK %', color: Colors.indigo),
+          _LegendDot(label: 'OVERALL', color: Color(0xFFEA580B)),
+          SizedBox(width: 48), // Space for action button
         ],
       ),
     );
@@ -133,107 +106,112 @@ class StudentPerformanceReportContent
         );
       }
 
-      return ListView.separated(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      return ListView.builder(
+        padding: const EdgeInsets.all(16),
         itemCount: items.length,
-        separatorBuilder: (_, __) =>
-        const Divider(height: 1, color: AppColors.border),
         itemBuilder: (_, index) {
-          return _studentRow(items[index],context);
+          return _studentCard(items[index], context);
         },
       );
     });
   }
 
-  // ---------------- STUDENT ROW (FLAT) ----------------
-  Widget _studentRow(StudentPerformanceItem item,BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
+  // ---------------- STUDENT CARD ----------------
+  Widget _studentCard(StudentPerformanceItem item, BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.grey.shade100),
+        boxShadow: [
+          BoxShadow(color: Colors.black.withOpacity(0.02), blurRadius: 4, offset: const Offset(0, 2)),
+        ],
+      ),
       child: Row(
         children: [
-          CircleAvatar(
-            radius: 18,
-            backgroundColor: AppColors.primary.withOpacity(0.12),
-            child: const Icon(
-              Icons.person,
-              size: 18,
-              color: AppColors.primary,
-            ),
-          ),
-          const SizedBox(width: 12),
-
           // Student Info
           Expanded(
             flex: 3,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                InkWell(
-                  onTap: () async {
-                    await controller.loadProfileData(item.enrolmentNumber);
-                    context.push(AppRoutes.studentProfile);
-                  },
-                  child: Text(
-                    item.studentName.toUpperCase(),
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14,
+            child: InkWell(
+              onTap: () async {
+                await controller.loadProfileData(item.enrolmentNumber);
+                context.push(AppRoutes.studentProfile);
+              },
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: 18,
+                    backgroundColor: const Color(0xFFEA580B).withOpacity(0.1),
+                    child: const Icon(Icons.person, size: 18, color: Color(0xFFEA580B)),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          item.studentName,
+                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        Text(
+                          item.enrolmentNumber,
+                          style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  item.enrolmentNumber,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: AppColors.textSecondary,
-                    decoration: TextDecoration.underline,
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
 
           // Scores
-          _score(item.asgnScore, Colors.blue),
-          _score(item.testScore, Colors.green),
-          _netScore(item.netScore, item.isHighNetScore),
-        ],
-      ),
-    );
-  }
-
-  // ---------------- SCORE DOTS ----------------
-  Widget _score(double value, Color color) {
-    return SizedBox(
-      width: 56,
-      child: Column(
-        children: [
-          Text(
-            value.toStringAsFixed(2),
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: color,
-            ),
+          _scoreBox(item.asgnScore, Colors.blue.shade700),
+          _scoreBox(item.testScore, Colors.indigo.shade700),
+          _scoreBox(item.netScore, const Color(0xFFEA580B), isBold: true),
+          // Action
+          IconButton(
+            onPressed: () {
+              if (item.summary == null) {
+                AppSnackbar.show("No performance data found for this student.", type: SnackType.error);
+                return;
+              }
+              showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                backgroundColor: Colors.transparent,
+                builder: (context) => StudentSummaryDetailSheet(
+                  studentData: StudentPerformanceData(
+                    studentId: item.enrolmentNumber,
+                    admissionNo: item.enrolmentNumber,
+                    studentName: item.studentName,
+                    summary: item.summary,
+                  ),
+                ),
+              );
+            },
+            icon: const Icon(Icons.visibility_outlined, size: 20, color: Color(0xFF64748B)),
+            visualDensity: VisualDensity.compact,
           ),
         ],
       ),
     );
   }
 
-  Widget _netScore(double value, bool high) {
-    final color = high ? Colors.orange : Colors.pink;
-
+  Widget _scoreBox(double value, Color color, {bool isBold = false}) {
     return SizedBox(
       width: 56,
       child: Column(
         children: [
           Text(
-            value.toStringAsFixed(2),
+            "${value.toInt()}%",
             style: TextStyle(
               fontSize: 13,
-              fontWeight: FontWeight.w600,
+              fontWeight: isBold ? FontWeight.bold : FontWeight.w600,
               color: color,
             ),
           ),
@@ -243,7 +221,6 @@ class StudentPerformanceReportContent
   }
 }
 
-// ---------------- LEGEND WIDGET ----------------
 class _LegendDot extends StatelessWidget {
   final String label;
   final Color color;
@@ -254,25 +231,11 @@ class _LegendDot extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: 56,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+      child: Column(
         children: [
-          Container(
-            width: 8,
-            height: 8,
-            decoration: BoxDecoration(
-              color: color,
-              shape: BoxShape.circle,
-            ),
-          ),
-          const SizedBox(width: 4),
-          Text(
-            label,
-            style: const TextStyle(
-              fontSize: 11,
-              color: AppColors.textSecondary,
-            ),
-          ),
+          Container(width: 6, height: 6, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+          const SizedBox(height: 4),
+          Text(label, style: const TextStyle(fontSize: 9, color: Color(0xFF64748B), fontWeight: FontWeight.bold)),
         ],
       ),
     );

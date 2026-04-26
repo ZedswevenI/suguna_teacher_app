@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:suguna_teachers_app/core/services/performance_service.dart';
+import 'package:suguna_teachers_app/core/models/performance_summary_model.dart'; // Import added
 
 import '../../../core/services/api_service.dart';
 import '../../../core/services/auth_service.dart';
@@ -13,6 +14,7 @@ class StudentPerformanceItem {
   final double testScore;
   final double netScore;
   final String? cgpa;
+  final PerformanceSummary? summary; // Added summary
 
   StudentPerformanceItem({
     required this.enrolmentNumber,
@@ -21,10 +23,11 @@ class StudentPerformanceItem {
     required this.testScore,
     required this.netScore,
     this.cgpa,
+    this.summary,
   });
 
   // Determine if net score is high (orange) or low (pink/red)
-  bool get isHighNetScore => netScore >= 2.0;
+  bool get isHighNetScore => (summary?.combinedScore ?? 0) >= 50; // Updated logic
 }
 
 class StudentPerformanceReportController extends GetxController {
@@ -60,7 +63,6 @@ class StudentPerformanceReportController extends GetxController {
   Future<void> loadStudentReports() async {
     try {
       isLoading.value = true;
-      // TODO: Load student performance reports from API
       final response = await performanceService.studentPerformance(
         entiId: tenantId ?? '',
         batchId:  BatchControlController.to.selectedBatch.value?.id ?? '',
@@ -71,18 +73,23 @@ class StudentPerformanceReportController extends GetxController {
         final List students = response['data'] ?? [];
 
         studentPerformanceItems.value = students.map<StudentPerformanceItem>((s) {
-          final performance = s['performance'];
-          final assignment = performance?['assignment'];
+          final summaryJson = s['summary'];
+          PerformanceSummary? summary;
+          if (summaryJson != null) {
+            summary = PerformanceSummary.fromJson(summaryJson);
+          }
 
-          final double asgnScore =
-          (assignment?['cgpa'] ?? 0).toDouble();
+          final double asgnScore = (summary?.assignmentAvgPct ?? 0).toDouble();
+          final double testScore = (summary?.mockAvgPct ?? 0).toDouble();
+          final double netScore = (summary?.combinedScore ?? 0).toDouble();
 
           return StudentPerformanceItem(
             enrolmentNumber: s['admissionNo'] ?? '',
             studentName: s['studentName'] ?? '',
             asgnScore: asgnScore,
-            testScore: 0, // temporary
-            netScore: asgnScore, // or calculate later
+            testScore: testScore,
+            netScore: netScore,
+            summary: summary,
           );
 
         }).toList();
@@ -103,8 +110,6 @@ class StudentPerformanceReportController extends GetxController {
     try {
       final response = await performanceService.getProfile(
           entiId: tenantId ?? '', studentId: studentNumber);
-      // Extract data from response
-      // Adjust based on your API response structure
       if (response['status'] == true && response['data'] != null) {
         profileData.value = response['data'] as Map<String, dynamic>;
         profileData.value = {
@@ -116,8 +121,6 @@ class StudentPerformanceReportController extends GetxController {
           'goal': 'NEET',
           'preparationMode': 'Online',
         };
-      } else {
-
       }
     } on ApiException catch (e) {
       AppSnackbar.show(e.message, type: SnackType.error);
