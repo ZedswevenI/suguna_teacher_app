@@ -126,17 +126,21 @@ class PhasePlanContent extends GetView<PhasePlanController> {
       grouped.putIfAbsent(item.phase, () => []).add(item);
     }
 
+    final sortedKeys = grouped.keys.toList()..sort();
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-      children: grouped.entries.map((entry) {
-        final completed =
-            entry.value.where((e) => e.isCompleted).length;
+      children: sortedKeys.map((phase) {
+        final items = grouped[phase]!;
+        final completed = items.where((e) => e.isCompleted).length;
+        final allotment = controller.allotmentMap[phase];
 
         return _phaseAccordion(
           context: context,
-          phase: entry.key,
-          items: entry.value,
+          phase: phase,
+          items: items,
           completedCount: completed,
+          allotment: allotment,
         );
       }).toList(),
     );
@@ -148,6 +152,7 @@ class PhasePlanContent extends GetView<PhasePlanController> {
     required int phase,
     required List<PhasePlanItem> items,
     required int completedCount,
+    PhaseAllotment? allotment,
   }) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -157,37 +162,94 @@ class PhasePlanContent extends GetView<PhasePlanController> {
         border: Border.all(color: AppColors.border),
       ),
       child: Theme(
-        data: Theme.of(context).copyWith(
-          dividerColor: Colors.transparent,
-        ),
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
           tilePadding:
-          const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           childrenPadding:
-          const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          title: Row(
+              const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _phaseBadge(phase),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  'Phase $phase',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w600,
+              Row(
+                children: [
+                  _phaseBadge(phase),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      'Phase $phase',
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
                   ),
-                ),
+                  Text(
+                    '$completedCount / ${items.length} topics',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ],
               ),
-              Text(
-                '$completedCount / ${items.length}',
-                style: const TextStyle(
-                  color: AppColors.textSecondary,
-                ),
-              ),
+              if (allotment != null) ...[
+                const SizedBox(height: 8),
+                _hoursRow(allotment),
+              ],
             ],
           ),
           children: items.map((item) {
-            return _phaseItemRow(item);
+            final topicAllotment = allotment?.topics[item.chapter];
+            return _phaseItemRow(item, topicAllotment);
           }).toList(),
+        ),
+      ),
+    );
+  }
+
+  Widget _hoursRow(PhaseAllotment a) {
+    return Row(
+      children: [
+        _hourChip(label: 'Est', hours: a.estHours,
+            fg: const Color(0xFF374151)),
+        const SizedBox(width: 8),
+        _hourChip(label: 'Done', hours: a.allottedHours,
+            fg: const Color(0xFF15803D)),
+        const SizedBox(width: 8),
+        _hourChip(label: 'Left', hours: a.remainingHours,
+            fg: a.remainingHours > 0
+                ? const Color(0xFFDC2626)
+                : AppColors.textSecondary),
+      ],
+    );
+  }
+
+  Widget _topicHourText(String text, Color color) {
+    return Text(
+      text,
+      style: TextStyle(
+        fontSize: 11,
+        fontWeight: FontWeight.w600,
+        color: color,
+      ),
+    );
+  }
+
+  Widget _hourChip({
+    required String label,
+    required int hours,
+    required Color fg,
+  }) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF3F4F6),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        '$label: ${hours}h',
+        style: TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+          color: fg,
         ),
       ),
     );
@@ -213,18 +275,12 @@ class PhasePlanContent extends GetView<PhasePlanController> {
   }
 
   // ---------------- PHASE ITEM ROW ----------------
-  Widget _phaseItemRow(PhasePlanItem item) {
+  Widget _phaseItemRow(PhasePlanItem item, TopicAllotment? topicAllotment) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Checkbox(
-          //   value: item.isCompleted,
-          //   activeColor: AppColors.primary,
-          //   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          //   onChanged: (_) => controller.toggleCompletion(item),
-          // ),
           const SizedBox(width: 32),
           Expanded(
             child: Column(
@@ -232,18 +288,38 @@ class PhasePlanContent extends GetView<PhasePlanController> {
               children: [
                 Text(
                   item.chapter,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  'Seq ${item.seq} • ${item.hours} hrs',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: AppColors.textSecondary,
+                const SizedBox(height: 4),
+                if (topicAllotment != null)
+                  Row(
+                    children: [
+                      _topicHourText('Est: ${topicAllotment.estHours}h',
+                          const Color(0xFF374151)),
+                      const Text('  •  ',
+                          style: TextStyle(
+                              fontSize: 11, color: AppColors.textSecondary)),
+                      _topicHourText('Done: ${topicAllotment.allottedHours}h',
+                          const Color(0xFF15803D)),
+                      const Text('  •  ',
+                          style: TextStyle(
+                              fontSize: 11, color: AppColors.textSecondary)),
+                      _topicHourText(
+                        'Left: ${topicAllotment.remainingHours}h',
+                        topicAllotment.remainingHours > 0
+                            ? const Color(0xFFDC2626)
+                            : AppColors.textSecondary,
+                      ),
+                    ],
+                  )
+                else
+                  Text(
+                    'Seq ${item.seq} • ${item.hours} hrs',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
-                ),
               ],
             ),
           ),

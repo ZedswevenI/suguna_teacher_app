@@ -121,6 +121,14 @@ class TeacherDashboardView extends GetView<DashboardController> {
                         color: Color(0xFFE2574C),
                       ),
                     ),
+                    InkWell(
+                      onTap: () => context.push(AppRoutes.schoolAttendance),
+                      child: const _QuickActionCard(
+                        title: "School Attendance",
+                        icon: Icons.school_outlined,
+                        color: Color(0xFF4F8DF6),
+                      ),
+                    ),
                   ],
                 ),
               ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:suguna_teachers_app/core/routes/app_routes.dart';
 import 'package:suguna_teachers_app/core/services/auth_service.dart';
 import 'package:suguna_teachers_app/core/theme/app_colors.dart';
@@ -105,6 +106,12 @@ class AppDrawer extends StatelessWidget {
                   title: 'My Library',
                   route: AppRoutes.myLibrary,
                 ),
+                _buildMenuItem(
+                  context,
+                  icon: Icons.school_outlined,
+                  title: 'School Attendance',
+                  route: AppRoutes.schoolAttendance,
+                ),
                 const Divider(),
                 _buildLogoutMenuItem(context),
               ],
@@ -146,6 +153,8 @@ class AppDrawer extends StatelessWidget {
           homeController.showPhasePlan(); // Default to timetable
         } else if (route == AppRoutes.myLibrary) {
           homeController.showMyLibrary(); // Default to timetable
+        } else if (route == AppRoutes.schoolAttendance) {
+          context.push(AppRoutes.schoolAttendance);
         }
       },
     );

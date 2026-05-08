@@ -36,6 +36,11 @@ import 'package:suguna_teachers_app/core/models/library_material_model.dart';
 import 'package:suguna_teachers_app/modules/attendance/bindings/attendance_binding.dart';
 import 'package:suguna_teachers_app/modules/attendance/controllers/attendance_controller.dart';
 import 'package:suguna_teachers_app/modules/attendance/views/attendance_view.dart';
+import 'package:suguna_teachers_app/modules/school_attendance/bindings/school_attendance_binding.dart';
+import 'package:suguna_teachers_app/modules/school_attendance/controllers/school_attendance_list_controller.dart';
+import 'package:suguna_teachers_app/modules/school_attendance/controllers/school_attendance_mark_controller.dart';
+import 'package:suguna_teachers_app/modules/school_attendance/views/school_attendance_mark_view.dart';
+import 'package:suguna_teachers_app/modules/school_attendance/views/school_attendance_view.dart';
 import 'package:suguna_teachers_app/modules/login/bindings/login_binding.dart';
 import 'package:suguna_teachers_app/modules/login/views/login_view.dart';
 
@@ -180,6 +185,37 @@ class RouteConfig {
           Get.delete<AttendanceController>(force: true);
           AttendanceBinding().dependencies();
           return const AttendanceView();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.schoolAttendance,
+        name: 'schoolAttendance',
+        builder: (context, state) {
+          Get.delete<SchoolAttendanceListController>(force: true);
+          SchoolAttendanceBinding().dependencies();
+          return const SchoolAttendanceView();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.schoolAttendanceMark,
+        name: 'schoolAttendanceMark',
+        builder: (context, state) {
+          final extra = (state.extra as Map<String, dynamic>?) ?? {};
+          Get.delete<SchoolAttendanceMarkController>(force: true);
+          Get.put(
+            SchoolAttendanceMarkController(
+              batchCode: (extra['batchCode'] ?? '').toString(),
+              batchName: (extra['batchName'] ?? '').toString(),
+              batchId: (extra['batchId'] ?? '').toString(),
+              section: (extra['section'] ?? '').toString(),
+              classNo: (extra['classNo'] ?? '').toString(),
+              date: (extra['date'] is int)
+                  ? extra['date'] as int
+                  : int.tryParse('${extra['date'] ?? 0}') ?? 0,
+              dateLabel: (extra['dateLabel'] ?? '').toString(),
+            ),
+          );
+          return const SchoolAttendanceMarkView();
         },
       ),
       GoRoute(

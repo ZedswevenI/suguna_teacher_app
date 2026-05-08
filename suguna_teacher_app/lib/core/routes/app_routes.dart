@@ -14,6 +14,8 @@ class AppRoutes {
   static const String myLibrary = '/my-library';
   static const String libraryDetail = '/my-library/detail';
   static const String attendance = '/attendance';
+  static const String schoolAttendance = '/school-attendance';
+  static const String schoolAttendanceMark = '/school-attendance/mark';
   static const String studentProfile = '/student_profile';
   static const String tasksList = '/task_list';
   static const String taskDetail = '/task_list/detail';
