@@ -30,7 +30,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.system,
+      themeMode: ThemeMode.light,
       routerDelegate: RouteConfig.router.routerDelegate,
       routeInformationParser: RouteConfig.router.routeInformationParser,
       routeInformationProvider: RouteConfig.router.routeInformationProvider,

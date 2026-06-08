@@ -139,13 +139,14 @@ class LibraryService {
   /// POST /institue/library/list?page=1&limit=10
   Future<Map<String, dynamic>> fetchLibraryList({
     required String tenantId,
+    required String staffId,
     int page = 1,
     int limit = 10,
   }) async {
     return await _api.post(
       '/institue/library/list',
-      queryParameters: {'page': page, 'limit': limit},
-      body: {'tenantId': tenantId},
+      queryParameters: {'page': page, 'limit': limit,'staffId': staffId},
+      body: {'tenantId': tenantId,}
     );
   }
 

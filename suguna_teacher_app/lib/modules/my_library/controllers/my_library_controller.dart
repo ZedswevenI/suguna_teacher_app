@@ -64,6 +64,8 @@ class MyLibraryController extends GetxController {
   // ─── Derived from BatchControlController ──────────────────────────────────
   String get tenantId => _authService.getUserData()?['tenantId'] ?? '';
 
+  String get staffId => _authService.getUserData()?['staffId'] ?? '';
+
   String get subjectId =>
       BatchControlController.to.selectedSubject.value?.id ?? '';
 
@@ -108,6 +110,7 @@ class MyLibraryController extends GetxController {
       final response = await _libraryService.fetchLibraryList(
         tenantId: tenantId,
         page: listPage,
+        staffId : staffId
       );
       if (response['status'] == true && response['data'] != null) {
         final List<dynamic> data = response['data'] as List<dynamic>;
