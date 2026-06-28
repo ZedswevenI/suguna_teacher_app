@@ -3,8 +3,18 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/routes/app_routes.dart';
+import '../components/app_snackbar.dart';
 import '../home/controllers/home_controller.dart';
 import 'dashboard_controller.dart';
+import 'widgets/invigilation_bottom_sheet.dart';
+
+void _onInvigilationTap(BuildContext context, DashboardController controller) {
+  if (controller.hasInvigilation.value && controller.invigilationGroups.isNotEmpty) {
+    showInvigilationBottomSheet(context, controller.invigilationGroups);
+  } else {
+    AppSnackbar.show('No invigilation scheduled');
+  }
+}
 
 class TeacherDashboardView extends GetView<DashboardController> {
   const TeacherDashboardView({super.key});
@@ -68,6 +78,22 @@ class TeacherDashboardView extends GetView<DashboardController> {
                   );
                 }),
 
+                // Invigilation
+                Obx(() {
+                  final todayCount = controller.todayInvigilationCount;
+                  if (todayCount == 0) return const SizedBox.shrink();
+                  return InkWell(
+                    onTap: () => _onInvigilationTap(context, controller),
+                    child: _infoCard(
+                      icon: Icons.visibility_outlined,
+                      iconColor: Colors.purple,
+                      background: const Color(0xFFF1E8FF),
+                      title: "Invigilation",
+                      subtitle: "$todayCount invigilation${todayCount != 1 ? 's' : ''} scheduled today",
+                    ),
+                  );
+                }),
+
                 // Pending Tasks
                 InkWell(
                   onTap: () => context.push(AppRoutes.tasksList),
@@ -88,7 +114,7 @@ class TeacherDashboardView extends GetView<DashboardController> {
                     iconColor: Colors.orange,
                     background: const Color(0xFFFFF2E8),
                     title: "Attendance",
-                    subtitle: "${controller.attendanceNotTaken.value} of ${controller.totalPeriodsToday.value} attendance not taken",
+                    subtitle: controller.attendanceNotTaken.value == 0 ? "All attendance has been marked for today" : "${controller.attendanceNotTaken.value} of ${controller.totalPeriodsToday.value} attendance not taken",
                   )),
                 ),
 
@@ -127,6 +153,14 @@ class TeacherDashboardView extends GetView<DashboardController> {
                         title: "School Attendance",
                         icon: Icons.school_outlined,
                         color: Color(0xFF4F8DF6),
+                      ),
+                    ),
+                    InkWell(
+                      onTap: () => _onInvigilationTap(context, controller),
+                      child: const _QuickActionCard(
+                        title: "Invigilation",
+                        icon: Icons.visibility_outlined,
+                        color: Color(0xFF9B59B6),
                       ),
                     ),
                   ],

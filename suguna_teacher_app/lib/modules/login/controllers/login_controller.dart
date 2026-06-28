@@ -8,7 +8,7 @@ import 'package:suguna_teachers_app/modules/components/app_snackbar.dart';
 
 class LoginController extends GetxController {
   final AuthService _authService = AuthService();
-  final emailController = TextEditingController(text: kDebugMode ? 'deepak.yadav@z7i.in' : '');
+  final emailController = TextEditingController(text: kDebugMode ? 'velliyangiri.n@z7i.in' : '');
   final passwordController = TextEditingController(text:  kDebugMode ?  'Welcome@123' : '');
   final formKey = GlobalKey<FormState>();
 
@@ -35,15 +35,12 @@ class LoginController extends GetxController {
 
 
       if (response['status'] == true) {
-        if(!kDebugMode) {
-          if(response['data']['roleLevel'] != 'L4') {
-            AppSnackbar.show('You are not authorized to login',type: SnackType.error);
-            return;
-          }
+        if(response['data']['roleLevel'] == 'L4' || response['data']['roleLevel'] == 'L1') {
+          AppSnackbar.show(response['message'] ?? 'Login successful');
+          RouteConfig.router.go(AppRoutes.home);
+        } else {
+          AppSnackbar.show('You are not authorized to login',type: SnackType.error);
         }
-        AppSnackbar.show(response['message'] ?? 'Login successful');
-        // Navigate to home using GoRouter
-        RouteConfig.router.go(AppRoutes.home);
       } else {
         throw Exception(response['message'] ?? 'Login failed');
       }

@@ -29,7 +29,7 @@ class AuthService {
         final userData = data['data'] as Map<String, dynamic>;
         final token = userData['token'] as String?;
 
-        if (token != null) {
+        if (token != null && (userData['roleLevel'] == 'L4' || userData['roleLevel'] == 'L1')) {
           await _storage.write(_tokenKey, token);
           await _storage.write(_userDataKey, userData);
           await _storage.write(_loginResponseKey, data);

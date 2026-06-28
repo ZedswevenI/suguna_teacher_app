@@ -18,8 +18,10 @@ import 'package:suguna_teachers_app/modules/timetable/views/timetable_view.dart'
 import 'package:suguna_teachers_app/modules/batch_control/bindings/batch_control_binding.dart';
 import 'package:suguna_teachers_app/modules/batch_control/views/batch_control_view.dart';
 import 'package:suguna_teachers_app/modules/student_performance_report/bindings/student_performance_report_binding.dart';
+import 'package:suguna_teachers_app/modules/student_performance_report/controllers/student_performance_report_controller.dart';
 import 'package:suguna_teachers_app/modules/student_performance_report/views/student_performance_report_view.dart';
 import 'package:suguna_teachers_app/modules/batch_performance_report/bindings/batch_performance_report_binding.dart';
+import 'package:suguna_teachers_app/modules/batch_performance_report/controllers/batch_performance_report_controller.dart';
 import 'package:suguna_teachers_app/modules/batch_performance_report/views/batch_performance_report_view.dart';
 import 'package:suguna_teachers_app/modules/assignment_control/bindings/assignment_control_binding.dart';
 import 'package:suguna_teachers_app/modules/topics_list/bindings/topics_list_binding.dart';
@@ -27,6 +29,7 @@ import 'package:suguna_teachers_app/modules/topics_list/views/topics_list_view.d
 import 'package:suguna_teachers_app/modules/enable_test_by_topics/bindings/enable_test_by_topics_binding.dart';
 import 'package:suguna_teachers_app/modules/enable_test_by_topics/views/enable_test_by_topics_view.dart';
 import 'package:suguna_teachers_app/modules/phase_plan/bindings/phase_plan_binding.dart';
+import 'package:suguna_teachers_app/modules/phase_plan/controllers/phase_plan_controller.dart';
 import 'package:suguna_teachers_app/modules/phase_plan/views/phase_plan_view.dart';
 import 'package:suguna_teachers_app/modules/my_library/bindings/my_library_binding.dart';
 import 'package:suguna_teachers_app/modules/my_library/controllers/my_library_controller.dart';
@@ -110,6 +113,7 @@ class RouteConfig {
         path: AppRoutes.studentPerformanceReport,
         name: 'studentPerformanceReport',
         builder: (context, state) {
+          Get.delete<StudentPerformanceReportController>(force: true);
           StudentPerformanceReportBinding().dependencies();
           return const StudentPerformanceReportView();
         },
@@ -118,6 +122,7 @@ class RouteConfig {
         path: AppRoutes.batchPerformanceReport,
         name: 'batchPerformanceReport',
         builder: (context, state) {
+          Get.delete<BatchPerformanceReportController>(force: true);
           BatchPerformanceReportBinding().dependencies();
           return const BatchPerformanceReportView();
         },
@@ -157,6 +162,7 @@ class RouteConfig {
         path: AppRoutes.phasePlan,
         name: 'phasePlan',
         builder: (context, state) {
+          Get.delete<PhasePlanController>(force: true);
           PhasePlanBinding().dependencies();
           return const PhasePlanView();
         },
