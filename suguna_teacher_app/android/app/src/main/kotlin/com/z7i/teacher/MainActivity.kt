@@ -1,4 +1,4 @@
-package com.suguna.suguna_teachers_app
+package com.z7i.teacher
 
 import io.flutter.embedding.android.FlutterActivity
 

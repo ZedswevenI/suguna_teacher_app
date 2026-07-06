@@ -1,9 +1,9 @@
 class ApiConstants {
   // Base URL
-  static const String baseUrl = "https://portalapi.z7i.in/api/crm";
+  // static const String baseUrl = "https://portalapi.z7i.in/api/crm";
   // static const String baseUrl = 'http://143.110.182.180:3012/api/crm';
   // static const String baseUrl = 'http://143.110.191.245:3012/api/crm';
-  // static const String baseUrl = 'http://192.168.1.153:3012/api/crm';
+  static const String baseUrl = 'http://192.168.1.35:3012/api/crm';
   // static const String baseUrl = 'http://139.59.74.100:3012/api/crm';
 
 

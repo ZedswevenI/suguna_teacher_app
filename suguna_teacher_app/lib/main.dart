@@ -1,9 +1,12 @@
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:suguna_teachers_app/core/routes/route_config.dart';
 import 'package:suguna_teachers_app/core/services/service_locator.dart';
 import 'package:suguna_teachers_app/core/theme/app_theme.dart';
+import 'package:suguna_teachers_app/services/notification_service.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
@@ -13,6 +16,13 @@ void main() async {
 
   // Initialize GetStorage
   await GetStorage.init();
+
+  await Firebase.initializeApp();
+  // Must be registered before runApp — this is the hook Dart uses to wake a
+  // background isolate when a push arrives while the app isn't in the foreground.
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  await NotificationService.instance.initialize();
+
 
   // Initialize services
   ServiceLocator.setupServices();
