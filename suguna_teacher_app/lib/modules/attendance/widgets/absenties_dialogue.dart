@@ -19,12 +19,18 @@ void showSubmitConfirmation(
   showDialog(
     context: context,
     barrierDismissible: false,
-    builder: (_) {
+    builder: (dialogContext) {
       return Dialog(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
         ),
-        child: Padding(
+        insetPadding: EdgeInsets.only(
+          left: 16,
+          right: 16,
+          top: 24,
+          bottom: MediaQuery.of(dialogContext).viewInsets.bottom + 16,
+        ),
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
           child: Form(
             key: formKey,
@@ -217,6 +223,7 @@ void showSubmitConfirmation(
     },
   );
 }
+
 
 Widget _countChip(String label, int count, Color color) {
   return Container(

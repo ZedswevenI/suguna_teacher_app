@@ -2,7 +2,9 @@ import 'package:get/get.dart';
 import 'package:suguna_teachers_app/core/routes/app_routes.dart';
 import 'package:suguna_teachers_app/core/routes/route_config.dart';
 import 'package:suguna_teachers_app/core/services/auth_service.dart';
+import 'package:suguna_teachers_app/core/services/fcm_service.dart';
 import 'package:suguna_teachers_app/modules/components/app_snackbar.dart';
+import 'package:suguna_teachers_app/services/notification_service.dart';
 
 import '../../batch_control/controllers/batch_control_controller.dart';
 
@@ -64,9 +66,16 @@ class HomeController extends GetxController {
   }
 
   void logout() async {
-    // Clear storage using AuthService
-
-
+    // Remove FCM token from server before clearing local storage
+    final userData = _authService.getUserData();
+    final fcmToken = await NotificationService.instance.getToken();
+    if (userData != null && fcmToken != null) {
+      final entiId = userData['tenantId'] as String? ?? '';
+      final userId = (userData['userId'] ?? userData['staffId']) as String? ?? '';
+      if (entiId.isNotEmpty && userId.isNotEmpty) {
+        await FcmService().removeToken(entiId: entiId, userId: userId, fcmToken: fcmToken);
+      }
+    }
 
     await _authService.logout();
 

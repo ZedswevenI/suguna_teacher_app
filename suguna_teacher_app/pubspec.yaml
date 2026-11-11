@@ -2,7 +2,7 @@ name: suguna_teachers_app
 description: "A new Flutter project."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.0.0+3
 
 environment:
   sdk: ^3.10.1
@@ -36,6 +36,7 @@ dependencies:
   firebase_core: ^4.11.0
   firebase_messaging: ^16.4.1
   flutter_local_notifications: ^22.0.1
+  flutter_widget_from_html: ^0.15.2
 dev_dependencies:
   flutter_test:
 

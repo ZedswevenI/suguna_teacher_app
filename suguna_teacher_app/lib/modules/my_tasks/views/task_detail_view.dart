@@ -9,6 +9,7 @@ import 'package:suguna_teachers_app/core/widgets/download_dialog.dart';
 import 'package:suguna_teachers_app/modules/components/app_snackbar.dart';
 import '../../../core/models/task_model.dart';
 import '../tasks_controller.dart';
+import '../widgets/task_html_widget.dart';
 
 class TaskDetailView extends StatefulWidget {
   final Task task;
@@ -96,11 +97,7 @@ class _TaskDetailViewState extends State<TaskDetailView> {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    AppText(
-                      task.description,
-                      style: AppTextStyle.bodyMedium,
-                      color: AppColors.textSecondary,
-                    ),
+                    TaskHtmlWidget(html: task.description),
                   ],
                 ),
               ),

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /Users/mohanrajarchunan/Documents/Projects/Namith/suguna_teacher_app/suguna_teacher_app/lib/modules/components -type f -name \"*.dart\" -exec wc -l {} +)",
+      "Bash(flutter pub:*)",
+      "Bash(flutter analyze:*)"
+    ]
+  }
+}

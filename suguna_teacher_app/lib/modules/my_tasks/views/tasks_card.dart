@@ -56,13 +56,13 @@ class TaskCard extends StatelessWidget {
 
           // Description
           if (task.description.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            Text(
-              task.description,
-              style: TextStyle(fontSize: 13, color: Colors.grey[600]),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
+            // const SizedBox(height: 8),
+            // Text(
+            //   task.description,
+            //   style: TextStyle(fontSize: 13, color: Colors.grey[600]),
+            //   maxLines: 2,
+            //   overflow: TextOverflow.ellipsis,
+            // ),
           ],
 
           const SizedBox(height: 12),
