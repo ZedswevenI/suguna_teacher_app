@@ -201,6 +201,25 @@ class ApiService {
     }
   }
 
+  Future<List<int>> postBytes(
+    String endpoint, {
+    Map<String, dynamic>? body,
+  }) async {
+    try {
+      final normalizedEndpoint = endpoint.startsWith('/')
+          ? endpoint
+          : '/$endpoint';
+      final response = await _dio.post<List<int>>(
+        normalizedEndpoint,
+        data: body,
+        options: Options(responseType: ResponseType.bytes),
+      );
+      return response.data ?? <int>[];
+    } on DioException catch (e) {
+      throw _handleDioError(e);
+    }
+  }
+
   Future<Response> postWithResponse(
       String endpoint, {
         Map<String, dynamic>? body,

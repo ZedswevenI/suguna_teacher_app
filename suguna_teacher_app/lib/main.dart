@@ -17,11 +17,15 @@ void main() async {
   // Initialize GetStorage
   await GetStorage.init();
 
-  await Firebase.initializeApp();
-  // Must be registered before runApp — this is the hook Dart uses to wake a
-  // background isolate when a push arrives while the app isn't in the foreground.
-  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
-  await NotificationService.instance.initialize();
+  try {
+    await Firebase.initializeApp();
+    // Must be registered before runApp — this is the hook Dart uses to wake a
+    // background isolate when a push arrives while the app isn't in the foreground.
+    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+    await NotificationService.instance.initialize();
+  } catch (e) {
+    debugPrint('Firebase initialization skipped: $e');
+  }
 
 
   // Initialize services

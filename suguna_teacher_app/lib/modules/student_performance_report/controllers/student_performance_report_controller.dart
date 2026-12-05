@@ -8,6 +8,7 @@ import '../../batch_control/controllers/batch_control_controller.dart';
 import '../../components/app_snackbar.dart';
 
 class StudentPerformanceItem {
+  final String studentId;
   final String enrolmentNumber;
   final String studentName;
   final double asgnScore;
@@ -17,6 +18,7 @@ class StudentPerformanceItem {
   final PerformanceSummary? summary; // Added summary
 
   StudentPerformanceItem({
+    required this.studentId,
     required this.enrolmentNumber,
     required this.studentName,
     required this.asgnScore,
@@ -84,6 +86,7 @@ class StudentPerformanceReportController extends GetxController {
           final double netScore = (summary?.combinedScore ?? 0).toDouble();
 
           return StudentPerformanceItem(
+            studentId: s['studentId'] ?? '',
             enrolmentNumber: s['admissionNo'] ?? '',
             studentName: s['studentName'] ?? '',
             asgnScore: asgnScore,

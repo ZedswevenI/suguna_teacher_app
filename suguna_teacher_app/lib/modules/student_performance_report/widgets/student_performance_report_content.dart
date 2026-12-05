@@ -3,11 +3,9 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:suguna_teachers_app/core/routes/app_routes.dart';
 import 'package:suguna_teachers_app/core/theme/app_colors.dart';
-import 'package:suguna_teachers_app/core/utils/responsive_helper.dart';
+import 'package:suguna_teachers_app/modules/batch_control/controllers/batch_control_controller.dart';
 import 'package:suguna_teachers_app/modules/student_performance_report/controllers/student_performance_report_controller.dart';
-import 'package:suguna_teachers_app/core/models/performance_summary_model.dart';
-import 'package:suguna_teachers_app/modules/components/app_snackbar.dart';
-import 'student_summary_detail_sheet.dart';
+import 'package:suguna_teachers_app/modules/student_performance_report/views/student_exam_list_view.dart';
 
 class StudentPerformanceReportContent
     extends GetView<StudentPerformanceReportController> {
@@ -176,19 +174,17 @@ class StudentPerformanceReportContent
           // Action
           IconButton(
             onPressed: () {
-              if (item.summary == null) {
-                AppSnackbar.show("No performance data found for this student.", type: SnackType.error);
-                return;
-              }
-              showModalBottomSheet(
-                context: context,
-                isScrollControlled: true,
-                backgroundColor: Colors.transparent,
-                builder: (context) => StudentSummaryDetailSheet(
-                  studentData: StudentPerformanceData(
-                    studentId: item.enrolmentNumber,
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => StudentExamListView(
+                    studentId: item.studentId,
                     admissionNo: item.enrolmentNumber,
                     studentName: item.studentName,
+                    batchCode: controller.batchCode.value,
+                    selectedSubjectId:
+                        BatchControlController.to.selectedSubject.value?.id,
+                    selectedSubjectName: controller.subject.value,
                     summary: item.summary,
                   ),
                 ),
